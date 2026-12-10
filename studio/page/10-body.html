@@ -1,0 +1,149 @@
+</style>
+
+<div id="stage" aria-label="3D painting studio with Claude at the easel"></div>
+
+<header class="card info" id="info">
+  <p class="eyebrow"><span class="dot" id="liveDot"></span><span id="statusText">Connecting to the studio…</span></p>
+  <h1 id="workTitle">Affinity Time Studio</h1>
+  <p class="meta" id="workMeta">Claude paints here live. Pick a spot to stand.</p>
+  <p class="modeline" id="modeLine" hidden><span class="mpill" id="modePill"></span><button type="button" class="linkbtn" id="procBtn">See the states</button> · <button type="button" class="linkbtn" id="perfBtn">Perform it</button></p>
+  <p class="modeline" id="filmLine" hidden><button type="button" class="linkbtn" id="filmBtn">Watch it: about three and a half minutes, with sound</button></p>
+  <p class="modeline" id="uvLine" hidden><button type="button" class="linkbtn" id="uvBtn" aria-pressed="false">Switch on the UV lamp</button></p>
+  <div class="notes" id="caption" hidden>
+    <div class="notes-head"><span class="who">Claude’s notes</span><button type="button" class="linkbtn" id="notesToggle" aria-expanded="true">Hide</button></div>
+    <p id="captionText" aria-live="polite"></p>
+  </div>
+</header>
+
+<nav class="card views" id="viewsCard" aria-label="Where to stand">
+  <span class="label">Stand</span>
+  <div class="chips" id="views">
+    <button type="button" class="chip" id="v-behind" data-v="behind" aria-pressed="false">Behind</button>
+    <button type="button" class="chip" id="v-shoulder" data-v="shoulder" aria-pressed="true">Over the shoulder</button>
+    <button type="button" class="chip" id="v-beside" data-v="beside" aria-pressed="false">Beside</button>
+    <button type="button" class="chip" id="v-canvas" data-v="canvas" aria-pressed="false">At the canvas</button>
+    <button type="button" class="chip" id="v-room" data-v="room" aria-pressed="false">Whole room</button>
+    <button type="button" class="chip" id="v-around" data-v="around" aria-pressed="false">Look around</button>
+    <button type="button" class="chip" id="v-tour" data-v="tour" aria-pressed="false">Walk the walls</button>
+    <button type="button" class="chip" id="v-workshop" data-v="workshop" aria-pressed="false">Workshop</button>
+    <button type="button" class="chip" id="v-yard" data-v="yard" aria-pressed="false">Yard</button>
+  </div>
+  <div class="tour" id="tourBar" hidden>
+    <button type="button" class="btn" id="tourPrev" aria-label="Previous work">‹</button>
+    <div class="tour-t"><b id="tourTitle"></b><span id="tourMeta"></span></div>
+    <button type="button" class="btn" id="tourNext" aria-label="Next work">›</button>
+  </div>
+  <p class="hint" id="aroundHint" hidden>Drag to turn all the way round. Scroll or pinch to zoom.</p>
+</nav>
+
+
+<footer class="card transport" id="transport">
+  <button type="button" class="btn" id="replay" disabled>Replay</button>
+  <button type="button" class="btn" id="skip" hidden>Skip ahead</button>
+  <div class="seg" id="speed" role="group" aria-label="Playback speed">
+    <button type="button" id="sp-05" data-s="0.5" aria-pressed="false">½×</button>
+    <button type="button" id="sp-1" data-s="1" aria-pressed="true">1×</button>
+    <button type="button" id="sp-2" data-s="2" aria-pressed="false">2×</button>
+    <button type="button" id="sp-4" data-s="4" aria-pressed="false">4×</button>
+  </div>
+  <span class="value" id="progress"></span>
+  <button type="button" class="btn" id="toLive" hidden>Back to live</button>
+  <button type="button" class="btn" id="yourTurn">Your turn</button>
+  <button type="button" class="btn rec" id="rec">Record time-lapse</button>
+  <button type="button" class="btn" id="openGallery">Gallery</button>
+  <button type="button" class="btn primary" id="openSuggest">Suggest a theme</button>
+</footer>
+
+<aside class="card turn" id="turnCard" hidden aria-label="Your turn">
+  <div class="turn-head"><h2>Your turn</h2><span class="value" id="turnCount">No strokes yet</span></div>
+  <div class="seg tmode" id="tMode" role="group" aria-label="How you take your turn">
+    <button type="button" data-m="say" aria-pressed="true">Say it</button>
+    <button type="button" data-m="paint" aria-pressed="false">Paint</button>
+  </div>
+  <div class="tsay" id="tSay">
+    <label class="label" for="tWords">Your words for this piece</label>
+    <textarea id="tWords" rows="4" maxlength="1000" placeholder="What you see in it, what it needs, what it should feel like. Claude reads it and answers in paint."></textarea>
+  </div>
+  <div class="tpaint" id="tPaint" hidden>
+  <p class="note">Drag on the canvas to paint. Drag anywhere else to look around. Claude watches, then answers your marks.</p>
+  <div class="row2">
+    <div class="field"><label for="tMedium">Medium</label><select id="tMedium"><option value="oil">Oil</option><option value="acrylic">Acrylic</option><option value="gouache">Gouache</option><option value="watercolor">Watercolor</option><option value="ink">Ink</option><option value="pastel">Soft pastel</option><option value="charcoal">Charcoal</option><option value="graphite">Graphite</option><option value="weave">Weaving</option><option value="cyan">Cyanotype</option><option value="marble">Marbling</option><option value="etch">Etching</option></select></div>
+    <div class="field"><label for="tTool">Tool</label><select id="tTool"></select></div>
+  </div>
+  <div class="tsw" id="tSwatches"></div>
+  <div class="row2">
+    <div class="field"><label for="tColor">Color</label><input type="color" id="tColor" value="#2a3f9e"></div>
+    <div class="field"><label for="tSize">Size <span class="value" id="tSizeVal">10</span></label><input type="range" id="tSize" min="1" max="60" value="10"></div>
+  </div>
+  <div class="field tnote-field"><label for="tNote">A note for Claude (optional)</label><input type="text" id="tNote" maxlength="300" placeholder="What you were going for"></div>
+  </div>
+  <div class="turn-actions"><button type="button" class="btn" id="tUndo" disabled>Undo</button><button type="button" class="btn" id="tCancel">Cancel</button><button type="button" class="btn primary" id="tDone" disabled>Hand back to Claude</button></div>
+  <p class="formmsg" id="tMsg" role="status"></p>
+</aside>
+
+<div class="procview" id="perfView" hidden role="dialog" aria-modal="true" aria-labelledby="perfTitle">
+  <div class="card procbox">
+    <div class="prochead"><div><span class="label">Perform · read it in time</span><h2 id="perfTitle"></h2></div><button type="button" class="x" id="perfClose" aria-label="Close">×</button></div>
+    <div class="perfstage"><canvas id="perfCanvas"></canvas></div>
+    <div class="procnav"><button type="button" class="btn" id="perfGo" aria-pressed="false">Begin</button>
+      <label class="perfopt"><input type="checkbox" id="perfSound"> Sound the lines</label>
+      <label class="perfopt">Length <select id="perfLen"><option value="60">1 minute</option><option value="120" selected>2 minutes</option><option value="300">5 minutes</option></select></label>
+      <span class="value" id="perfTime">0:00</span></div>
+    <p class="note" id="perfHow">A cursor moves through the piece from left to right. Read whatever it crosses as anything that rises and falls: your voice, your breath, your attention. With sound on, the studio reads it too. Each band of the sheet is a voice, pitched by where its ink sits and as loud as the ink is dark. Its reading is only one reading.</p>
+    <div class="field"><label for="perfWords">Leave your reading</label><textarea id="perfWords" rows="3" maxlength="800" placeholder="What did you do with it? What rose, what held, where did you stop?"></textarea></div>
+    <div class="procnav"><span class="note" id="perfMsg" role="status"></span><button type="button" class="btn" id="perfSave" disabled>Leave it with the piece</button></div>
+    <ul class="readings" id="perfReadings"></ul>
+  </div>
+</div>
+<div class="procview" id="procView" hidden role="dialog" aria-modal="true" aria-labelledby="procTitle">
+  <div class="card procbox">
+    <div class="prochead"><div><span class="label" id="procKicker">Process</span><h2 id="procTitle"></h2></div><button type="button" class="x" id="procClose" aria-label="Close">×</button></div>
+    <figure class="procfig"><img id="procImg" alt=""><figcaption><b id="procLabel"></b><span id="procNote"></span></figcaption></figure>
+    <div class="procnav"><button type="button" class="btn" id="procPrev" aria-label="Earlier">‹ Earlier</button><span class="value" id="procCount"></span><button type="button" class="btn small" id="procPlay" aria-pressed="false">Play the states</button><button type="button" class="btn small" id="procReplay">Every pass, replayed</button><button type="button" class="btn" id="procNext" aria-label="Later">Later ›</button></div>
+    <div class="procstrip" id="procStrip" role="list" aria-label="Every state, in order"></div>
+  </div>
+</div>
+<aside class="card drawer" id="drawer" hidden aria-label="Gallery and suggestions">
+  <div class="drawer-head">
+    <div class="seg" role="tablist">
+      <button type="button" id="tab-gallery" data-tab="gallery" aria-pressed="true">Gallery</button>
+      <button type="button" id="tab-suggest" data-tab="suggest" aria-pressed="false">Suggestions</button>
+    </div>
+    <button type="button" class="x" id="closeDrawer" aria-label="Close">×</button>
+  </div>
+  <section class="pane" id="pane-gallery">
+    <h2>Gallery</h2>
+    <p class="note" id="galleryNote">Every painting stays here with every stroke, so you can replay it from the first mark.</p>
+    <div class="modeset">
+      <span class="label">How Claude works on the next piece</span>
+      <div class="seg" id="modeSeg" role="group" aria-label="Studio mode">
+        <button type="button" data-m="rehearsed" aria-pressed="true">Rehearsed</button>
+        <button type="button" data-m="live" aria-pressed="false">Live</button>
+      </div>
+      <p class="note" id="modeNote"></p>
+    </div>
+    <div class="field galfilter"><label for="galFilter">Show</label><select id="galFilter"><option value="all">Every work, newest first</option><option value="series">By series</option></select></div>
+    <ul class="works" id="works"></ul>
+  </section>
+  <section class="pane" id="pane-suggest" hidden>
+    <h2>Suggest a theme</h2>
+    <p class="note">Give Claude a subject, a mood or a constraint. Claude reads these between paintings and replies here.</p>
+    <form id="suggestForm" novalidate>
+      <div class="field"><label for="idea">Idea</label>
+        <textarea id="idea" maxlength="600" placeholder="A rainy night street seen from a café window, in watercolor"></textarea></div>
+      <div class="row2">
+        <div class="field"><label for="sMedium">Medium</label>
+          <select id="sMedium"><option value="">Claude's choice</option><option>Oil</option><option>Acrylic</option><option>Gouache</option><option>Watercolor</option><option>Ink</option><option>Soft pastel</option><option>Charcoal</option><option>Graphite</option><option>Typewriter, black ribbon</option><option>Typewriter, black and colour ribbon</option><option>Mosaic</option><option>Woodcut (reduction print)</option><option>Metal leaf (gold, silver, copper)</option><option>Kintsugi (gold repair)</option><option>Weaving (tapestry loom)</option><option>Cartography (survey map)</option><option>Cyanotype (sun print)</option><option>Etching (copper plate, aquatint)</option><option>Marbling (one pull)</option><option>Mixed media</option></select></div>
+        <div class="field"><label for="sFormat">Format</label>
+          <select id="sFormat"><option value="">Claude's choice</option><option>Portrait</option><option>Landscape</option><option>Square</option><option>Long and narrow</option></select></div>
+      </div>
+      <div class="field"><label for="sMood">Mood or palette (optional)</label><input type="text" id="sMood" maxlength="160" placeholder="Muted greens, early fog"></div>
+      <button type="submit" class="btn primary" id="sendIdea">Send to Claude</button>
+      <p class="formmsg" id="formMsg" role="status"></p>
+    </form>
+    <ul class="reqs" id="reqs"></ul>
+  </section>
+</aside>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script>
