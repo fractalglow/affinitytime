@@ -26,7 +26,7 @@ function updateStatus(){
   else if(w.status==='finished') setStatus('Finished '+fmtDate(w.finished),false);
   else setStatus('In progress',false);
 }
-function updateProgress(){ try{ syncEaselInlay(); }catch(e){} $('progress').textContent=P.total?('Stroke '+Math.min(P.done,P.total)+' of '+P.total):''; $('replay').disabled=!(P.total||(store.works.get(P.workId)||{}).obj); $('skip').hidden=!(P.qi<P.items.length||P.seq.length||cur); }
+function updateProgress(){ try{ syncEaselInlay(); }catch(e){} $('progress').textContent=P.total?('Stroke '+Math.min(P.done,P.total)+' of '+P.total):''; { const rw=store.works.get(P.workId)||{}; $('replay').disabled=!(P.total||rw.obj||rw._still||(!rw.film&&rw.status==='finished'&&(rw.hires||rw.thumb)&&!passCache.length&&!store.firstPasses)); } $('skip').hidden=!(P.qi<P.items.length||P.seq.length||cur); }
 function renderHeader(){
   const w=store.works.get(P.workId);
   if(w){ $('workTitle').textContent=w.title||'Untitled'; $('workMeta').textContent=[workMeta(w), w.concept?'':null].filter(Boolean).join(' · ')||'—'; }
