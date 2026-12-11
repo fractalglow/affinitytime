@@ -297,7 +297,7 @@ function buildSupport(eng){
     paintMesh=new THREE.Mesh(new THREE.PlaneGeometry(planeW,planeH),mat); paintMesh.position.set(0,baseY+planeH/2,eng.wood?0.0365:0.0315); paintMesh.receiveShadow=true; supportGroup.add(paintMesh);
     clamp3.position.set(0,baseY+planeH+0.025,0.01);
   }
-  overlayC=mkCanvas(Math.round(eng.pw/2),Math.round(eng.ph/2)); overlayTex=new THREE.CanvasTexture(overlayC); overlayTex.encoding=THREE.sRGBEncoding;
+  if(overlayTex) overlayTex.dispose(); overlayC=mkCanvas(Math.round(eng.pw/2),Math.round(eng.ph/2)); overlayTex=new THREE.CanvasTexture(overlayC); overlayTex.encoding=THREE.sRGBEncoding;
   overlayMesh=new THREE.Mesh(new THREE.PlaneGeometry(planeW,planeH),new THREE.MeshBasicMaterial({map:overlayTex,transparent:true,depthWrite:false}));
   overlayMesh.position.copy(paintMesh.position); overlayMesh.position.z+=0.0009; supportGroup.add(overlayMesh);
   maskDisp=null;

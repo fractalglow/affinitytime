@@ -653,7 +653,7 @@ const shelves=[[-1.95,-0.75],[0.7,2.95]].map(([x0,x1])=>{ const w=x1-x0, sh=box(
   [x0+0.12,x1-0.12].forEach(bx=>{ const br=box(0.025,0.12,0.13,wood); br.position.set(bx,0.92,-2.33); scene.add(br); }); return {x0,x1}; });
 const studies=[]; // {g, pic, workId}
 const texLoader=new THREE.TextureLoader();
-function loadInto(mesh,url,L,cb){ texLoader.load(url,tex=>{ tex.encoding=THREE.sRGBEncoding; tex.anisotropy=maxAniso; const ar=tex.image.width/tex.image.height, pw=ar>=1?L:L*ar, ph=ar>=1?L/ar:L; mesh.material.map=tex; mesh.material.needsUpdate=true; cb(pw,ph); },undefined,()=>cb(0,0)); }
+function loadInto(mesh,url,L,cb){ texLoader.load(url,tex=>{ tex.encoding=THREE.sRGBEncoding; tex.anisotropy=maxAniso; const ar=tex.image.width/tex.image.height, pw=ar>=1?L:L*ar, ph=ar>=1?L/ar:L; const old=mesh.material.map; if(old&&old!==tex) old.dispose(); mesh.material.map=tex; mesh.material.needsUpdate=true; cb(pw,ph); },undefined,()=>cb(0,0)); }
 /* Worn Paths: the studio as worn by the work done in it. Paths across the floors from the easel to each station, worn in
    proportion to the finished works that took someone there; a standing place worn at each; the bench top worn where
    forearms rest. Typed notes pinned on the workshop's front wall: the collaborator's own words. Nobody walks the paths.

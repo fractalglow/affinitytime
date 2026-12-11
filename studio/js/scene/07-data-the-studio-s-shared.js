@@ -85,6 +85,8 @@ function selectWork(id,{follow}={}){
       }
     }
     if(!snap.metadata || !snap.metadata.fromCache) store.firstPasses=false;
+    /* a finished picture made outside the studio (the daily works) has no strokes, no object and no film: its image stands on the easel */
+    if(!docs.length && !w.obj && !w.film && w.status==='finished' && (w.hires||w.thumb) && P.workId===id && !w._still){ w._still=true; drawObjPhoto(w); }
     updateProgress(); updateStatus();
   },err=>{ setStatus('The strokes for this painting could not be loaded.',false); });
   renderHeader(); renderGallery();
@@ -98,8 +100,8 @@ function markWatched(id,seq){ try{ if(seq>watchedUpto(id)) localStorage.setItem(
 function drawStill(w){ drawObjPhoto(Object.assign({},w,{obj:w.obj||{kind:'film'}})); }
 document.getElementById('filmBtn').addEventListener('click',()=>{ const w=store.works.get(P.workId); if(w&&w.film){ if(w.film.video) VID.open(w); else openFilm(w); } });
 /* a ceramic or other object has no strokes to replay: its photograph stands on the easel */
-function drawObjPhoto(w){ if(!w||!w.obj||!w.thumb) return; const id=w.id, im=new Image(); im.crossOrigin='anonymous';
-  im.onload=()=>{ if(P.workId!==id||!P.eng) return; const c=P.eng.ctx, W=P.eng.pw, H=P.eng.ph, k=Math.min(W/im.width,H/im.height); c.drawImage(im,(W-im.width*k)/2,(H-im.height*k)/2,im.width*k,im.height*k); P.paintDirty=true; P.hDirty=2; }; im.src=w.thumb; }
+function drawObjPhoto(w){ if(!w||!(w.obj||w._still)||!w.thumb) return; const id=w.id, im=new Image(); im.crossOrigin='anonymous';
+  im.onload=()=>{ if(P.workId!==id||!P.eng) return; const c=P.eng.ctx, W=P.eng.pw, H=P.eng.ph, k=Math.min(W/im.width,H/im.height); c.drawImage(im,(W-im.width*k)/2,(H-im.height*k)/2,im.width*k,im.height*k); P.paintDirty=true; P.hDirty=2; }; im.src=(w._still&&w.hires)||w.thumb; }
 /* replaying a pot plays its making on the easel: each state from the process in turn (wet, dry, glazed, fired) */
 let objShow=0;
 async function replayObject(w){
@@ -119,7 +121,7 @@ async function replayObject(w){
 }
 function replay(){
   if(!P.eng) return;
-  { const w=store.works.get(P.workId); if(w&&w.film){ openFilm(w); return; } if(w&&w.obj&&w.obj.kind==='forged'){ startForged(w); return; } if(w&&w.obj){ resetPlayer(); P.eng.reset(); P.paintDirty=true; P.hDirty=2; replayObject(w); return; } }
+  { const w=store.works.get(P.workId); if(w&&w.film){ openFilm(w); return; } if(w&&w.obj&&w.obj.kind==='forged'){ startForged(w); return; } if(w&&!w.obj&&!w.film&&!passCache.length&&w.status==='finished'&&(w.hires||w.thumb)) w._still=true; if(w&&(w.obj||w._still)){ resetPlayer(); P.eng.reset(); P.paintDirty=true; P.hDirty=2; replayObject(w); return; } }
   cur=null; const all=[]; passCache.slice().sort((a,b)=>(a.seq||0)-(b.seq||0)).forEach(p=>all.push(...itemsFromPass(p)));
   resetPlayer(); P.eng.reset(); drawObjPhoto(store.works.get(P.workId)); P.paintDirty=true; P.hDirty=2; queueItems(all,true); updateProgress(); hangWorks();
 }
