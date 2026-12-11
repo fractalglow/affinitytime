@@ -26,7 +26,7 @@ function updateStatus(){
   else if(w.status==='finished') setStatus('Finished '+fmtDate(w.finished),false);
   else setStatus('In progress',false);
 }
-function updateProgress(){ try{ syncEaselInlay(); }catch(e){} $('progress').textContent=P.total?('Stroke '+Math.min(P.done,P.total)+' of '+P.total):''; { const rw=store.works.get(P.workId)||{}; $('replay').disabled=!(P.total||rw.obj||rw._still||(!rw.film&&rw.status==='finished'&&(rw.hires||rw.thumb)&&!passCache.length&&!store.firstPasses)); } $('skip').hidden=!(P.qi<P.items.length||P.seq.length||cur); }
+function updateProgress(){ try{ syncEaselInlay(); }catch(e){} $('progress').textContent=P.total?('Stroke '+Math.min(P.done,P.total)+' of '+P.total):''; { const rw=store.works.get(P.workId)||{}; $('replay').disabled=!(P.total||rw.obj||rw.film||(rw.making&&rw.making.video)||rw._still||(!rw.film&&rw.status==='finished'&&(rw.hires||rw.thumb)&&!passCache.length&&!store.firstPasses)); } $('skip').hidden=!(P.qi<P.items.length||P.seq.length||cur); }
 function renderHeader(){
   const w=store.works.get(P.workId);
   if(w){ $('workTitle').textContent=w.title||'Untitled'; $('workMeta').textContent=[workMeta(w), w.concept?'':null].filter(Boolean).join(' · ')||'—'; }
@@ -59,7 +59,7 @@ function selectWork(id,{follow}={}){
   setStation(isWeave(w)?'loom':'easel');
   drawObjPhoto(w);
   { const hasUV=!!(w.obj&&w.obj.uv); document.getElementById('uvLine').hidden=!hasUV; if(!hasUV&&uvOn) applyUV(false); }
-  document.getElementById('filmLine').hidden=!w.film; if(w.film){ document.getElementById('filmBtn').textContent=w.film.label||'Watch it: about three and a half minutes, with sound'; if(!w.obj) drawStill(w); }
+  document.getElementById('filmLine').hidden=!(w.film||(w.making&&w.making.video)); if(w.film){ document.getElementById('filmBtn').textContent=w.film.label||'Watch it: about three and a half minutes, with sound'; if(!w.obj) drawStill(w); } else if(w.making&&w.making.video){ document.getElementById('filmBtn').textContent=w.making.label||'Watch it being made'; }
   if(w.obj && w.obj.kind==='forged') startForged(w);   /* a forged piece is shown being made, at the forge */
   buildSupport(P.eng); P.paintDirty=true; P.hDirty=2;
   P.tip.copy(canvasPoint(P.eng.uw*0.5,P.eng.uh*0.9,0.08));
@@ -98,7 +98,7 @@ function watchedUpto(id){ try{ const v=localStorage.getItem('nls-upto-'+id); if(
 function markWatched(id,seq){ try{ if(seq>watchedUpto(id)) localStorage.setItem('nls-upto-'+id,String(seq)); }catch(e){} }
 /* a time piece has no strokes either: its still stands on the easel, and Replay (or Watch) plays it */
 function drawStill(w){ drawObjPhoto(Object.assign({},w,{obj:w.obj||{kind:'film'}})); }
-document.getElementById('filmBtn').addEventListener('click',()=>{ const w=store.works.get(P.workId); if(w&&w.film){ if(w.film.video) VID.open(w); else openFilm(w); } });
+document.getElementById('filmBtn').addEventListener('click',()=>{ const w=store.works.get(P.workId); if(w&&!w.film&&w.making&&w.making.video){ VID.open({title:w.title,film:w.making}); return; } if(w&&w.film){ if(w.film.video) VID.open(w); else openFilm(w); } });
 /* a ceramic or other object has no strokes to replay: its photograph stands on the easel */
 function drawObjPhoto(w){ if(!w||!(w.obj||w._still)||!w.thumb) return; const id=w.id, im=new Image(); im.crossOrigin='anonymous';
   im.onload=()=>{ if(P.workId!==id||!P.eng) return; const c=P.eng.ctx, W=P.eng.pw, H=P.eng.ph, k=Math.min(W/im.width,H/im.height); c.drawImage(im,(W-im.width*k)/2,(H-im.height*k)/2,im.width*k,im.height*k); P.paintDirty=true; P.hDirty=2; }; im.src=(w._still&&w.hires)||w.thumb; }
@@ -121,7 +121,7 @@ async function replayObject(w){
 }
 function replay(){
   if(!P.eng) return;
-  { const w=store.works.get(P.workId); if(w&&w.film){ openFilm(w); return; } if(w&&w.obj&&w.obj.kind==='forged'){ startForged(w); return; } if(w&&!w.obj&&!w.film&&!passCache.length&&w.status==='finished'&&(w.hires||w.thumb)) w._still=true; if(w&&(w.obj||w._still)){ resetPlayer(); P.eng.reset(); P.paintDirty=true; P.hDirty=2; replayObject(w); return; } }
+  { const w=store.works.get(P.workId); if(w&&w.making&&w.making.video){ VID.open({title:w.title,film:w.making}); return; } if(w&&w.film){ if(w.film.video) VID.open(w); else openFilm(w); return; } if(w&&w.obj&&w.obj.kind==='forged'){ startForged(w); return; } if(w&&!w.obj&&!w.film&&!passCache.length&&w.status==='finished'&&(w.hires||w.thumb)) w._still=true; if(w&&(w.obj||w._still)){ resetPlayer(); P.eng.reset(); P.paintDirty=true; P.hDirty=2; replayObject(w); return; } }
   cur=null; const all=[]; passCache.slice().sort((a,b)=>(a.seq||0)-(b.seq||0)).forEach(p=>all.push(...itemsFromPass(p)));
   resetPlayer(); P.eng.reset(); drawObjPhoto(store.works.get(P.workId)); P.paintDirty=true; P.hDirty=2; queueItems(all,true); updateProgress(); hangWorks();
 }
