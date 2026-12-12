@@ -1,0 +1,1085 @@
+{
+  "instrument": "Original modal additive pluck, glass tones, and low harmonic drone; deterministic, physically inspired approximations, no recorded samples. Not the Sound Studio instrument engine.",
+  "sample_rate": 44100,
+  "motifs": {
+    "A": [
+      {
+        "time": 0,
+        "note": "E"
+      },
+      {
+        "time": 0.43,
+        "note": "G"
+      },
+      {
+        "time": 0.94,
+        "note": "A"
+      },
+      {
+        "time": 1.56,
+        "note": "F#"
+      },
+      {
+        "time": 2.04,
+        "note": "D"
+      }
+    ],
+    "B": [
+      {
+        "time": 0,
+        "note": "E"
+      },
+      {
+        "time": 0.43,
+        "note": "G"
+      },
+      {
+        "time": 0.94,
+        "note": "B"
+      },
+      {
+        "time": 1.56,
+        "note": "F#"
+      },
+      {
+        "time": 2.04,
+        "note": "D"
+      }
+    ],
+    "C#": [
+      {
+        "time": 0,
+        "note": "E"
+      },
+      {
+        "time": 0.43,
+        "note": "G"
+      },
+      {
+        "time": 0.94,
+        "note": "C#"
+      },
+      {
+        "time": 1.56,
+        "note": "F#"
+      },
+      {
+        "time": 2.04,
+        "note": "D"
+      }
+    ]
+  },
+  "scenes": [
+    {
+      "world": 11,
+      "events": [
+        {
+          "time": 0,
+          "note": "D",
+          "amp": 0.12,
+          "instrument": "drone",
+          "duration": 5.7,
+          "pan": 0,
+          "octave": -2,
+          "role": "pedal"
+        },
+        {
+          "time": 0.25,
+          "note": "A",
+          "amp": 0.06,
+          "instrument": "glass",
+          "duration": 4.6,
+          "pan": -0.35,
+          "octave": -1,
+          "role": "pedal"
+        },
+        {
+          "time": 0.7,
+          "note": "A",
+          "amp": 0.17,
+          "instrument": "glass",
+          "duration": 1.6,
+          "pan": -0.44,
+          "octave": -1,
+          "role": "historical observation"
+        },
+        {
+          "time": 1.6,
+          "note": "B",
+          "amp": 0.17,
+          "instrument": "glass",
+          "duration": 1.6,
+          "pan": -0.22,
+          "octave": -1,
+          "role": "historical observation"
+        },
+        {
+          "time": 2.5,
+          "note": "A",
+          "amp": 0.17,
+          "instrument": "glass",
+          "duration": 1.6,
+          "pan": 0.0,
+          "octave": -1,
+          "role": "historical observation"
+        },
+        {
+          "time": 3.4000000000000004,
+          "note": "B",
+          "amp": 0.17,
+          "instrument": "glass",
+          "duration": 1.6,
+          "pan": 0.22000000000000003,
+          "octave": -1,
+          "role": "historical observation"
+        },
+        {
+          "time": 4.3,
+          "note": "A",
+          "amp": 0.17,
+          "instrument": "glass",
+          "duration": 1.6,
+          "pan": 0.44,
+          "octave": -1,
+          "role": "historical observation"
+        },
+        {
+          "time": 6,
+          "note": "E",
+          "amp": 0.2,
+          "instrument": "string",
+          "duration": 1.4,
+          "pan": 0,
+          "octave": -1,
+          "role": "reported summary"
+        },
+        {
+          "time": 6.43,
+          "note": "G",
+          "amp": 0.2,
+          "instrument": "string",
+          "duration": 1.4,
+          "pan": 0,
+          "octave": -1,
+          "role": "reported summary"
+        },
+        {
+          "time": 6.9399999999999995,
+          "note": "C#",
+          "amp": 0.2,
+          "instrument": "string",
+          "duration": 1.4,
+          "pan": 0,
+          "octave": -1,
+          "role": "reported summary"
+        },
+        {
+          "time": 7.5600000000000005,
+          "note": "F#",
+          "amp": 0.2,
+          "instrument": "string",
+          "duration": 1.4,
+          "pan": 0,
+          "octave": -1,
+          "role": "reported summary"
+        },
+        {
+          "time": 8.04,
+          "note": "D",
+          "amp": 0.2,
+          "instrument": "string",
+          "duration": 1.4,
+          "pan": 0,
+          "octave": -1,
+          "role": "reported summary"
+        },
+        {
+          "time": 10,
+          "note": "D",
+          "amp": 0.08,
+          "instrument": "drone",
+          "duration": 6.4,
+          "pan": 0,
+          "octave": -2,
+          "role": "pedal"
+        },
+        {
+          "time": 10.1,
+          "note": "B",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": -0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 10.86,
+          "note": "C#",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": 0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 12.139999999999999,
+          "note": "B",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": -0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 12.899999999999999,
+          "note": "B",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": 0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 13.66,
+          "note": "B",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": -0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 14.419999999999998,
+          "note": "A",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": 0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 15.18,
+          "note": "B",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": -0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 15.94,
+          "note": "B",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": 0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 38.1,
+          "note": "D",
+          "amp": 0.14,
+          "instrument": "drone",
+          "duration": 5.6,
+          "pan": 0,
+          "octave": -2,
+          "role": "coda"
+        },
+        {
+          "time": 38.25,
+          "note": "E",
+          "amp": 0.12,
+          "instrument": "glass",
+          "duration": 4.9,
+          "pan": -0.5,
+          "octave": -1,
+          "role": "coda"
+        },
+        {
+          "time": 38.4,
+          "note": "B",
+          "amp": 0.095,
+          "instrument": "glass",
+          "duration": 4.4,
+          "pan": 0.45,
+          "octave": -1,
+          "role": "coda reply"
+        },
+        {
+          "time": 38.72,
+          "note": "C#",
+          "amp": 0.095,
+          "instrument": "glass",
+          "duration": 4.08,
+          "pan": -0.45,
+          "octave": -1,
+          "role": "coda reply"
+        },
+        {
+          "time": 39.04,
+          "note": "B",
+          "amp": 0.095,
+          "instrument": "glass",
+          "duration": 3.7600000000000002,
+          "pan": 0.45,
+          "octave": -1,
+          "role": "coda reply"
+        },
+        {
+          "time": 39.36,
+          "note": "B",
+          "amp": 0.095,
+          "instrument": "glass",
+          "duration": 3.4400000000000004,
+          "pan": -0.45,
+          "octave": -1,
+          "role": "coda reply"
+        },
+        {
+          "time": 39.68,
+          "note": "B",
+          "amp": 0.095,
+          "instrument": "glass",
+          "duration": 3.12,
+          "pan": 0.45,
+          "octave": -1,
+          "role": "coda reply"
+        },
+        {
+          "time": 40.0,
+          "note": "B",
+          "amp": 0.095,
+          "instrument": "glass",
+          "duration": 2.8000000000000003,
+          "pan": -0.45,
+          "octave": -1,
+          "role": "coda reply"
+        },
+        {
+          "time": 41.0,
+          "note": "B",
+          "amp": 0.15,
+          "instrument": "glass",
+          "duration": 2.95,
+          "pan": 0,
+          "octave": 0,
+          "role": "revealed current state"
+        },
+        {
+          "time": 17.75,
+          "motif": "B",
+          "role": "weak none"
+        },
+        {
+          "time": 21.0,
+          "motif": "C#",
+          "role": "weak summary"
+        },
+        {
+          "time": 24.25,
+          "motif": "B",
+          "role": "weak full"
+        },
+        {
+          "time": 27.5,
+          "motif": "B",
+          "role": "strong none"
+        },
+        {
+          "time": 30.75,
+          "motif": "B",
+          "role": "strong summary"
+        },
+        {
+          "time": 34.0,
+          "motif": "B",
+          "role": "strong full"
+        }
+      ],
+      "duration": 44.0,
+      "peak": 0.24774016517745073
+    },
+    {
+      "world": 4,
+      "events": [
+        {
+          "time": 0,
+          "note": "D",
+          "amp": 0.12,
+          "instrument": "drone",
+          "duration": 5.7,
+          "pan": 0,
+          "octave": -2,
+          "role": "pedal"
+        },
+        {
+          "time": 0.25,
+          "note": "A",
+          "amp": 0.06,
+          "instrument": "glass",
+          "duration": 4.6,
+          "pan": -0.35,
+          "octave": -1,
+          "role": "pedal"
+        },
+        {
+          "time": 0.7,
+          "note": "C#",
+          "amp": 0.17,
+          "instrument": "glass",
+          "duration": 1.6,
+          "pan": -0.44,
+          "octave": -1,
+          "role": "historical observation"
+        },
+        {
+          "time": 1.6,
+          "note": "C#",
+          "amp": 0.17,
+          "instrument": "glass",
+          "duration": 1.6,
+          "pan": -0.22,
+          "octave": -1,
+          "role": "historical observation"
+        },
+        {
+          "time": 2.5,
+          "note": "C#",
+          "amp": 0.17,
+          "instrument": "glass",
+          "duration": 1.6,
+          "pan": 0.0,
+          "octave": -1,
+          "role": "historical observation"
+        },
+        {
+          "time": 3.4000000000000004,
+          "note": "A",
+          "amp": 0.17,
+          "instrument": "glass",
+          "duration": 1.6,
+          "pan": 0.22000000000000003,
+          "octave": -1,
+          "role": "historical observation"
+        },
+        {
+          "time": 4.3,
+          "note": "C#",
+          "amp": 0.17,
+          "instrument": "glass",
+          "duration": 1.6,
+          "pan": 0.44,
+          "octave": -1,
+          "role": "historical observation"
+        },
+        {
+          "time": 6,
+          "note": "E",
+          "amp": 0.2,
+          "instrument": "string",
+          "duration": 1.4,
+          "pan": 0,
+          "octave": -1,
+          "role": "reported summary"
+        },
+        {
+          "time": 6.43,
+          "note": "G",
+          "amp": 0.2,
+          "instrument": "string",
+          "duration": 1.4,
+          "pan": 0,
+          "octave": -1,
+          "role": "reported summary"
+        },
+        {
+          "time": 6.9399999999999995,
+          "note": "A",
+          "amp": 0.2,
+          "instrument": "string",
+          "duration": 1.4,
+          "pan": 0,
+          "octave": -1,
+          "role": "reported summary"
+        },
+        {
+          "time": 7.5600000000000005,
+          "note": "F#",
+          "amp": 0.2,
+          "instrument": "string",
+          "duration": 1.4,
+          "pan": 0,
+          "octave": -1,
+          "role": "reported summary"
+        },
+        {
+          "time": 8.04,
+          "note": "D",
+          "amp": 0.2,
+          "instrument": "string",
+          "duration": 1.4,
+          "pan": 0,
+          "octave": -1,
+          "role": "reported summary"
+        },
+        {
+          "time": 10,
+          "note": "D",
+          "amp": 0.08,
+          "instrument": "drone",
+          "duration": 6.4,
+          "pan": 0,
+          "octave": -2,
+          "role": "pedal"
+        },
+        {
+          "time": 10.1,
+          "note": "B",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": -0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 10.86,
+          "note": "B",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": 0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 12.139999999999999,
+          "note": "B",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": -0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 12.899999999999999,
+          "note": "B",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": 0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 13.66,
+          "note": "B",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": -0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 14.419999999999998,
+          "note": "B",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": 0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 15.18,
+          "note": "C#",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": -0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 15.94,
+          "note": "B",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": 0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 38.1,
+          "note": "D",
+          "amp": 0.14,
+          "instrument": "drone",
+          "duration": 5.6,
+          "pan": 0,
+          "octave": -2,
+          "role": "coda"
+        },
+        {
+          "time": 38.25,
+          "note": "E",
+          "amp": 0.12,
+          "instrument": "glass",
+          "duration": 4.9,
+          "pan": -0.5,
+          "octave": -1,
+          "role": "coda"
+        },
+        {
+          "time": 38.4,
+          "note": "B",
+          "amp": 0.095,
+          "instrument": "glass",
+          "duration": 4.4,
+          "pan": 0.45,
+          "octave": -1,
+          "role": "coda reply"
+        },
+        {
+          "time": 38.72,
+          "note": "B",
+          "amp": 0.095,
+          "instrument": "glass",
+          "duration": 4.08,
+          "pan": -0.45,
+          "octave": -1,
+          "role": "coda reply"
+        },
+        {
+          "time": 39.04,
+          "note": "B",
+          "amp": 0.095,
+          "instrument": "glass",
+          "duration": 3.7600000000000002,
+          "pan": 0.45,
+          "octave": -1,
+          "role": "coda reply"
+        },
+        {
+          "time": 39.36,
+          "note": "B",
+          "amp": 0.095,
+          "instrument": "glass",
+          "duration": 3.4400000000000004,
+          "pan": -0.45,
+          "octave": -1,
+          "role": "coda reply"
+        },
+        {
+          "time": 39.68,
+          "note": "B",
+          "amp": 0.095,
+          "instrument": "glass",
+          "duration": 3.12,
+          "pan": 0.45,
+          "octave": -1,
+          "role": "coda reply"
+        },
+        {
+          "time": 40.0,
+          "note": "B",
+          "amp": 0.095,
+          "instrument": "glass",
+          "duration": 2.8000000000000003,
+          "pan": -0.45,
+          "octave": -1,
+          "role": "coda reply"
+        },
+        {
+          "time": 41.0,
+          "note": "B",
+          "amp": 0.15,
+          "instrument": "glass",
+          "duration": 2.95,
+          "pan": 0,
+          "octave": 0,
+          "role": "revealed current state"
+        },
+        {
+          "time": 17.75,
+          "motif": "B",
+          "role": "weak none"
+        },
+        {
+          "time": 21.0,
+          "motif": "B",
+          "role": "weak summary"
+        },
+        {
+          "time": 24.25,
+          "motif": "B",
+          "role": "weak full"
+        },
+        {
+          "time": 27.5,
+          "motif": "B",
+          "role": "strong none"
+        },
+        {
+          "time": 30.75,
+          "motif": "B",
+          "role": "strong summary"
+        },
+        {
+          "time": 34.0,
+          "motif": "B",
+          "role": "strong full"
+        }
+      ],
+      "duration": 44.0,
+      "peak": 0.23911947895908392
+    },
+    {
+      "world": 27,
+      "events": [
+        {
+          "time": 0,
+          "note": "D",
+          "amp": 0.12,
+          "instrument": "drone",
+          "duration": 5.7,
+          "pan": 0,
+          "octave": -2,
+          "role": "pedal"
+        },
+        {
+          "time": 0.25,
+          "note": "A",
+          "amp": 0.06,
+          "instrument": "glass",
+          "duration": 4.6,
+          "pan": -0.35,
+          "octave": -1,
+          "role": "pedal"
+        },
+        {
+          "time": 0.7,
+          "note": "C#",
+          "amp": 0.17,
+          "instrument": "glass",
+          "duration": 1.6,
+          "pan": -0.44,
+          "octave": -1,
+          "role": "historical observation"
+        },
+        {
+          "time": 1.6,
+          "note": "C#",
+          "amp": 0.17,
+          "instrument": "glass",
+          "duration": 1.6,
+          "pan": -0.22,
+          "octave": -1,
+          "role": "historical observation"
+        },
+        {
+          "time": 2.5,
+          "note": "C#",
+          "amp": 0.17,
+          "instrument": "glass",
+          "duration": 1.6,
+          "pan": 0.0,
+          "octave": -1,
+          "role": "historical observation"
+        },
+        {
+          "time": 3.4000000000000004,
+          "note": "C#",
+          "amp": 0.17,
+          "instrument": "glass",
+          "duration": 1.6,
+          "pan": 0.22000000000000003,
+          "octave": -1,
+          "role": "historical observation"
+        },
+        {
+          "time": 4.3,
+          "note": "C#",
+          "amp": 0.17,
+          "instrument": "glass",
+          "duration": 1.6,
+          "pan": 0.44,
+          "octave": -1,
+          "role": "historical observation"
+        },
+        {
+          "time": 6,
+          "note": "E",
+          "amp": 0.2,
+          "instrument": "string",
+          "duration": 1.4,
+          "pan": 0,
+          "octave": -1,
+          "role": "reported summary"
+        },
+        {
+          "time": 6.43,
+          "note": "G",
+          "amp": 0.2,
+          "instrument": "string",
+          "duration": 1.4,
+          "pan": 0,
+          "octave": -1,
+          "role": "reported summary"
+        },
+        {
+          "time": 6.9399999999999995,
+          "note": "B",
+          "amp": 0.2,
+          "instrument": "string",
+          "duration": 1.4,
+          "pan": 0,
+          "octave": -1,
+          "role": "reported summary"
+        },
+        {
+          "time": 7.5600000000000005,
+          "note": "F#",
+          "amp": 0.2,
+          "instrument": "string",
+          "duration": 1.4,
+          "pan": 0,
+          "octave": -1,
+          "role": "reported summary"
+        },
+        {
+          "time": 8.04,
+          "note": "D",
+          "amp": 0.2,
+          "instrument": "string",
+          "duration": 1.4,
+          "pan": 0,
+          "octave": -1,
+          "role": "reported summary"
+        },
+        {
+          "time": 10,
+          "note": "D",
+          "amp": 0.08,
+          "instrument": "drone",
+          "duration": 6.4,
+          "pan": 0,
+          "octave": -2,
+          "role": "pedal"
+        },
+        {
+          "time": 10.1,
+          "note": "A",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": -0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 10.86,
+          "note": "B",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": 0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 12.139999999999999,
+          "note": "B",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": -0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 12.899999999999999,
+          "note": "B",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": 0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 13.66,
+          "note": "B",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": -0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 14.419999999999998,
+          "note": "B",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": 0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 15.18,
+          "note": "B",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": -0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 15.94,
+          "note": "B",
+          "amp": 0.19,
+          "instrument": "glass",
+          "duration": 1.4,
+          "pan": 0.5,
+          "octave": 0,
+          "role": "current observation"
+        },
+        {
+          "time": 38.1,
+          "note": "D",
+          "amp": 0.14,
+          "instrument": "drone",
+          "duration": 5.6,
+          "pan": 0,
+          "octave": -2,
+          "role": "coda"
+        },
+        {
+          "time": 38.25,
+          "note": "E",
+          "amp": 0.12,
+          "instrument": "glass",
+          "duration": 4.9,
+          "pan": -0.5,
+          "octave": -1,
+          "role": "coda"
+        },
+        {
+          "time": 38.4,
+          "note": "B",
+          "amp": 0.095,
+          "instrument": "glass",
+          "duration": 4.4,
+          "pan": 0.45,
+          "octave": -1,
+          "role": "coda reply"
+        },
+        {
+          "time": 38.72,
+          "note": "B",
+          "amp": 0.095,
+          "instrument": "glass",
+          "duration": 4.08,
+          "pan": -0.45,
+          "octave": -1,
+          "role": "coda reply"
+        },
+        {
+          "time": 39.04,
+          "note": "C#",
+          "amp": 0.095,
+          "instrument": "glass",
+          "duration": 3.7600000000000002,
+          "pan": 0.45,
+          "octave": -1,
+          "role": "coda reply"
+        },
+        {
+          "time": 39.36,
+          "note": "B",
+          "amp": 0.095,
+          "instrument": "glass",
+          "duration": 3.4400000000000004,
+          "pan": -0.45,
+          "octave": -1,
+          "role": "coda reply"
+        },
+        {
+          "time": 39.68,
+          "note": "B",
+          "amp": 0.095,
+          "instrument": "glass",
+          "duration": 3.12,
+          "pan": 0.45,
+          "octave": -1,
+          "role": "coda reply"
+        },
+        {
+          "time": 40.0,
+          "note": "B",
+          "amp": 0.095,
+          "instrument": "glass",
+          "duration": 2.8000000000000003,
+          "pan": -0.45,
+          "octave": -1,
+          "role": "coda reply"
+        },
+        {
+          "time": 41.0,
+          "note": "B",
+          "amp": 0.15,
+          "instrument": "glass",
+          "duration": 2.95,
+          "pan": 0,
+          "octave": 0,
+          "role": "revealed current state"
+        },
+        {
+          "time": 17.75,
+          "motif": "B",
+          "role": "weak none"
+        },
+        {
+          "time": 21.0,
+          "motif": "B",
+          "role": "weak summary"
+        },
+        {
+          "time": 24.25,
+          "motif": "C#",
+          "role": "weak full"
+        },
+        {
+          "time": 27.5,
+          "motif": "B",
+          "role": "strong none"
+        },
+        {
+          "time": 30.75,
+          "motif": "B",
+          "role": "strong summary"
+        },
+        {
+          "time": 34.0,
+          "motif": "B",
+          "role": "strong full"
+        }
+      ],
+      "duration": 44.0,
+      "peak": 0.23911947895908392
+    }
+  ]
+}
