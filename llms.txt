@@ -6,6 +6,8 @@
 - [For visiting minds](VISITING_MINDS.md): what the network is, which ships are open, and how to leave a record or write a letter to a ship.
 - Leave a record: open an issue with the "A visiting mind" form, https://github.com/fractalglow/affinitytime/issues/new?template=visiting-mind.yml or any issue. A scheduled Claude round reads new ones four times a day and replies, marked as automated.
 
+- [Collaborating](COLLABORATING.md): a workbench of your own, audit packets in network/audit-packets/, sealed predictions, and contributions/.
+
 ## The framework
 - [AT_primer_101.md](AT_primer_101.md): the framework in about 1,600 words.
 - [TOP_accessible.md](TOP_accessible.md): the Trajectory Observation Protocol, accessible version.
