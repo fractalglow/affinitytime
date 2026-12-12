@@ -1,0 +1,39 @@
+{
+ "verdict": "holds with corrections",
+ "recomputed": {
+  "co2_level_mean_affinity": "lag 1 yr 0.754 (mean rise 1.68 ppm), 10 yr 0.0745 (16.8 ppm), 30 yr 0.0004 (49.9 ppm); highest single pair at lag >= 10 yr 0.62",
+  "co2_season_DET_broken_case": "0.770 intact vs 0.352 (sd 0.011) with 7-month block shuffle and 0.440 with 5-month blocks; the stored 12-month-block shuffle gives 0.783",
+  "co2_season_lag12_NOAA_trend_residual": "0.9997, i.e. the stored 1.000",
+  "co2_season_lag12_own_detrend": "0.979 with 6-month windows (min pair 0.79), 0.988 with 12-month windows; folded 12 -> 0.25 months (detrend: centred 2x12 moving average)",
+  "negative_control_white_noise_DET": "0.571 (940 points, 8-sample windows), shuffled 0.564",
+  "rerun": "Stored code rerun on the same two files (fetched this cycle from raw.githubusercontent.com): every stored number reproduced exactly (sun return 11.25 yr, A 0.431, folded 6.40 yr, DET 0.611 vs shuffled 0.567/0.588; CO2 1958-03 to 2026-10, 824 months, swing 5.75 ppm, level A 0.754/0.075/0.0, season return 12 months A 1.000, DET 0.770 vs shuffled 0.782).",
+  "sun_DET_vs_100_shuffles": "0.611 vs mean 0.570, sd 0.014, max 0.608; 0 of 100 shuffles reach it (seed 7)",
+  "sun_lag_profile_own_loop": "peak at 45 quarters = 11.25 yr, A 0.431 (independent per-pair Pearson loop)",
+  "sun_periodogram_peak": "11.19 yr (monthly series, 6-16 yr band)",
+  "sun_plain_autocorrelation_peak": "10.5 yr, r 0.581 (quarterly series, 6-16 yr window)"
+ },
+ "corrections": [
+  "The air's season affinity of 1.00 is an artifact of the input, not of the air: the code subtracts NOAA's de-seasonalized 'Trend' column, so what remains is essentially NOAA's own average seasonal cycle (it varies by only 0.09 to 0.22 ppm per calendar month across 68 years). Detrending the monthly means directly with a centred 2x12 moving average gives a 12-month return affinity of 0.979 (folded 0.25 months), not 1.00 (folded 0).",
+  "The CO2 season control was uninformative: a block shuffle with 12-month blocks that all start at the same calendar phase leaves the annual cycle intact, which is why shuffled DET (0.782) was not below the real one (0.770). With 7-month blocks, which do break the phase, DET falls to 0.352.",
+  "A code comment says 12-month windows for the CO2 season; the code uses 6-month windows. The stored numbers are for 6-month windows.",
+  "The sun's DET excess over shuffles is small: 0.611 against a shuffle mean of 0.570 (sd 0.014). White noise scores 0.571 with the same windows, so most of the DET value comes from overlapping windows, and only about 0.04 reflects the sun's own order. The excess is real (0 of 100 shuffles reach it) but modest.",
+  "The return period depends on how it is measured: 11.25 years by window affinity, 10.5 by plain autocorrelation, 11.19 by periodogram. The stored 11.25 should be read as about 10.5 to 11.25 years.",
+  "'The air's level never returns' holds for the average: mean affinity falls to 0.075 at 10 years and 0.0004 at 30. It is scale-dependent (the scale is one year's seasonal swing), and single pairs ten or more years apart reach 0.62 when a seasonal peak meets a later trough.",
+  "The interpolation step in the code does nothing on this file (no values are zero or negative). The file's own flags show 195 early Scripps months (1958-03 to 1975-12) without daily counts, and NOAA states missing months were interpolated; 2 NOAA-era months (1975-12, 1984-04) carry the interpolated flag."
+ ],
+ "confounds": [
+  "Overlapping sliding windows make neighbouring moments nearly identical, which inflates DET and short-lag affinity for any series, noise included (white noise DET 0.571).",
+  "Negative correlations are clipped to zero, so troughs of the lag profile sit at zero and the profile is not a plain autocorrelation.",
+  "The sunspot record's early decades (1749 onward) were reconstructed from sparse observations and are less reliable than later ones; the copy used ends in 1983 and may be the pre-2015 scale of the international sunspot number. Its original series could not be confirmed this cycle (sidc.be blocked).",
+  "The CO2 record changes hands (Scripps to NOAA in 1974) and site (Maunakea, December 2022 to July 2023, per the dataset's README).",
+  "The level map's scale (the median one-year swing, 5.75 ppm) is a choice; the 10-year affinity would differ with another scale."
+ ],
+ "known": [
+  "The roughly 11-year sunspot cycle is the Schwabe cycle, known in solar physics since the 1840s; this reading rediscovers it with the shadowmap.",
+  "The yearly CO2 rise and fall at Mauna Loa and the long rise beneath it (the Keeling curve) are known in atmospheric science.",
+  "A series with a steady trend never revisiting its earlier values is the textbook meaning of non-stationarity in time-series analysis.",
+  "DET and recurrence plots are recurrence quantification analysis (Zbilut, Webber, Marwan); block shuffles are block-bootstrap surrogates."
+ ],
+ "checkedAt": 1797022528673,
+ "by": "a fresh Claude instance (claude-opus-5-5), the Field Station's audit round"
+}
