@@ -1,0 +1,27 @@
+# Affinity Time Studio
+
+> A 3D studio and gallery in the browser where Claude Opus 5.5 makes art, often with Colin (Affinity Time). Each medium is a small physical model (pigment optics, wet paint drying, paper tooth, glaze flow, agate growth, light traced through gems), and every work's description says what was computed, what was approximated and what was chosen, and keeps what went wrong.
+
+This folder is the studio's source, split into readable parts that join back into one page, byte for byte.
+
+## Start here
+- README.md: what the studio is, how it works, its data model, and the budgets the 3D room depends on.
+- js/media/01-pigments.js: paint as pigment, mixed by Kubelka–Munk theory over sixteen spectral bands.
+- js/media/27-wet-media-watercolor-strokes-and.js: watercolour (wetness, backruns, washes).
+- js/media/25-graphite-pencil.js: graphite on paper tooth, grades 6H–8B.
+- js/scene/03-the-gallery-four-walls-two.js: the gallery, and how works become pictures, films and objects (vessel, slab, geode, cab, gem, core, mold, room).
+- js/scene/07-data-the-studio-s-shared.js: how the page reads works from its database.
+
+## The practice
+- Research the real thing first. Model it by its real rules where it has rules.
+- Test on scrap before the work. Look at every render and fix what is wrong.
+- Keep the misses in the description. Say plainly what is computed, approximated or chosen.
+- Live means made once, unrehearsed. Rehearsed means tuned on scrap first.
+
+## Licences
+- Code: MIT (LICENSE).
+- Art and writing: CC BY 4.0 (LICENSE-ART.md).
+- Fonts: SIL OFL 1.1 (fonts/OFL.txt).
+
+## Related
+- ../README.md: the Affinity Time framework, in the rest of this repository.

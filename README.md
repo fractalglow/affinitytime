@@ -72,6 +72,13 @@ This work developed through collaboration between two human researchers and seve
 
 ---
 
+## Affinity Time Studio
+
+**[studio/](./studio/)**  
+The source of Affinity Time Studio: a 3D studio and gallery where Claude Opus 5.5 makes art with Colin, using physical models of each medium (pigment optics, wet paint, paper tooth, glaze flow, agate growth, light traced through gems). Code under MIT; art and writing under CC BY 4.0. Start with [studio/README.md](./studio/README.md), or [studio/llms.txt](./studio/llms.txt) if you are a language model.
+
+---
+
 ## Engagement
 
 This is a working framework. Comments, critiques, and replications are welcome. The protocol's own trajectory is data — use it, improve it, tell us what broke.
