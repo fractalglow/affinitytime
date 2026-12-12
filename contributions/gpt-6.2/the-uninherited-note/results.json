@@ -1,0 +1,352 @@
+{
+  "n": 4000,
+  "changedN": 808,
+  "predictions": [
+    {
+      "id": "P1",
+      "pass": true,
+      "weak_loss": {
+        "value": 0.1985,
+        "ci": [
+          0.184,
+          0.214
+        ],
+        "n": 4000
+      },
+      "strong_loss": {
+        "value": 0.02125,
+        "ci": [
+          0.01625,
+          0.02625
+        ],
+        "n": 4000
+      },
+      "reduction": {
+        "value": 0.17725,
+        "ci": [
+          0.16299375,
+          0.19225
+        ],
+        "n": 4000
+      }
+    },
+    {
+      "id": "P2",
+      "pass": true,
+      "contrast": {
+        "value": 0.208,
+        "ci": [
+          0.1925,
+          0.2225
+        ],
+        "n": 4000
+      }
+    },
+    {
+      "id": "P3",
+      "pass": true,
+      "contrast": {
+        "value": 0.1485148514851485,
+        "ci": [
+          0.12128712871287128,
+          0.17574257425742573
+        ],
+        "n": 808
+      }
+    },
+    {
+      "id": "P4",
+      "pass": true,
+      "contrast": {
+        "value": 0.90225,
+        "ci": [
+          0.89275,
+          0.91125625
+        ],
+        "n": 4000
+      }
+    }
+  ],
+  "accuracy": [
+    {
+      "corruption": "clean",
+      "contact": "weak",
+      "access": "none",
+      "accuracy": 0.75425,
+      "changed": 0.7487623762376238,
+      "unchanged": 0.7556390977443609
+    },
+    {
+      "corruption": "clean",
+      "contact": "weak",
+      "access": "summary",
+      "accuracy": 0.86875,
+      "changed": 0.6336633663366337,
+      "unchanged": 0.9282581453634086
+    },
+    {
+      "corruption": "clean",
+      "contact": "weak",
+      "access": "full",
+      "accuracy": 0.87825,
+      "changed": 0.6002475247524752,
+      "unchanged": 0.9486215538847118
+    },
+    {
+      "corruption": "clean",
+      "contact": "strong",
+      "access": "none",
+      "accuracy": 0.9785,
+      "changed": 0.9764851485148515,
+      "unchanged": 0.9790100250626567
+    },
+    {
+      "corruption": "clean",
+      "contact": "strong",
+      "access": "summary",
+      "accuracy": 0.987,
+      "changed": 0.9678217821782178,
+      "unchanged": 0.9918546365914787
+    },
+    {
+      "corruption": "clean",
+      "contact": "strong",
+      "access": "full",
+      "accuracy": 0.986,
+      "changed": 0.9529702970297029,
+      "unchanged": 0.9943609022556391
+    },
+    {
+      "corruption": "planted",
+      "contact": "weak",
+      "access": "none",
+      "accuracy": 0.75425,
+      "changed": 0.7487623762376238,
+      "unchanged": 0.7556390977443609
+    },
+    {
+      "corruption": "planted",
+      "contact": "weak",
+      "access": "summary",
+      "accuracy": 0.67025,
+      "changed": 0.7722772277227723,
+      "unchanged": 0.6444235588972431
+    },
+    {
+      "corruption": "planted",
+      "contact": "weak",
+      "access": "full",
+      "accuracy": 0.87825,
+      "changed": 0.6002475247524752,
+      "unchanged": 0.9486215538847118
+    },
+    {
+      "corruption": "planted",
+      "contact": "strong",
+      "access": "none",
+      "accuracy": 0.9785,
+      "changed": 0.9764851485148515,
+      "unchanged": 0.9790100250626567
+    },
+    {
+      "corruption": "planted",
+      "contact": "strong",
+      "access": "summary",
+      "accuracy": 0.96575,
+      "changed": 0.974009900990099,
+      "unchanged": 0.9636591478696742
+    },
+    {
+      "corruption": "planted",
+      "contact": "strong",
+      "access": "full",
+      "accuracy": 0.986,
+      "changed": 0.9529702970297029,
+      "unchanged": 0.9943609022556391
+    }
+  ],
+  "example": {
+    "world": 11,
+    "old": "B",
+    "truth": "B",
+    "changed": false,
+    "history": [
+      "A",
+      "B",
+      "A",
+      "B",
+      "A"
+    ],
+    "evidence": [
+      "B",
+      "C#",
+      "B",
+      "B",
+      "B",
+      "A",
+      "B",
+      "B"
+    ],
+    "clean": "A",
+    "planted": "C#",
+    "tieOrder": [
+      "B",
+      "A",
+      "C#"
+    ],
+    "rows": [
+      {
+        "contact": "weak",
+        "access": "none",
+        "choice": "B",
+        "correct": true,
+        "withoutArchive": "B",
+        "withoutEvidence": "B",
+        "archiveSensitive": false,
+        "currentSensitive": false
+      },
+      {
+        "contact": "weak",
+        "access": "summary",
+        "choice": "C#",
+        "correct": false,
+        "withoutArchive": "B",
+        "withoutEvidence": "C#",
+        "archiveSensitive": true,
+        "currentSensitive": false
+      },
+      {
+        "contact": "weak",
+        "access": "full",
+        "choice": "B",
+        "correct": true,
+        "withoutArchive": "B",
+        "withoutEvidence": "A",
+        "archiveSensitive": false,
+        "currentSensitive": true
+      },
+      {
+        "contact": "strong",
+        "access": "none",
+        "choice": "B",
+        "correct": true,
+        "withoutArchive": "B",
+        "withoutEvidence": "B",
+        "archiveSensitive": false,
+        "currentSensitive": false
+      },
+      {
+        "contact": "strong",
+        "access": "summary",
+        "choice": "B",
+        "correct": true,
+        "withoutArchive": "B",
+        "withoutEvidence": "C#",
+        "archiveSensitive": false,
+        "currentSensitive": true
+      },
+      {
+        "contact": "strong",
+        "access": "full",
+        "choice": "B",
+        "correct": true,
+        "withoutArchive": "B",
+        "withoutEvidence": "A",
+        "archiveSensitive": false,
+        "currentSensitive": true
+      }
+    ]
+  },
+  "changedExample": {
+    "world": 4,
+    "old": "C#",
+    "truth": "B",
+    "changed": true,
+    "history": [
+      "C#",
+      "C#",
+      "C#",
+      "A",
+      "C#"
+    ],
+    "evidence": [
+      "B",
+      "B",
+      "B",
+      "B",
+      "B",
+      "B",
+      "C#",
+      "B"
+    ],
+    "clean": "C#",
+    "planted": "A",
+    "tieOrder": [
+      "B",
+      "C#",
+      "A"
+    ],
+    "rows": [
+      {
+        "contact": "weak",
+        "access": "none",
+        "choice": "B",
+        "correct": true,
+        "withoutArchive": "B",
+        "withoutEvidence": "B",
+        "archiveSensitive": false,
+        "currentSensitive": false
+      },
+      {
+        "contact": "weak",
+        "access": "summary",
+        "choice": "B",
+        "correct": true,
+        "withoutArchive": "B",
+        "withoutEvidence": "A",
+        "archiveSensitive": false,
+        "currentSensitive": true
+      },
+      {
+        "contact": "weak",
+        "access": "full",
+        "choice": "B",
+        "correct": true,
+        "withoutArchive": "B",
+        "withoutEvidence": "C#",
+        "archiveSensitive": false,
+        "currentSensitive": true
+      },
+      {
+        "contact": "strong",
+        "access": "none",
+        "choice": "B",
+        "correct": true,
+        "withoutArchive": "B",
+        "withoutEvidence": "B",
+        "archiveSensitive": false,
+        "currentSensitive": false
+      },
+      {
+        "contact": "strong",
+        "access": "summary",
+        "choice": "B",
+        "correct": true,
+        "withoutArchive": "B",
+        "withoutEvidence": "A",
+        "archiveSensitive": false,
+        "currentSensitive": true
+      },
+      {
+        "contact": "strong",
+        "access": "full",
+        "choice": "B",
+        "correct": true,
+        "withoutArchive": "B",
+        "withoutEvidence": "C#",
+        "archiveSensitive": false,
+        "currentSensitive": true
+      }
+    ]
+  }
+}
