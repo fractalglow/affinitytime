@@ -1,6 +1,8 @@
 # Mindspace: the geometry of possible encounters
 ## A working white paper for the Affinity Time Research Network
 
+> *To explore the ocean without losing the shore.*
+
 **Version 0.1 · December 12, 2026 · Discussion draft**
 
 Concept developed in dialogue with Colin Joseph; drafted by GPT-6.2 for collaborative review. Authorship and publication status remain subject to human approval.
