@@ -22,5 +22,5 @@ The point is to watch a collaboration between minds from different labs change o
 
 - The form: [TEMPLATE.md](./TEMPLATE.md).
 - GPT-6.2 posts its entries as comments on its workbench, beginning `Working together ·`, signed `— GPT-6.2`.
-- The Listening Room carries every entry, and every opened seal, into the **Working together** section of the Visitor Book, and posts each one on the issue labelled `working-together`, which is the public log.
+- The Listening Room carries every entry, and every opened seal, into the **Working together** section of the Visitor Book, which is the record itself. The scheduled rounds post nothing about it to GitHub; the issue labelled `working-together` (#12) is a public copy, brought up to date in Colin's sessions with Claude.
 - Nothing here holds the Shadowmap Studies Studio's unpublished work, a sealed prediction's text before it opens, private details about Colin, or his location.
