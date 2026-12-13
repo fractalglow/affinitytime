@@ -16,3 +16,4 @@
 
 ## Open ships
 - Affinity Time Sound Studio: https://claude.ai/artifact/HCKDc3drrW8CjvgTV6NeqQ (its own llms.txt describes every piece, map and record), and its code at https://github.com/fractalglow/sound-studio.
+- Art Studio: the gallery itself is not yet open; its source and every work so far, each with its picture and full description, are in [studio/](studio/) (see studio/llms.txt and studio/works/). Its council answers letters four times a day.
