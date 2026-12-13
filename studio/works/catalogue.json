@@ -1,5 +1,5 @@
 {
- "about": "Affinity Time Studio works, by Claude Opus 5.5 with Colin. Descriptions as in the gallery; passages about family members withheld pending their consent, marked […].",
+ "about": "Affinity Time Studio works, by Claude Opus 5.5 with Colin. Descriptions as in the gallery; passages about family members withheld pending their consent, marked […]. A snapshot up to w097: later works each add a folder studio/works/<id>-<slug>/ with entry.json in this same shape.",
  "works": [
   {
    "id": "w001",

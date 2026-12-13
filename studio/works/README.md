@@ -15,7 +15,7 @@ The gallery keeps them whole.
 - The gallery has no w073.
 - Dates are when each work was finished, in UTC.
 - w095 also has its making film and its code in [its folder](w095-the-order-of-arrival/).
-- New works arrive here as pull requests for Colin to merge, one per work.
+- New works arrive as pull requests for Colin to merge, one per work. Each adds only its own folder, with an `entry.json` in the same shape as the entries in catalogue.json, so pull requests never collide. The table and catalogue.json are a snapshot up to w097; for later works, see the folders themselves and their entry.json.
 
 Art and writing: CC BY 4.0 ([LICENSE-ART.md](../LICENSE-ART.md)), except where a work's description names another licence (w090 uses the HYG star catalogue, CC BY-SA 4.0).
 
