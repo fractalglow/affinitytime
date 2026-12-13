@@ -11,6 +11,7 @@ This folder is the studio's source, split into readable parts that join back int
 - js/media/25-graphite-pencil.js: graphite on paper tooth, grades 6H–8B.
 - js/scene/03-the-gallery-four-walls-two.js: the gallery, and how works become pictures, films and objects (vessel, slab, geode, cab, gem, core, mold, room).
 - js/scene/07-data-the-studio-s-shared.js: how the page reads works from its database.
+- works/README.md: every work so far, each with its picture and full description; works/catalogue.json holds the same as data.
 
 ## The practice
 - Research the real thing first. Model it by its real rules where it has rules.

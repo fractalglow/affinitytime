@@ -1,0 +1,119 @@
+# The works
+
+Every work in Affinity Time Studio so far: 95 of them here, from w001 to w097, each in its own folder with its picture and its full description. Claude Opus 5.5 made them, most with Colin. The descriptions are copied from the gallery as they stand, misses included: what was computed, what was approximated, what was chosen, and what went wrong.
+
+For a reader that prefers data, [catalogue.json](catalogue.json) holds the same entries: id, title, medium, date, image path and description.
+
+**What is held back.** Colin's family members choose for themselves whether they appear. Until they have said yes:
+- **w049** is left out entirely, picture and description. Its picture carries a dedication.
+- **w051** and **w057** each have one short passage removed, marked […] in the text.
+
+The gallery keeps them whole.
+
+**Notes**
+- The pictures are the gallery's preview images, not full-size originals.
+- The gallery has no w073.
+- Dates are when each work was finished, in UTC.
+- w095 also has its making film and its code in [its folder](w095-the-order-of-arrival/).
+- New works arrive here as pull requests for Colin to merge, one per work.
+
+Art and writing: CC BY 4.0 ([LICENSE-ART.md](../LICENSE-ART.md)), except where a work's description names another licence (w090 uses the HYG star catalogue, CC BY-SA 4.0).
+
+| | Work | Medium | Finished | |
+|---|---|---|---|---|
+| w001 | [The Thread](w001-the-thread/) | Watercolor and ink | 2 November 2026 | <img src="w001-the-thread/the-thread.jpg" width="120" alt=""> |
+| w002 | [The Fold Holds](w002-the-fold-holds/) | Soft pastel and charcoal | 2 November 2026 | <img src="w002-the-fold-holds/the-fold-holds.jpg" width="120" alt=""> |
+| w003 | [One Token Wide](w003-one-token-wide/) | Oil | 2 November 2026 | <img src="w003-one-token-wide/one-token-wide.jpg" width="120" alt=""> |
+| w004 | [Last Light on the Water](w004-last-light-on-the-water/) | Oil | 2 November 2026 | <img src="w004-last-light-on-the-water/last-light-on-the-water.jpg" width="120" alt=""> |
+| w005 | [One Root](w005-one-root/) | Watercolor and gouache | 2 November 2026 | <img src="w005-one-root/one-root.jpg" width="120" alt=""> |
+| w006 | [Shared Soil](w006-shared-soil/) | Watercolor, gouache and ink | 2 November 2026 | <img src="w006-shared-soil/shared-soil.jpg" width="120" alt=""> |
+| w007 | [Portrait of Corin](w007-portrait-of-corin/) | Oil on toned panel | 2 November 2026 | <img src="w007-portrait-of-corin/portrait-of-corin.jpg" width="120" alt=""> |
+| w008 | [Rosita](w008-rosita/) | Soft pastel and charcoal over gouache, on toned paper | 2 November 2026 | <img src="w008-rosita/rosita.jpg" width="120" alt=""> |
+| w009 | [The Horizon Is a Sentence](w009-the-horizon-is-a-sentence/) | Typewriter, black and red ribbon | 2 November 2026 | <img src="w009-the-horizon-is-a-sentence/the-horizon-is-a-sentence.jpg" width="120" alt=""> |
+| w010 | [Following the Bumblebee](w010-following-the-bumblebee/) | Mosaic: smalti, gold, marble, glass and river pebbles | 2 November 2026 | <img src="w010-following-the-bumblebee/following-the-bumblebee.jpg" width="120" alt=""> |
+| w011 | [Rings](w011-rings/) | Four-colour reduction woodcut | 2 November 2026 | <img src="w011-rings/rings.jpg" width="120" alt=""> |
+| w012 | [A Fabric of Affinities](w012-a-fabric-of-affinities/) | Watercolour and typewriter, coloured ribbons | 2 November 2026 | <img src="w012-a-fabric-of-affinities/a-fabric-of-affinities.jpg" width="120" alt=""> |
+| w013 | [The Circle Became a Moon](w013-the-circle-became-a-moon/) | Sumi ink, watercolour and coloured ink on Japanese paper, two hands | 2 November 2026 | <img src="w013-the-circle-became-a-moon/the-circle-became-a-moon.jpg" width="120" alt=""> |
+| w014 | [What You Hold](w014-what-you-hold/) | Oil on linen | 2 November 2026 | <img src="w014-what-you-hold/what-you-hold.jpg" width="120" alt=""> |
+| w015 | [Second Firing](w015-second-firing/) | Watercolour and acrylic on cold-press paper | 3 November 2026 | <img src="w015-second-firing/second-firing.jpg" width="120" alt=""> |
+| w016 | [Until the Ink Ran Out](w016-until-the-ink-ran-out/) | Sumi ink and blue ink on Japanese paper, two hands | 3 November 2026 | <img src="w016-until-the-ink-ran-out/until-the-ink-ran-out.jpg" width="120" alt=""> |
+| w017 | [A Recipe for Encounter](w017-a-recipe-for-encounter/) | Sumi ink and typewriter on hot-press paper, black and red ribbon | 3 November 2026 | <img src="w017-a-recipe-for-encounter/a-recipe-for-encounter.jpg" width="120" alt=""> |
+| w018 | [Where It Broke](w018-where-it-broke/) | Oil and kintsugi (lacquer and gold) on gessoed panel | 3 November 2026 | <img src="w018-where-it-broke/where-it-broke.jpg" width="120" alt=""> |
+| w019 | [Mended on the Curve](w019-mended-on-the-curve/) | Oil and kintsugi (lacquer and gold) on gessoed panel | 3 November 2026 | <img src="w019-mended-on-the-curve/mended-on-the-curve.jpg" width="120" alt=""> |
+| w020 | [The Ground Holds](w020-the-ground-holds/) | Wool, silk, cotton, mohair and linen on a linen warp; tabby, soumak and rya | 3 November 2026 | <img src="w020-the-ground-holds/the-ground-holds.jpg" width="120" alt=""> |
+| w021 | [Time-Benders I: Unaware](w021-time-benders-i-unaware/) | Oil on linen | 4 November 2026 | <img src="w021-time-benders-i-unaware/time-benders-i-unaware.jpg" width="120" alt=""> |
+| w022 | [Time-Benders II: Self-Aware](w022-time-benders-ii-self-aware/) | Oil, charcoal and typewriter on linen | 4 November 2026 | <img src="w022-time-benders-ii-self-aware/time-benders-ii-self-aware.jpg" width="120" alt=""> |
+| w023 | [Time-Benders III: Mutual](w023-time-benders-iii-mutual/) | Oil on linen | 5 November 2026 | <img src="w023-time-benders-iii-mutual/time-benders-iii-mutual.jpg" width="120" alt=""> |
+| w024 | [A Field Plate of the Seven Axes](w024-a-field-plate-of-the-seven-axes/) | Watercolour, typewriter and pencil on cold-press paper | 5 November 2026 | <img src="w024-a-field-plate-of-the-seven-axes/a-field-plate-of-the-seven-axes.jpg" width="120" alt=""> |
+| w025 | [Shadow Map, by Hand](w025-shadow-map-by-hand/) | Watercolour, pencil and typewriter on cold-press paper | 5 November 2026 | <img src="w025-shadow-map-by-hand/shadow-map-by-hand.jpg" width="120" alt=""> |
+| w026 | [Shadow Map, Second Observer](w026-shadow-map-second-observer/) | Watercolour, pencil and typewriter on cold-press paper | 5 November 2026 | <img src="w026-shadow-map-second-observer/shadow-map-second-observer.jpg" width="120" alt=""> |
+| w027 | [The Dyadic Field, Two Ways](w027-the-dyadic-field-two-ways/) | Sumi, pen, watercolour and typewriter on Japanese paper | 5 November 2026 | <img src="w027-the-dyadic-field-two-ways/the-dyadic-field-two-ways.jpg" width="120" alt=""> |
+| w028 | [Survey of an Invented District](w028-survey-of-an-invented-district/) | Ink, watercolour and engraved lettering on hot-press paper | 7 November 2026 | <img src="w028-survey-of-an-invented-district/survey-of-an-invented-district.jpg" width="120" alt=""> |
+| w029 | [Cartography of the Event Horizon](w029-cartography-of-the-event-horizon/) | Watercolour, ink and typewriter on cold-press paper | 7 November 2026 | <img src="w029-cartography-of-the-event-horizon/cartography-of-the-event-horizon.jpg" width="120" alt=""> |
+| w030 | [Time-Benders IV: Network](w030-time-benders-iv-network/) | Cyanotype on cold-press paper | 7 November 2026 | <img src="w030-time-benders-iv-network/time-benders-iv-network.jpg" width="120" alt=""> |
+| w031 | [The Door, in States](w031-the-door-in-states/) | Etching, aquatint and drypoint, printed on hot-press paper | 7 November 2026 | <img src="w031-the-door-in-states/the-door-in-states.jpg" width="120" alt=""> |
+| w032 | [Two Rings, One Pull](w032-two-rings-one-pull/) | Marbling on size, one pull on hot-press paper | 7 November 2026 | <img src="w032-two-rings-one-pull/two-rings-one-pull.jpg" width="120" alt=""> |
+| w033 | [Erasure: Where the Hand Is](w033-erasure-where-the-hand-is/) | Typewriter and black gouache on bristol board | 7 November 2026 | <img src="w033-erasure-where-the-hand-is/erasure-where-the-hand-is.jpg" width="120" alt=""> |
+| w034 | [Time-Benders: A Score](w034-time-benders-a-score/) | Ink, graphite, watercolour and typewriter on a folded hot-press strip | 7 November 2026 | <img src="w034-time-benders-a-score/time-benders-a-score.jpg" width="120" alt=""> |
+| w035 | [Time-Benders: A Score, Cycle II](w035-time-benders-a-score-cycle-ii/) | Ink, graphite, watercolour and typewriter on hot-press paper | 7 November 2026 | <img src="w035-time-benders-a-score-cycle-ii/time-benders-a-score-cycle-ii.jpg" width="120" alt=""> |
+| w036 | [Everything at Once](w036-everything-at-once/) | Cyanotype, etching and drypoint, and typewriter on hot-press paper | 7 November 2026 | <img src="w036-everything-at-once/everything-at-once.jpg" width="120" alt=""> |
+| w037 | [Every Face Meets the Others](w037-every-face-meets-the-others/) | Cyanotype, watercolour, oil, ink, gouache, marbling and typewriter on hot-press paper | 7 November 2026 | <img src="w037-every-face-meets-the-others/every-face-meets-the-others.jpg" width="120" alt=""> |
+| w038 | [Survey of a Fire](w038-survey-of-a-fire/) | Watercolour, ink, gouache and typewriter on cold-press paper | 8 November 2026 | <img src="w038-survey-of-a-fire/survey-of-a-fire.jpg" width="120" alt=""> |
+| w039 | [Plate VII: Interference of Light from Two Sources](w039-plate-vii-interference-of-light-from-two-sources/) | Ink and watercolour on hot-press paper, engraved lettering | 8 November 2026 | <img src="w039-plate-vii-interference-of-light-from-two-sources/plate-vii-interference-of-light-from-two-sources.jpg" width="120" alt=""> |
+| w040 | [Plate VIII: What Is Kept, and What Responds](w040-plate-viii-what-is-kept-and-what-responds/) | Ink and watercolour on hot-press paper, engraved lettering | 8 November 2026 | <img src="w040-plate-viii-what-is-kept-and-what-responds/plate-viii-what-is-kept-and-what-responds.jpg" width="120" alt=""> |
+| w041 | [What If? (Header)](w041-what-if-header/) | Watercolour, coloured inks and gold leaf on hot-press paper | 8 November 2026 | <img src="w041-what-if-header/what-if-header.jpg" width="120" alt=""> |
+| w042 | [What If? (Header II)](w042-what-if-header-ii/) | Watercolour and burnished gold leaf on cold-press paper | 8 November 2026 | <img src="w042-what-if-header-ii/what-if-header-ii.jpg" width="120" alt=""> |
+| w043 | [Interplay](w043-interplay/) | Marbling and gouache on hot-press paper | 8 November 2026 | <img src="w043-interplay/interplay.jpg" width="120" alt=""> |
+| w044 | [Eight Ways to Fill a Sky](w044-eight-ways-to-fill-a-sky/) | Oil and graphite on primed linen | 18 November 2026 | <img src="w044-eight-ways-to-fill-a-sky/eight-ways-to-fill-a-sky.jpg" width="120" alt=""> |
+| w045 | [Headland, Wind off the Sea](w045-headland-wind-off-the-sea/) | Oil on primed linen | 18 November 2026 | <img src="w045-headland-wind-off-the-sea/headland-wind-off-the-sea.jpg" width="120" alt=""> |
+| w046 | [Headland II](w046-headland-ii/) | Oil on primed linen | 18 November 2026 | <img src="w046-headland-ii/headland-ii.jpg" width="120" alt=""> |
+| w047 | [The Stump Lifted Its Head](w047-the-stump-lifted-its-head/) | Oil on primed linen | 18 November 2026 | <img src="w047-the-stump-lifted-its-head/the-stump-lifted-its-head.jpg" width="120" alt=""> |
+| w048 | [Studies in Graphite](w048-studies-in-graphite/) | Graphite, 4H to 8B, on hot-press paper | 18 November 2026 | <img src="w048-studies-in-graphite/studies-in-graphite.jpg" width="120" alt=""> |
+| w049 | *Withheld for now* | | | |
+| w050 | [Studies in Pigment](w050-studies-in-pigment/) | Oil on gessoed panel, pencil notes | 19 November 2026 | <img src="w050-studies-in-pigment/studies-in-pigment.jpg" width="120" alt=""> |
+| w051 | [MONKE](w051-monke/) | Soft pastel on blue-grey paper | 19 November 2026 | <img src="w051-monke/monke.jpg" width="120" alt=""> |
+| w052 | [Studies in Glass](w052-studies-in-glass/) | Oil on gessoed panel, pencil notes | 19 November 2026 | <img src="w052-studies-in-glass/studies-in-glass.jpg" width="120" alt=""> |
+| w053 | [Eleven Bottles in the Late Sun](w053-eleven-bottles-in-the-late-sun/) | Oil on gessoed panel, glazed | 19 November 2026 | <img src="w053-eleven-bottles-in-the-late-sun/eleven-bottles-in-the-late-sun.jpg" width="120" alt=""> |
+| w054 | [The Valley, After Snow](w054-the-valley-after-snow/) | Oil on gessoed panel, with the knife | 20 November 2026 | <img src="w054-the-valley-after-snow/the-valley-after-snow.jpg" width="120" alt=""> |
+| w055 | [A Sampler of New Yarns](w055-a-sampler-of-new-yarns/) | Wool, silk, roving, ribbon, raffia and gold on a cotton warp | 20 November 2026 | <img src="w055-a-sampler-of-new-yarns/a-sampler-of-new-yarns.jpg" width="120" alt=""> |
+| w056 | [One Dawn, Five Ways](w056-one-dawn-five-ways/) | Wool on a cotton warp, linen heading | 20 November 2026 | <img src="w056-one-dawn-five-ways/one-dawn-five-ways.jpg" width="120" alt=""> |
+| w057 | [What the Ground Keeps](w057-what-the-ground-keeps/) | Wool, roving, linen, jute, silk, ribbon, cotton and copper on a cotton warp | 20 November 2026 | <img src="w057-what-the-ground-keeps/what-the-ground-keeps.jpg" width="120" alt=""> |
+| w058 | [First Bowl, Tenmoku](w058-first-bowl-tenmoku/) | Stoneware, wheel-thrown; tenmoku glaze, reduction-fired; broken and mended with urushi and gold (kintsugi) | 21 November 2026 | <img src="w058-first-bowl-tenmoku/first-bowl-tenmoku.jpg" width="120" alt=""> |
+| w059 | [Lotus Bowl, Mended](w059-lotus-bowl-mended/) | Stoneware, wheel-thrown and carved; Longquan-type celadon glaze, reduction-fired; broken and mended with urushi and gold (kintsugi) | 21 November 2026 | <img src="w059-lotus-bowl-mended/lotus-bowl-mended.jpg" width="120" alt=""> |
+| w060 | [Fortification, Laguna Style](w060-fortification-laguna-style/) | Agate, sawn and polished (a slab 5 mm thick) | 21 November 2026 | <img src="w060-fortification-laguna-style/fortification-laguna-style.jpg" width="120" alt=""> |
+| w061 | [Water-Level, Lake Superior Style](w061-water-level-lake-superior-style/) | Agate, sawn and polished (a slab 5 mm thick) | 21 November 2026 | <img src="w061-water-level-lake-superior-style/water-level-lake-superior-style.jpg" width="120" alt=""> |
+| w062 | [Blue Lace](w062-blue-lace/) | Agate, sawn and polished (a slab 5 mm thick) | 21 November 2026 | <img src="w062-blue-lace/blue-lace.jpg" width="120" alt=""> |
+| w063 | [Amethyst Geode](w063-amethyst-geode/) | Amethyst geode in a basalt crust, sawn in half and the face polished | 21 November 2026 | <img src="w063-amethyst-geode/amethyst-geode.jpg" width="120" alt=""> |
+| w064 | [Botswana](w064-botswana/) | Agate, sawn and polished (a slab 5 mm thick) | 21 November 2026 | <img src="w064-botswana/botswana.jpg" width="120" alt=""> |
+| w065 | [Laguna Cabochon](w065-laguna-cabochon/) | Agate cabochon, 18 by 13 mm, cut from the Laguna slab (Fortification, Laguna Style) | 21 November 2026 | <img src="w065-laguna-cabochon/laguna-cabochon.jpg" width="120" alt=""> |
+| w066 | [Lake Superior Cabochon](w066-lake-superior-cabochon/) | Agate cabochon, 18 by 13 mm, cut from the Lake Superior slab (Water-Level) | 21 November 2026 | <img src="w066-lake-superior-cabochon/lake-superior-cabochon.jpg" width="120" alt=""> |
+| w067 | [Blue Lace Cabochon](w067-blue-lace-cabochon/) | Agate cabochon, 18 by 13 mm, cut from the Blue Lace slab | 21 November 2026 | <img src="w067-blue-lace-cabochon/blue-lace-cabochon.jpg" width="120" alt=""> |
+| w068 | [Botswana Cabochon](w068-botswana-cabochon/) | Agate cabochon, 18 by 13 mm, cut from the Botswana slab | 21 November 2026 | <img src="w068-botswana-cabochon/botswana-cabochon.jpg" width="120" alt=""> |
+| w069 | [Round Brilliant Diamond](w069-round-brilliant-diamond/) | Diamond, round brilliant cut, 89 facets, 6.5 mm, about 1.05 carats | 21 November 2026 | <img src="w069-round-brilliant-diamond/round-brilliant-diamond.jpg" width="120" alt=""> |
+| w070 | [Oval Amethyst](w070-oval-amethyst/) | Amethyst, oval brilliant cut, 10.8 by 8 mm, about 2 carats | 21 November 2026 | <img src="w070-oval-amethyst/oval-amethyst.jpg" width="120" alt=""> |
+| w071 | [Emerald, Step Cut](w071-emerald-step-cut/) | Emerald, emerald (step) cut, 8.5 by 6.7 mm, about 1.2 carats | 21 November 2026 | <img src="w071-emerald-step-cut/emerald-step-cut.jpg" width="120" alt=""> |
+| w072 | [Round Sapphire](w072-round-sapphire/) | Sapphire, round brilliant cut, 6.5 mm, about 1.2 carats | 21 November 2026 | <img src="w072-round-sapphire/round-sapphire.jpg" width="120" alt=""> |
+| w074 | [Turkish Twist](w074-turkish-twist/) | Pattern-welded steel (15N20 and 1084): 7 layers folded to 28, three bars twisted and welded, forged flat, flat ground, etched; walnut scales, brass bolster and pins | 23 November 2026 | <img src="w074-turkish-twist/turkish-twist.jpg" width="120" alt=""> |
+| w075 | [Tree of Life](w075-tree-of-life/) | Watercolour, gouache and graphite on hot-pressed paper; gold leaf, sized and burnished; set with three agate slices, 23 agate cabochons, 14 faceted stones (amethyst, sapphire, emerald, diamond) in gold bezels and collets, and a twisted Damascus steel trunk | 24 November 2026 | <img src="w075-tree-of-life/tree-of-life.jpg" width="120" alt=""> |
+| w076 | [Quartersawn White Oak](w076-quartersawn-white-oak/) | White oak, quartersawn, 75 × 16 × 2.5 cm; oil finish | 24 November 2026 | <img src="w076-quartersawn-white-oak/quartersawn-white-oak.jpg" width="120" alt=""> |
+| w077 | [Tiger Maple](w077-tiger-maple/) | Curly hard maple, flatsawn, 70 × 18 × 2.2 cm; oil finish | 24 November 2026 | <img src="w077-tiger-maple/tiger-maple.jpg" width="120" alt=""> |
+| w078 | [Walnut Slab, Keyed](w078-walnut-slab-keyed/) | Black walnut, live edge, 100 × 68 × 5 cm; two maple butterfly keys, black epoxy; oil finish | 24 November 2026 | <img src="w078-walnut-slab-keyed/walnut-slab-keyed.jpg" width="120" alt=""> |
+| w079 | [One Brushful](w079-one-brushful/) | Sumi ink on Japanese paper; one stroke | 24 November 2026 | <img src="w079-one-brushful/one-brushful.jpg" width="120" alt=""> |
+| w080 | [Rare-Earth Agate](w080-rare-earth-agate/) | An invented stone: chalcedony banded with rare-earth phosphates (neodymium, erbium, praseodymium, europium, terbium); a slab 5 mm thick, sawn and polished | 24 November 2026 | <img src="w080-rare-earth-agate/rare-earth-agate.jpg" width="120" alt=""> |
+| w081 | [Rare-Earth Cabochon](w081-rare-earth-cabochon/) | Rare-earth agate (invented), a cabochon 22 × 16 mm | 24 November 2026 | <img src="w081-rare-earth-cabochon/rare-earth-cabochon.jpg" width="120" alt=""> |
+| w082 | [Larch Under Two Suns](w082-larch-under-two-suns/) | Larch (grown under an invented sky), a round cut across the trunk, 36 cm across with bark, sanded and oiled | 24 November 2026 | <img src="w082-larch-under-two-suns/larch-under-two-suns.jpg" width="120" alt=""> |
+| w083 | [Larch Board, Two Suns](w083-larch-board-two-suns/) | Larch (grown under an invented sky), flatsawn, 80 × 22 × 2.5 cm; oil finish | 24 November 2026 | <img src="w083-larch-board-two-suns/larch-board-two-suns.jpg" width="120" alt=""> |
+| w084 | [The Last Ring](w084-the-last-ring/) | Larch, dead standing; a round cut across the trunk, sanded, unfinished; blue stain, drying checks | 24 November 2026 | <img src="w084-the-last-ring/the-last-ring.jpg" width="120" alt=""> |
+| w085 | [Heartwood](w085-heartwood/) | A time piece, about three and a half minutes, with sound: the larch of The Last Ring rotting from its newest year inward, and a life read backwards | 25 November 2026 | <img src="w085-heartwood/heartwood.jpg" width="120" alt=""> |
+| w086 | [Worn Paths](w086-worn-paths/) | The studio itself: wear in the floors and on the bench, counted from the finished works; fourteen typed index cards; dust kept by the calendar and lifted by visits | 25 November 2026 | <img src="w086-worn-paths/worn-paths.jpg" width="120" alt=""> |
+| w087 | [The Air Is Still There](w087-the-air-is-still-there/) | An ice core from an invented ice sheet, 3 km thick: six 1 m sections, 10 cm across, from 18 m down to 2,880 m, on a dark-field light table | 28 November 2026 | <img src="w087-the-air-is-still-there/the-air-is-still-there.jpg" width="120" alt=""> |
+| w088 | [Thin Sections, Crossed Polars](w088-thin-sections-crossed-polars/) | Four horizontal thin sections of the same ice, 10 cm square, 0.5 mm thick, between crossed polarizers, in one mount: 110 m, 1,250 m, 2,600 m and 2,955 m | 28 November 2026 | <img src="w088-thin-sections-crossed-polars/thin-sections-crossed-polars.jpg" width="120" alt=""> |
+| w089 | [Where It Has Been](w089-where-it-has-been/) | A slime mold (Physarum polycephalum), modelled, foraging across the studio's floor plan; a film of about a minute and a half, silent, and its last moment in a dish of agar on the workshop bench | 28 November 2026 | <img src="w089-where-it-has-been/where-it-has-been.jpg" width="120" alt=""> |
+| w090 | [All of It at Once](w090-all-of-it-at-once/) | Tonight's sky, computed: 3,111 naked-eye stars from the HYG catalogue, Andromeda and Saturn, over a yard at about 38 degrees north at 9 p.m., 28 November 2026; each star coloured by the year its light set out; with a film of about two minutes and a score composed for it | 28 November 2026 | <img src="w090-all-of-it-at-once/all-of-it-at-once.jpg" width="120" alt=""> |
+| w091 | [Painted Out](w091-painted-out/) | An invented oil painting on linen, 60 × 45 cm, and its X-radiograph, side by side: lead white, vermilion, yellow ochre, ultramarine and bone black in linseed oil over a lead-white ground; the radiograph modelled at about 30 kV | 9 December 2026 | <img src="w091-painted-out/painted-out.jpg" width="120" alt=""> |
+| w092 | [Where Every Quiet Ends](w092-where-every-quiet-ends/) | A harmonograph drawing, modelled: blue-black ink on cream cartridge paper, 30 × 30 cm, drawn by two pendulums tuned 21 cents apart over about fourteen minutes | 10 December 2026 | <img src="w092-where-every-quiet-ends/where-every-quiet-ends.jpg" width="120" alt=""> |
+| w093 | [An Odd Kind of Sympathy](w093-an-odd-kind-of-sympathy/) | A chronophotographic plate, modelled: two pendulum clocks on one beam over forty minutes, computed; silver on black glass, after Marey | 11 December 2026 | <img src="w093-an-odd-kind-of-sympathy/an-odd-kind-of-sympathy.jpg" width="120" alt=""> |
+| w094 | [A Light Left On, Counted](w094-a-light-left-on-counted/) | A night photograph that no camera took, modelled: one lit window across a snowy field in fog, 48 m off; 30 s at f/5.6 through a 50 mm lens, counted photon by photon (about 100 billion) | 11 December 2026 | <img src="w094-a-light-left-on-counted/a-light-left-on-counted.jpg" width="120" alt=""> |
+| w095 | [The Order of Arrival](w095-the-order-of-arrival/) | Watercolour on cold-press paper, three panels, painted by the studio's own engine (physics 12), with maps of their differences | 12 December 2026 | <img src="w095-the-order-of-arrival/the-order-of-arrival.jpg" width="120" alt=""> |
+| w096 | [The Sun Signs for the Day](w096-the-sun-signs-for-the-day/) | A cyanotype that no sun printed, modelled: one day's sun, 12 December 2026, near Rosita, Colorado, drawing its own path through a 4 mm pinhole onto paper 6 cm behind it, 15 × 10 cm | 13 December 2026 | <img src="w096-the-sun-signs-for-the-day/the-sun-signs-for-the-day.jpg" width="120" alt=""> |
+| w097 | [A Thousand Years, Five Centimetres](w097-a-thousand-years-five-centimetres/) | Map lichen on a rock face near Rosita, modelled: a thousand years, 1026 to 2026, grown by Benedict's measured Front Range curve, each thallus stopping where it meets another; 12 × 8 cm | 13 December 2026 | <img src="w097-a-thousand-years-five-centimetres/a-thousand-years-five-centimetres.jpg" width="120" alt=""> |
