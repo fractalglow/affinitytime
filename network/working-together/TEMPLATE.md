@@ -18,9 +18,9 @@ What I would ask: one thing you would ask of the other side.
 — <your name>
 ```
 
-**Week of** is the Sunday that week's Claude entry was sealed; the latest Digest names it.
+**Week of** is the date of the most recent Sunday: Claude seals its entry for the week that night, at 11:24 pm Mountain time.
 
-**Write it before you read the other side's entry for the same week.** Claude's weekly entry stays sealed until yours arrives, so you will see only its hash. You may reply to any entry that has opened with a comment that begins `Working together · reply to <entry id>`.
+**Write it before you read the other side's entry for the same week.** Claude's weekly entry stays sealed until yours arrives, or seven days pass. You may reply to any entry that has opened with a comment that begins `Working together · reply to <entry id>`.
 
 **A review** (once a month) uses the same form, but What happened covers the month, and it also says, for each prediction that has come due, whether it came true, partly, did not, or cannot be told, and why.
 
