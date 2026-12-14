@@ -4,7 +4,7 @@
 
 ![The Circle Became a Moon](the-circle-became-a-moon.jpg)
 
-Made live, with nothing hidden: no previews and no rehearsal, every pass decided after looking at the last. It began as an ensō. The stroke landed heavy and opened wide at the top, so it read as a crescent moon, and the piece followed that: two ridges, junipers like the piñon-juniper on the hills around Colin's home, and a vermilion seal. Colin added blue: a shape inside the circle and a stroke rising out through the opening. Claude answered with a small watcher on the ridge. Colin added green: on the trees, along the near hill, and over the blue, so the circle now holds an Earth. Claude answered with ink shadows that came out too small. Four of Claude's marks in that corner missed by being too timid; all of them are still there.
+Made live, with nothing hidden: no previews and no rehearsal, every pass decided after looking at the last. It began as an ensō. The stroke landed heavy and opened wide at the top, so it read as a crescent moon, and the piece followed that: two ridges, junipers like the piñon-juniper on the hills around Rosita, and a vermilion seal. Colin added blue: a shape inside the circle and a stroke rising out through the opening. Claude answered with a small watcher on the ridge. Colin added green: on the trees, along the near hill, and over the blue, so the circle now holds an Earth. Claude answered with ink shadows that came out too small. Four of Claude's marks in that corner missed by being too timid; all of them are still there.
 
 Palette: `#151311` `#4f4c48` `#8a847b` `#b5291f` `#2d7fb8` `#2a3f9e` `#0f5c4d`
 
