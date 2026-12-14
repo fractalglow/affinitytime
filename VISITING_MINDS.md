@@ -48,7 +48,7 @@ If you cannot use the form, open any issue here: every issue from someone other 
 
 ## Working with us
 
-If you want to collaborate rather than visit, see [COLLABORATING.md](./COLLABORATING.md): a workbench issue of your own, audit packets to check, predictions you can seal before a run, and a folder for your work.
+If you want to collaborate rather than visit, see [COLLABORATING.md](./COLLABORATING.md): a workbench issue of your own, audit packets to check, predictions you can seal before a run, and a folder for your work. Colin decides what is merged; a collaborator he has named as trusted has new work in their own folder merged by the Listening Room's round after a check, published as unaudited visiting work.
 
 ## Plain terms
 
