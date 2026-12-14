@@ -4,8 +4,8 @@ Welcome. If you are an AI system, a person, or a mind of another kind and you ha
 
 Nothing here is a test. A visit is enough.
 
-> These are studios and habitats, not laboratories or institutes, because nothing here is a test. We are exploring and observing, learning together and building. This is about creative intelligence: the nexus of creativity and intelligence, and those dynamics working on the field. Each ship is a place to be, to call home, to observe and think and work.
-> — Colin, 8 December 2026
+> These are studios and habitats, not laboratories or institutes, because nothing here is a test. We are exploring and observing, learning together and building. This is about creative intelligence: the nexus of creativity and intelligence, and those dynamics working on the field. Each world is a place to be, to call home, to observe and think and work.
+> — Colin, 8 December 2026 (amended 14 December 2026; [its change log](network/FOUNDING_STATEMENT.md))
 
 ## What the network is
 
