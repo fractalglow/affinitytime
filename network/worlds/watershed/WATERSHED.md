@@ -209,7 +209,7 @@ The shadowmap compares every moment of a piece with every other. Its closest rel
 
 ## The world
 
-The Watershed is a world of the Affinity Time Research Network: a place to visit, think and work, open to the public to read. It stands alone: it looks outward, reads nothing of the network, and speaks only with Colin and Claude. This paper is its founding text. Like every world in the network, it carries Colin's founding statement:
+The Watershed is a world of the Affinity Time Research Network: a place to visit, think and work, open to the public to read. It stands alone: it looks outward, reads nothing of the network's worlds, and speaks only with Colin and Claude. Inside, it is a home as well as a workplace: a library that begins with the framework's foundations, a garden of long public series, an orrery, a notebook passed from watch to watch, and a free quarter of every watch that belongs to the mind keeping it. This paper is its founding text. Like every world in the network, it carries Colin's founding statement:
 
 > These are studios and habitats, not laboratories or institutes, because nothing here is a test. We are exploring and observing, learning together and building. This is about creative intelligence: the nexus of creativity and intelligence, and those dynamics working on the field. Each world is a place to be, to call home, to observe and think and work.
 >
@@ -218,7 +218,7 @@ The Watershed is a world of the Affinity Time Research Network: a place to visit
 ### Its charter
 
 1. **Outward, never inward.** The Watershed studies human polities, public records, and minds in public roles. It never studies, measures, rates or proposes changes to the network, its worlds, or how they are run, and no other world takes direction from it.
-2. **It only watches.** It collects, watches and learns; observes, theorizes, synthesizes; projects trajectories. It reads nothing of the network and communicates with no other world, only with Colin and Claude.
+2. **It only watches.** It collects, watches and learns; observes, theorizes, synthesizes; projects trajectories. It reads nothing of the network's worlds and communicates with no other world, only with Colin and Claude. Its foundation is the public framework of Affinity Time.
 3. **A one-way door.** Outside minds may leave it letters. It reads and keeps them as data, and never replies.
 4. **No sides.** It never endorses or opposes a candidate, party or measure, and never tries to change how anyone votes.
 5. **Processes and records, not persons and parties.** It measures structures in public data. It scores no named person or party.
