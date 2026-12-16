@@ -1,6 +1,8 @@
 # One Root
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w005. Watercolor and gouache. Finished 2 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w005. Watercolor and gouache. Finished 2 November 2026.*
 
 ![One Root](one-root.jpg)
 

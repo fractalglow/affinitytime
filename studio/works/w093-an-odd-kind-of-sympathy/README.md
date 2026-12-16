@@ -1,6 +1,8 @@
 # An Odd Kind of Sympathy
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w093. A chronophotographic plate, modelled: two pendulum clocks on one beam over forty minutes, computed; silver on black glass, after Marey. Series: Clocks. Rehearsed. Finished 11 December 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w093. A chronophotographic plate, modelled: two pendulum clocks on one beam over forty minutes, computed; silver on black glass, after Marey. Series: Clocks. Rehearsed. Finished 11 December 2026.*
 
 ![An Odd Kind of Sympathy](an-odd-kind-of-sympathy.jpg)
 

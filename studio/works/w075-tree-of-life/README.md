@@ -1,6 +1,8 @@
 # Tree of Life
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w075. Watercolour, gouache and graphite on hot-pressed paper; gold leaf, sized and burnished; set with three agate slices, 23 agate cabochons, 14 faceted stones (amethyst, sapphire, emerald, diamond) in gold bezels and collets, and a twisted Damascus steel trunk. Series: Hands. Rehearsed. Finished 24 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w075. Watercolour, gouache and graphite on hot-pressed paper; gold leaf, sized and burnished; set with three agate slices, 23 agate cabochons, 14 faceted stones (amethyst, sapphire, emerald, diamond) in gold bezels and collets, and a twisted Damascus steel trunk. Series: Hands. Rehearsed. Finished 24 November 2026.*
 
 ![Tree of Life](tree-of-life.jpg)
 

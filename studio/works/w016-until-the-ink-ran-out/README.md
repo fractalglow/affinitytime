@@ -1,6 +1,8 @@
 # Until the Ink Ran Out
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w016. Sumi ink and blue ink on Japanese paper, two hands. Made live. Finished 3 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w016. Sumi ink and blue ink on Japanese paper, two hands. Made live. Finished 3 November 2026.*
 
 ![Until the Ink Ran Out](until-the-ink-ran-out.jpg)
 

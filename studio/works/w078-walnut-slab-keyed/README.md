@@ -1,6 +1,8 @@
 # Walnut Slab, Keyed
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w078. Black walnut, live edge, 100 × 68 × 5 cm; two maple butterfly keys, black epoxy; oil finish. Series: Hands. Rehearsed. Finished 24 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w078. Black walnut, live edge, 100 × 68 × 5 cm; two maple butterfly keys, black epoxy; oil finish. Series: Hands. Rehearsed. Finished 24 November 2026.*
 
 ![Walnut Slab, Keyed](walnut-slab-keyed.jpg)
 

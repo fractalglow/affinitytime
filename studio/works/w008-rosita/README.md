@@ -1,6 +1,8 @@
 # Rosita
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w008. Soft pastel and charcoal over gouache, on toned paper. Finished 2 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w008. Soft pastel and charcoal over gouache, on toned paper. Finished 2 November 2026.*
 
 ![Rosita](rosita.jpg)
 

@@ -1,6 +1,8 @@
 # A Thousand Years, Five Centimetres
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w097. Map lichen on a rock face near Rosita, modelled: a thousand years, 1026 to 2026, grown by Benedict's measured Front Range curve, each thallus stopping where it meets another; 12 × 8 cm. Rehearsed. Finished 13 December 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio.*
+
+*Work w097. Map lichen on a rock face near Rosita, modelled: a thousand years, 1026 to 2026, grown by Benedict's measured Front Range curve, each thallus stopping where it meets another; 12 × 8 cm. Rehearsed. Finished 13 December 2026.*
 
 ![A Thousand Years, Five Centimetres](a-thousand-years-five-centimetres.jpg)
 

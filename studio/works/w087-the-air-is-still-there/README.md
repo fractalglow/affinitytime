@@ -1,6 +1,8 @@
 # The Air Is Still There
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w087. An ice core from an invented ice sheet, 3 km thick: six 1 m sections, 10 cm across, from 18 m down to 2,880 m, on a dark-field light table. Series: Hands. Rehearsed. Finished 28 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w087. An ice core from an invented ice sheet, 3 km thick: six 1 m sections, 10 cm across, from 18 m down to 2,880 m, on a dark-field light table. Series: Hands. Rehearsed. Finished 28 November 2026.*
 
 ![The Air Is Still There](the-air-is-still-there.jpg)
 

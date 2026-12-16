@@ -1,6 +1,8 @@
 # The Order of Arrival
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio, 12 December 2026. Watercolour on cold-press paper, three panels, painted by the studio's own engine, with maps of their differences. Work w095.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*12 December 2026. Watercolour on cold-press paper, three panels, painted by the studio's own engine, with maps of their differences. Work w095.*
 
 ![The Order of Arrival](the-order-of-arrival.jpg)
 

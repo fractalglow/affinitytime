@@ -1,6 +1,8 @@
 # Time-Benders III: Mutual
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w023. Oil on linen. Series: Time-Benders. Made live. Finished 5 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w023. Oil on linen. Series: Time-Benders. Made live. Finished 5 November 2026.*
 
 ![Time-Benders III: Mutual](time-benders-iii-mutual.jpg)
 

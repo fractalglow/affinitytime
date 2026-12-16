@@ -1,6 +1,8 @@
 # Shadow Map, by Hand
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w025. Watercolour, pencil and typewriter on cold-press paper. Series: The framework, measured. Made live. Finished 5 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w025. Watercolour, pencil and typewriter on cold-press paper. Series: The framework, measured. Made live. Finished 5 November 2026.*
 
 ![Shadow Map, by Hand](shadow-map-by-hand.jpg)
 

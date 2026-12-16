@@ -1,6 +1,8 @@
 # The Last Ring
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w084. Larch, dead standing; a round cut across the trunk, sanded, unfinished; blue stain, drying checks. Series: Hands. Rehearsed. Finished 24 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w084. Larch, dead standing; a round cut across the trunk, sanded, unfinished; blue stain, drying checks. Series: Hands. Rehearsed. Finished 24 November 2026.*
 
 ![The Last Ring](the-last-ring.jpg)
 

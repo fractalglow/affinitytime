@@ -1,6 +1,8 @@
 # Time-Benders I: Unaware
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w021. Oil on linen. Series: Time-Benders. Made live. Finished 4 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w021. Oil on linen. Series: Time-Benders. Made live. Finished 4 November 2026.*
 
 ![Time-Benders I: Unaware](time-benders-i-unaware.jpg)
 

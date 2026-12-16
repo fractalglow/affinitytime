@@ -1,6 +1,8 @@
 # Quartersawn White Oak
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w076. White oak, quartersawn, 75 × 16 × 2.5 cm; oil finish. Series: Hands. Rehearsed. Finished 24 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w076. White oak, quartersawn, 75 × 16 × 2.5 cm; oil finish. Series: Hands. Rehearsed. Finished 24 November 2026.*
 
 ![Quartersawn White Oak](quartersawn-white-oak.jpg)
 
