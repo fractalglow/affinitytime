@@ -1,6 +1,8 @@
 # The Valley, After Snow
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w054. Oil on gessoed panel, with the knife. Series: From Life. Made live. Finished 20 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w054. Oil on gessoed panel, with the knife. Series: From Life. Made live. Finished 20 November 2026.*
 
 ![The Valley, After Snow](the-valley-after-snow.jpg)
 

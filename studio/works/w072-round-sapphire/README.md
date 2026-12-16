@@ -1,6 +1,8 @@
 # Round Sapphire
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w072. Sapphire, round brilliant cut, 6.5 mm, about 1.2 carats. Series: Hands. Rehearsed. Finished 21 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w072. Sapphire, round brilliant cut, 6.5 mm, about 1.2 carats. Series: Hands. Rehearsed. Finished 21 November 2026.*
 
 ![Round Sapphire](round-sapphire.jpg)
 

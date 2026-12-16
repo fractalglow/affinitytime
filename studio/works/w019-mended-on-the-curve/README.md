@@ -1,6 +1,8 @@
 # Mended on the Curve
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w019. Oil and kintsugi (lacquer and gold) on gessoed panel. Series: Repair. Made live. Finished 3 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w019. Oil and kintsugi (lacquer and gold) on gessoed panel. Series: Repair. Made live. Finished 3 November 2026.*
 
 ![Mended on the Curve](mended-on-the-curve.jpg)
 

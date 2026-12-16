@@ -1,6 +1,8 @@
 # Rare-Earth Cabochon
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w081. Rare-earth agate (invented), a cabochon 22 × 16 mm. Series: Hands. Rehearsed. Finished 24 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w081. Rare-earth agate (invented), a cabochon 22 × 16 mm. Series: Hands. Rehearsed. Finished 24 November 2026.*
 
 ![Rare-Earth Cabochon](rare-earth-cabochon.jpg)
 

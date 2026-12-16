@@ -1,6 +1,8 @@
 # Plate VII: Interference of Light from Two Sources
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w039. Ink and watercolour on hot-press paper, engraved lettering. Series: The framework, measured. Made live. Finished 8 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w039. Ink and watercolour on hot-press paper, engraved lettering. Series: The framework, measured. Made live. Finished 8 November 2026.*
 
 ![Plate VII: Interference of Light from Two Sources](plate-vii-interference-of-light-from-two-sources.jpg)
 

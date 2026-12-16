@@ -1,6 +1,8 @@
 # Emerald, Step Cut
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w071. Emerald, emerald (step) cut, 8.5 by 6.7 mm, about 1.2 carats. Series: Hands. Rehearsed. Finished 21 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w071. Emerald, emerald (step) cut, 8.5 by 6.7 mm, about 1.2 carats. Series: Hands. Rehearsed. Finished 21 November 2026.*
 
 ![Emerald, Step Cut](emerald-step-cut.jpg)
 

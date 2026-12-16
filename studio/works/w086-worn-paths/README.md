@@ -1,6 +1,8 @@
 # Worn Paths
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w086. The studio itself: wear in the floors and on the bench, counted from the finished works; fourteen typed index cards; dust kept by the calendar and lifted by visits. Series: Hands. Rehearsed. Finished 25 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w086. The studio itself: wear in the floors and on the bench, counted from the finished works; fourteen typed index cards; dust kept by the calendar and lifted by visits. Series: Hands. Rehearsed. Finished 25 November 2026.*
 
 ![Worn Paths](worn-paths.jpg)
 

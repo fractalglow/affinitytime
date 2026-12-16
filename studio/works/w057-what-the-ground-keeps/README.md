@@ -1,6 +1,8 @@
 # What the Ground Keeps
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w057. Wool, roving, linen, jute, silk, ribbon, cotton and copper on a cotton warp. Series: From Life. Made live. Finished 20 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w057. Wool, roving, linen, jute, silk, ribbon, cotton and copper on a cotton warp. Series: From Life. Made live. Finished 20 November 2026.*
 
 ![What the Ground Keeps](what-the-ground-keeps.jpg)
 

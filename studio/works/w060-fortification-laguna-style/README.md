@@ -1,6 +1,8 @@
 # Fortification, Laguna Style
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w060. Agate, sawn and polished (a slab 5 mm thick). Series: Hands. Rehearsed. Finished 21 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w060. Agate, sawn and polished (a slab 5 mm thick). Series: Hands. Rehearsed. Finished 21 November 2026.*
 
 ![Fortification, Laguna Style](fortification-laguna-style.jpg)
 

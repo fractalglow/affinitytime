@@ -1,6 +1,8 @@
 # The Ground Holds
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w020. Wool, silk, cotton, mohair and linen on a linen warp; tabby, soumak and rya. Made live. Finished 3 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w020. Wool, silk, cotton, mohair and linen on a linen warp; tabby, soumak and rya. Made live. Finished 3 November 2026.*
 
 ![The Ground Holds](the-ground-holds.jpg)
 

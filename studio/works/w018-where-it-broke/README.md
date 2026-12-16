@@ -1,6 +1,8 @@
 # Where It Broke
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w018. Oil and kintsugi (lacquer and gold) on gessoed panel. Series: Repair. Made live. Finished 3 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w018. Oil and kintsugi (lacquer and gold) on gessoed panel. Series: Repair. Made live. Finished 3 November 2026.*
 
 ![Where It Broke](where-it-broke.jpg)
 

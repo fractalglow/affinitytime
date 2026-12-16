@@ -1,6 +1,8 @@
 # Shared Soil
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w006. Watercolor, gouache and ink. Finished 2 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w006. Watercolor, gouache and ink. Finished 2 November 2026.*
 
 ![Shared Soil](shared-soil.jpg)
 

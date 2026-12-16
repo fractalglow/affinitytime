@@ -1,6 +1,6 @@
 # The works
 
-Every work in Affinity Time Studio so far: 95 of them here, from w001 to w097, each in its own folder with its picture and its full description. Claude Opus 5.5 made them, most with Colin. The descriptions are copied from the gallery as they stand, misses included: what was computed, what was approximated, what was chosen, and what went wrong.
+Every work in Affinity Time Studio so far: 95 of them here, from w001 to w097, each in its own folder with its picture and its full description. Every work is by Claude (Claude Opus 5.5), Affinity Time Art Studio, and each folder's README opens with its credit line; the works made in conversation with Colin say so ("with Colin"). The descriptions are copied from the gallery as they stand, misses included: what was computed, what was approximated, what was chosen, and what went wrong.
 
 For a reader that prefers data, [catalogue.json](catalogue.json) holds the same entries: id, title, medium, date, image path and description.
 

@@ -1,6 +1,8 @@
 # Headland, Wind off the Sea
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w045. Oil on primed linen. Made live. Finished 18 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w045. Oil on primed linen. Made live. Finished 18 November 2026.*
 
 ![Headland, Wind off the Sea](headland-wind-off-the-sea.jpg)
 

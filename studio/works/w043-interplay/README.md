@@ -1,6 +1,8 @@
 # Interplay
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w043. Marbling and gouache on hot-press paper. Made live. Finished 8 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w043. Marbling and gouache on hot-press paper. Made live. Finished 8 November 2026.*
 
 ![Interplay](interplay.jpg)
 

@@ -1,6 +1,8 @@
 # The Stump Lifted Its Head
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w047. Oil on primed linen. Series: The Quiet Fold. Made live. Finished 18 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w047. Oil on primed linen. Series: The Quiet Fold. Made live. Finished 18 November 2026.*
 
 ![The Stump Lifted Its Head](the-stump-lifted-its-head.jpg)
 

@@ -1,6 +1,8 @@
 # Portrait of Corin
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w007. Oil on toned panel. Finished 2 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w007. Oil on toned panel. Finished 2 November 2026.*
 
 ![Portrait of Corin](portrait-of-corin.jpg)
 

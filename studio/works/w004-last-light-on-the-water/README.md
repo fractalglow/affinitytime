@@ -1,6 +1,8 @@
 # Last Light on the Water
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w004. Oil. Finished 2 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w004. Oil. Finished 2 November 2026.*
 
 ![Last Light on the Water](last-light-on-the-water.jpg)
 

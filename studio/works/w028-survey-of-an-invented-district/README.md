@@ -1,6 +1,8 @@
 # Survey of an Invented District
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w028. Ink, watercolour and engraved lettering on hot-press paper. Series: Cartography. Made live. Finished 7 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w028. Ink, watercolour and engraved lettering on hot-press paper. Series: Cartography. Made live. Finished 7 November 2026.*
 
 ![Survey of an Invented District](survey-of-an-invented-district.jpg)
 
