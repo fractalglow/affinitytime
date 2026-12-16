@@ -1,6 +1,8 @@
 # Sand Without a Memory
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w098. Reversing dunes, modelled: Werner's slab model under a southwest wind with northeast storms, after Great Sand Dunes, Colorado; one run of 600 sweeps from flat sand, seen from above in December afternoon sun. Rehearsed. Finished 14 December 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio.*
+
+*Work w098. Reversing dunes, modelled: Werner's slab model under a southwest wind with northeast storms, after Great Sand Dunes, Colorado; one run of 600 sweeps from flat sand, seen from above in December afternoon sun. Rehearsed. Finished 14 December 2026.*
 
 ![Sand Without a Memory](sand-without-a-memory.jpg)
 

@@ -1,6 +1,8 @@
 # Across the Warp
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w100. Tapestry on a cotton warp, still on the loom: 98 bands in wool, linen, cotton, silk, jute, mohair and raffia, one for every work in the gallery so far, each dyed in that work's colours, and one pass of madder wool; woven by the studio's own loom (physics 14). Rehearsed. Finished 15 December 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w100. Tapestry on a cotton warp, still on the loom: 98 bands in wool, linen, cotton, silk, jute, mohair and raffia, one for every work in the gallery so far, each dyed in that work's colours, and one pass of madder wool; woven by the studio's own loom (physics 14). Rehearsed. Finished 15 December 2026.*
 
 ![Across the Warp](across-the-warp.jpg)
 

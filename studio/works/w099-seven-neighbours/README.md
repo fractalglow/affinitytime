@@ -1,6 +1,8 @@
 # Seven Neighbours
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w099. A murmuration, modelled: twelve thousand starlings flown in three dimensions, each minding only its seven nearest neighbours, one instant after a falcon's pass; after Ballerini and others (2008) and the StarDisplay model. Rehearsed. Finished 15 December 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio.*
+
+*Work w099. A murmuration, modelled: twelve thousand starlings flown in three dimensions, each minding only its seven nearest neighbours, one instant after a falcon's pass; after Ballerini and others (2008) and the StarDisplay model. Rehearsed. Finished 15 December 2026.*
 
 ![Seven Neighbours](seven-neighbours.jpg)
 
