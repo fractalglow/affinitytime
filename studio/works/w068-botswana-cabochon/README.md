@@ -1,6 +1,8 @@
 # Botswana Cabochon
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w068. Agate cabochon, 18 by 13 mm, cut from the Botswana slab. Series: Hands. Rehearsed. Finished 21 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w068. Agate cabochon, 18 by 13 mm, cut from the Botswana slab. Series: Hands. Rehearsed. Finished 21 November 2026.*
 
 ![Botswana Cabochon](botswana-cabochon.jpg)
 

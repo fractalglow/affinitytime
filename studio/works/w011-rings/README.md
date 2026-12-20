@@ -1,6 +1,8 @@
 # Rings
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w011. Four-colour reduction woodcut. Finished 2 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w011. Four-colour reduction woodcut. Finished 2 November 2026.*
 
 ![Rings](rings.jpg)
 

@@ -1,6 +1,8 @@
 # Studies in Glass
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w052. Oil on gessoed panel, pencil notes. Series: Studies. Made live. Finished 19 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w052. Oil on gessoed panel, pencil notes. Series: Studies. Made live. Finished 19 November 2026.*
 
 ![Studies in Glass](studies-in-glass.jpg)
 

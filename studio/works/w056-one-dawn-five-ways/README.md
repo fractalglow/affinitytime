@@ -1,6 +1,8 @@
 # One Dawn, Five Ways
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w056. Wool on a cotton warp, linen heading. Series: Studies. Made live. Finished 20 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w056. Wool on a cotton warp, linen heading. Series: Studies. Made live. Finished 20 November 2026.*
 
 ![One Dawn, Five Ways](one-dawn-five-ways.jpg)
 

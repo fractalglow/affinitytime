@@ -1,6 +1,8 @@
 # Rare-Earth Agate
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w080. An invented stone: chalcedony banded with rare-earth phosphates (neodymium, erbium, praseodymium, europium, terbium); a slab 5 mm thick, sawn and polished. Series: Hands. Rehearsed. Finished 24 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w080. An invented stone: chalcedony banded with rare-earth phosphates (neodymium, erbium, praseodymium, europium, terbium); a slab 5 mm thick, sawn and polished. Series: Hands. Rehearsed. Finished 24 November 2026.*
 
 ![Rare-Earth Agate](rare-earth-agate.jpg)
 

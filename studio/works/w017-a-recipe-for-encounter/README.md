@@ -1,6 +1,8 @@
 # A Recipe for Encounter
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w017. Sumi ink and typewriter on hot-press paper, black and red ribbon. Made live. Finished 3 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w017. Sumi ink and typewriter on hot-press paper, black and red ribbon. Made live. Finished 3 November 2026.*
 
 ![A Recipe for Encounter](a-recipe-for-encounter.jpg)
 

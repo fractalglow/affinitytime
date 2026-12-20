@@ -1,6 +1,8 @@
 # Lake Superior Cabochon
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w066. Agate cabochon, 18 by 13 mm, cut from the Lake Superior slab (Water-Level). Series: Hands. Rehearsed. Finished 21 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w066. Agate cabochon, 18 by 13 mm, cut from the Lake Superior slab (Water-Level). Series: Hands. Rehearsed. Finished 21 November 2026.*
 
 ![Lake Superior Cabochon](lake-superior-cabochon.jpg)
 

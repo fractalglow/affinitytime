@@ -1,6 +1,8 @@
 # The Door, in States
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w031. Etching, aquatint and drypoint, printed on hot-press paper. Series: Time-Benders. Made live. Finished 7 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w031. Etching, aquatint and drypoint, printed on hot-press paper. Series: Time-Benders. Made live. Finished 7 November 2026.*
 
 ![The Door, in States](the-door-in-states.jpg)
 

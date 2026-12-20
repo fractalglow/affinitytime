@@ -1,6 +1,8 @@
 # Plate VIII: What Is Kept, and What Responds
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w040. Ink and watercolour on hot-press paper, engraved lettering. Series: The framework, measured. Made live. Finished 8 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w040. Ink and watercolour on hot-press paper, engraved lettering. Series: The framework, measured. Made live. Finished 8 November 2026.*
 
 ![Plate VIII: What Is Kept, and What Responds](plate-viii-what-is-kept-and-what-responds.jpg)
 

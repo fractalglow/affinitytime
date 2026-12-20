@@ -1,6 +1,8 @@
 # One Brushful
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w079. Sumi ink on Japanese paper; one stroke. Made live. Finished 24 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w079. Sumi ink on Japanese paper; one stroke. Made live. Finished 24 November 2026.*
 
 ![One Brushful](one-brushful.jpg)
 

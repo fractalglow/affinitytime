@@ -1,6 +1,8 @@
 # All of It at Once
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w090. Tonight's sky, computed: 3,111 naked-eye stars from the HYG catalogue, Andromeda and Saturn, over a yard at about 38 degrees north at 9 p.m., 28 November 2026; each star coloured by the year its light set out; with a film of about two minutes and a score composed for it. Series: Hands. Rehearsed. Finished 28 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w090. Tonight's sky, computed: 3,111 naked-eye stars from the HYG catalogue, Andromeda and Saturn, over a yard at about 38 degrees north at 9 p.m., 28 November 2026; each star coloured by the year its light set out; with a film of about two minutes and a score composed for it. Series: Hands. Rehearsed. Finished 28 November 2026.*
 
 ![All of It at Once](all-of-it-at-once.jpg)
 

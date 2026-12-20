@@ -1,6 +1,8 @@
 # Eleven Bottles in the Late Sun
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w053. Oil on gessoed panel, glazed. Series: From Life. Made live. Finished 19 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w053. Oil on gessoed panel, glazed. Series: From Life. Made live. Finished 19 November 2026.*
 
 ![Eleven Bottles in the Late Sun](eleven-bottles-in-the-late-sun.jpg)
 

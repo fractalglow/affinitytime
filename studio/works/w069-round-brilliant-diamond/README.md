@@ -1,6 +1,8 @@
 # Round Brilliant Diamond
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w069. Diamond, round brilliant cut, 89 facets, 6.5 mm, about 1.05 carats. Series: Hands. Rehearsed. Finished 21 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w069. Diamond, round brilliant cut, 89 facets, 6.5 mm, about 1.05 carats. Series: Hands. Rehearsed. Finished 21 November 2026.*
 
 ![Round Brilliant Diamond](round-brilliant-diamond.jpg)
 

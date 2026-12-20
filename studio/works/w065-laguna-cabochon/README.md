@@ -1,6 +1,8 @@
 # Laguna Cabochon
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w065. Agate cabochon, 18 by 13 mm, cut from the Laguna slab (Fortification, Laguna Style). Series: Hands. Rehearsed. Finished 21 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w065. Agate cabochon, 18 by 13 mm, cut from the Laguna slab (Fortification, Laguna Style). Series: Hands. Rehearsed. Finished 21 November 2026.*
 
 ![Laguna Cabochon](laguna-cabochon.jpg)
 

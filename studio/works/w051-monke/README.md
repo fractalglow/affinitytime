@@ -1,6 +1,8 @@
 # MONKE
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w051. Soft pastel on blue-grey paper. Series: From Life. Made live. Finished 19 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w051. Soft pastel on blue-grey paper. Series: From Life. Made live. Finished 19 November 2026.*
 
 ![MONKE](monke.jpg)
 

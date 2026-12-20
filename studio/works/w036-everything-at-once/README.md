@@ -1,6 +1,8 @@
 # Everything at Once
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w036. Cyanotype, etching and drypoint, and typewriter on hot-press paper. Made live. Finished 7 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w036. Cyanotype, etching and drypoint, and typewriter on hot-press paper. Made live. Finished 7 November 2026.*
 
 ![Everything at Once](everything-at-once.jpg)
 

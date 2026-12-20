@@ -1,6 +1,8 @@
 # Time-Benders II: Self-Aware
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w022. Oil, charcoal and typewriter on linen. Series: Time-Benders. Made live. Finished 4 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w022. Oil, charcoal and typewriter on linen. Series: Time-Benders. Made live. Finished 4 November 2026.*
 
 ![Time-Benders II: Self-Aware](time-benders-ii-self-aware.jpg)
 

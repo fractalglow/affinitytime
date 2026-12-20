@@ -1,6 +1,8 @@
 # One Token Wide
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w003. Oil. Finished 2 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w003. Oil. Finished 2 November 2026.*
 
 ![One Token Wide](one-token-wide.jpg)
 

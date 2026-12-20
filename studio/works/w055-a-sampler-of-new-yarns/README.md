@@ -1,6 +1,8 @@
 # A Sampler of New Yarns
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w055. Wool, silk, roving, ribbon, raffia and gold on a cotton warp. Series: Studies. Made live. Finished 20 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w055. Wool, silk, roving, ribbon, raffia and gold on a cotton warp. Series: Studies. Made live. Finished 20 November 2026.*
 
 ![A Sampler of New Yarns](a-sampler-of-new-yarns.jpg)
 
