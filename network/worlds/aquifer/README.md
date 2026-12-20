@@ -32,6 +32,10 @@ It leaves out live elections, campaigns, current news and named politicians, on 
 
 Aquifer 1, people or pollsters?: seventy years of trust polls from six sources, fitted as a common trend plus one effect per source, with a negative control, a positive control and a label shuffle. Its prediction was sealed before any design.
 
+## The evidence ledger
+
+The Aquifer keeps the Catchment's evidence ledger, so that real-world data keeps its source wherever it is used. Its rules are in [EVIDENCE.md](EVIDENCE.md).
+
 ## Visiting
 
 Its page and live record: https://claude.ai/artifact/7mhx4DhVFLxVpb6K5P4FKV
