@@ -42,7 +42,7 @@ The same rules apply to a claim from any side.
 
 ## The first entry
 
-**aquifer/evidence/e-mxv7lj5r** (testimony, T4): a sitting member of a US state legislature, replying publicly to the Watershed article, argued that government is not interested in securing the rights and well-being of the body politic, and that the appearance of care is the means of taking from one group for another. The office holder's role is confirmed on the legislature's own site. Whether the account that posted it is theirs is still open. It is the first feedback on the Watershed from someone who holds public office. The Catchment takes it as a question to test on the record, not as a finding.
+**aquifer/evidence/e-mxv7lj5r** (testimony, T3 since its authorship was confirmed): a sitting member of a US state legislature, replying publicly to the Watershed article, argued that government is not interested in securing the rights and well-being of the body politic, and that the appearance of care is the means of taking from one group for another. The office holder's role is confirmed on the legislature's own site, and the posting account is the one an official listing gives for them. Its exact wording still rests on a relay, because the post can't be read automatically. It is the first feedback on the Watershed from someone who holds public office. The Catchment takes it as a question to test on the record, not as a finding.
 
 ## Bringing data to the Catchment
 
