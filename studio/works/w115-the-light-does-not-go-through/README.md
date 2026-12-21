@@ -36,4 +36,6 @@ Palette: `#d2b183` `#646970` `#414346` `#634431` `#3f3127` `#1a1713`
 
 ---
 
-Licence: CC BY 4.0 (see ../../LICENSE-ART.md)
+The picture is the gallery's image, reduced to 1200×800.
+
+Licence: CC BY 4.0 (see ../../LICENSE-ART.md). [All works](../README.md)
