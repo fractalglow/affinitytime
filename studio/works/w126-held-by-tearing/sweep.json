@@ -1,0 +1,184 @@
+{
+ "what": "Pressure sweep of the wheel-bowed string model used for w126 (wheel speed 0.5 m/s, contact 1/12 from the bridge, 30 periods measured after 0.6 s minus 30 periods). slips_per_period counts slip onsets; period_mismatch is the RMS difference of the contact-point velocity between the last two periods (best shift within 4 steps) over its RMS; mid_p2p_mm is the swing at mid-string.",
+ "sweep": [
+  {
+   "FN": 0.3,
+   "slips_per_period": 3.07,
+   "period_mismatch": 0.037,
+   "mid_p2p_mm": 1.05
+  },
+  {
+   "FN": 0.5,
+   "slips_per_period": 6.13,
+   "period_mismatch": 0.072,
+   "mid_p2p_mm": 0.85
+  },
+  {
+   "FN": 0.7,
+   "slips_per_period": 2.97,
+   "period_mismatch": 0.064,
+   "mid_p2p_mm": 1.56
+  },
+  {
+   "FN": 0.85,
+   "slips_per_period": 3.13,
+   "period_mismatch": 0.133,
+   "mid_p2p_mm": 0.82
+  },
+  {
+   "FN": 1.0,
+   "slips_per_period": 2.0,
+   "period_mismatch": 0.127,
+   "mid_p2p_mm": 0.7
+  },
+  {
+   "FN": 1.15,
+   "slips_per_period": 2.03,
+   "period_mismatch": 0.137,
+   "mid_p2p_mm": 2.42
+  },
+  {
+   "FN": 1.3,
+   "slips_per_period": 4.07,
+   "period_mismatch": 0.144,
+   "mid_p2p_mm": 2.78
+  },
+  {
+   "FN": 1.45,
+   "slips_per_period": 5.3,
+   "period_mismatch": 0.137,
+   "mid_p2p_mm": 5.88
+  },
+  {
+   "FN": 1.6,
+   "slips_per_period": 3.33,
+   "period_mismatch": 0.097,
+   "mid_p2p_mm": 5.29
+  },
+  {
+   "FN": 1.8,
+   "slips_per_period": 1.07,
+   "period_mismatch": 0.095,
+   "mid_p2p_mm": 7.67
+  },
+  {
+   "FN": 2.0,
+   "slips_per_period": 3.13,
+   "period_mismatch": 0.12,
+   "mid_p2p_mm": 7.06
+  },
+  {
+   "FN": 2.25,
+   "slips_per_period": 2.07,
+   "period_mismatch": 0.13,
+   "mid_p2p_mm": 7.24
+  },
+  {
+   "FN": 2.5,
+   "slips_per_period": 0.97,
+   "period_mismatch": 0.058,
+   "mid_p2p_mm": 7.82
+  },
+  {
+   "FN": 2.75,
+   "slips_per_period": 3.13,
+   "period_mismatch": 0.104,
+   "mid_p2p_mm": 7.19
+  },
+  {
+   "FN": 3.0,
+   "slips_per_period": 3.03,
+   "period_mismatch": 0.096,
+   "mid_p2p_mm": 7.65
+  },
+  {
+   "FN": 3.5,
+   "slips_per_period": 5.47,
+   "period_mismatch": 0.465,
+   "mid_p2p_mm": 7.17
+  },
+  {
+   "FN": 4.0,
+   "slips_per_period": 5.43,
+   "period_mismatch": 0.213,
+   "mid_p2p_mm": 2.26
+  },
+  {
+   "FN": 5.0,
+   "slips_per_period": 14.5,
+   "period_mismatch": 0.991,
+   "mid_p2p_mm": 2.73
+  },
+  {
+   "FN": 6.0,
+   "slips_per_period": 12.03,
+   "period_mismatch": 1.521,
+   "mid_p2p_mm": 3.8
+  },
+  {
+   "FN": 8.0,
+   "slips_per_period": 9.47,
+   "period_mismatch": 1.547,
+   "mid_p2p_mm": 6.03
+  }
+ ],
+ "runs": {
+  "light": {
+   "FN": 0.7,
+   "secs": 0.6,
+   "toff": 0.0,
+   "frames": 6272,
+   "slips_in_exposure": 39,
+   "periods_in_exposure": 13.07,
+   "mid_p2p_mm": 1.56,
+   "bow_point_mean_mm": 0.284
+  },
+  "helm": {
+   "FN": 2.5,
+   "secs": 0.6,
+   "toff": 0.0,
+   "frames": 6272,
+   "slips_in_exposure": 13,
+   "periods_in_exposure": 13.07,
+   "mid_p2p_mm": 7.82,
+   "bow_point_mean_mm": 0.988
+  },
+  "heavy": {
+   "FN": 6.0,
+   "secs": 0.6,
+   "toff": 0.0,
+   "frames": 6272,
+   "slips_in_exposure": 155,
+   "periods_in_exposure": 13.07,
+   "mid_p2p_mm": 3.74,
+   "bow_point_mean_mm": 2.702
+  },
+  "pluck": {
+   "FN": 0.0,
+   "secs": 0.167,
+   "toff": 0.43299999999999994,
+   "frames": 6272,
+   "slips_in_exposure": 0,
+   "periods_in_exposure": 13.07,
+   "mid_p2p_mm": 4.44,
+   "bow_point_mean_mm": -0.031
+  },
+  "params": {
+   "L": 0.33,
+   "F0": 196.0,
+   "C": 129.36,
+   "RHO": 0.0015,
+   "Z": 0.19404000000000002,
+   "N": 240,
+   "DT": 1.0629251700680271e-05,
+   "MU_S": 0.8,
+   "MU_D": 0.3,
+   "U0": 0.1,
+   "vb": 0.5,
+   "beta": 0.08333333333333333,
+   "exposure": 0.06666666666666667,
+   "ramp": 0.05,
+   "helmholtz_mid_p2p_theory_mm": 7.65
+  }
+ }
+}
