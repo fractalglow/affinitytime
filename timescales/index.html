@@ -1313,11 +1313,17 @@ function layAir(a){
     note:'Read at '+a.station+', '+when(a.at)+'. '+(a.wind!=null?(a.wind<2?'Calm.':'Wind '+Math.round(a.wind)+' mph'+(a.from!=null?' from the '+windName(a.from):'')+'.'):'No wind reading.')+' The nearest station reporting, so your own hollow may differ. National Weather Service.'});
 }
 async function readAir(o){
-  const p=await jget('https://api.weather.gov/points/'+near2(o.lat)+','+near2(o.lon));
-  const s=(await jget(p.properties.observationStations)).features||[];
+  const key=near2(o.lat)+','+near2(o.lon), had=recall('at-stations'); let s=had&&had.key===key?had.s:null;
+  if(!s){                                            // which stations are near only has to be asked once per place
+    const twice=async u=>{ try{ return await jget(u); }catch(e){ await new Promise(k=>setTimeout(k,1500)); return jget(u); } };
+    const p=await twice('https://api.weather.gov/points/'+key);
+    s=((await twice(p.properties.observationStations)).features||[]).slice(0,6).map(f=>({properties:{stationIdentifier:f.properties.stationIdentifier,name:f.properties.name},geometry:f.geometry}));
+    if(s.length) store('at-stations',{key,s});
+  }
   for(const st of s.slice(0,5)){
     try{
-      const q=(await jget('https://api.weather.gov/stations/'+st.properties.stationIdentifier+'/observations/latest')).properties;
+      const all=((await jget('https://api.weather.gov/stations/'+st.properties.stationIdentifier+'/observations?limit=8')).features||[]).map(f=>f.properties);
+      const q=all.find(x=>x.temperature&&x.temperature.value!=null); if(!q) continue;
       const at=Date.parse(q.timestamp), c=q.temperature&&q.temperature.value; if(c==null||!isFinite(at)||Date.now()-at>6*3600e3) continue;
       const v=q.windSpeed&&q.windSpeed.value, ms=/m_s-1/.test((q.windSpeed||{}).unitCode||'');
       const a={at,f:Math.round(c*9/5+32),sky:q.textDescription||'',wind:v==null?null:v*(ms?2.23694:0.621371),from:q.windDirection?q.windDirection.value:null,
