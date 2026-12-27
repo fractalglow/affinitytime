@@ -215,6 +215,17 @@
     .crown{right:-7px;width:20px;height:84px;top:32%}
     .crown::before{content:'';position:absolute;inset:-14px -8px -14px -14px}
   }
+  .srcs{display:flex;flex-direction:column;gap:6px}
+  .srcs button{background:none;border:0;border-left:3px solid var(--bone);padding:8px 0 8px 12px;min-height:44px;text-align:left;font:400 15px/1.4 var(--sans);color:#A59DB3;cursor:pointer}
+  .srcs button b{display:block;font-weight:500;font-size:16px;color:var(--bone)}
+  .srcs button[aria-pressed="false"]{border-left-color:var(--rule-2)}.srcs button[aria-pressed="false"],.srcs button[aria-pressed="false"] b{color:var(--ash);text-decoration:line-through}
+  .srcs button:focus-visible{outline:2px solid var(--ch-b);outline-offset:2px}
+  .fld{display:block;font-size:15px;color:#A59DB3;margin:0 0 12px}
+  .fld input,.fld select{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 10px;font:400 16px var(--sans);color:var(--bone);background:#0A0810;border:1px solid var(--rule-2);border-radius:2px}
+  .fld input::placeholder{color:#7d7589}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .signs{margin-bottom:12px}.signs label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;color:var(--bone)}.signs input{width:22px;height:22px;accent-color:var(--bone)}
+  #now-list li{min-height:44px;padding-top:8px}#tree-list li{display:flex;align-items:center;justify-content:space-between}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -246,6 +257,40 @@
     </div>
 
     <div class="card">
+      <p class="eyebrow">Right now</p>
+      <ul class="chain" id="now-list"></ul>
+      <div style="height:12px"></div>
+      <button class="plain" id="now-btn">Read again</button>
+      <div class="status" id="now-status" role="status"></div>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">Where it comes from</p>
+      <div class="srcs" id="src-row">
+        <button data-src="live" aria-pressed="true"><b>Live</b> Weather station, earthquakes, solar wind. Pulsing ring.</button>
+        <button data-src="computed" aria-pressed="true"><b>Computed</b> Sun, moon and stars, from the clock and your position.</button>
+        <button data-src="measured" aria-pressed="true"><b>Measured</b> Mapped fires, tree-ring sites, bedrock, trees you tape.</button>
+        <button data-src="inferred" aria-pressed="true"><b>Inferred</b> Birds and gusts drawn from real odds. Dashed ring. Not sightings.</button>
+        <button data-src="written" aria-pressed="true"><b>Written in</b> Put here by hand. Dates and places approximate.</button>
+      </div>
+      <div class="status">Tap one to hide or show it.</div>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">Measure a tree</p>
+      <p class="legend" style="margin-top:0">Wrap a tape around the trunk at chest height. Face the tree first, so the dial knows where it stands. Made for ponderosa and other mountain conifers; aspen will be wrong.</p>
+      <label class="fld">Name<input id="t-name" type="text" maxlength="40" placeholder="The big one by the gate"></label>
+      <div class="two"><label class="fld">Inches around<input id="t-girth" type="number" inputmode="decimal" min="3" max="500"></label>
+      <label class="fld">Feet away<input id="t-far" type="number" inputmode="decimal" min="0"></label></div>
+      <label class="fld">Ground<select id="t-ground"><option value="mid">Ordinary, or not sure</option><option value="poor">Dry, rocky, thin soil</option><option value="good">Deep, moist soil</option></select></label>
+      <div id="t-signs" class="signs"><label><input type="checkbox">Smooth orange bark plates</label><label><input type="checkbox">Flat, open top</label><label><input type="checkbox">Thick, heavy limbs</label><label><input type="checkbox">Fire or lightning scar</label></div>
+      <label class="fld">Rings, if you have a core or a stump<input id="t-rings" type="number" inputmode="numeric" min="1"></label>
+      <button class="plain" id="tree-btn">Put it on the dial</button>
+      <div class="status" id="tree-status" role="status"></div>
+      <ul class="chain" id="tree-list"></ul>
+    </div>
+
+    <div class="card">
       <p class="eyebrow">Reading the colour</p>
       <div class="legend">
         <b style="color:var(--ch-r)">R — rate.</b> How fast the thing changes now.<br>
@@ -253,7 +298,7 @@
         <b style="color:var(--ch-b)">B — relation.</b> How many others it touches.<br>
         <br>
         Light is additive here, as it is in the eye. Where a geological, an arboreal and a human presence overlap on the same bearing, the field goes white. White means full co-presence.<br><br>
-        <b>Trail length</b> is speed: how far a thing moved outward in the last second of displayed time. The raven streaks. The caldera does not move.
+        <b>Trail length</b> is speed: how far a thing moved outward in the last second of displayed time. A bird streaks. The caldera does not move.
       </div>
     </div>
   </section>
@@ -311,13 +356,14 @@
     </div>
 
     <div class="card">
-      <p class="eyebrow">Live sources</p>
+      <p class="eyebrow">Where you are</p>
       <button class="plain" id="geo-btn">Start GPS</button><div style="height:8px"></div>
       <button class="plain" id="home-btn" hidden>Make this the starting spot</button><div style="height:8px"></div>
       <button class="plain" id="rock-btn">Read the bedrock here (Macrostrat)</button>
       <div style="height:8px"></div>
       <button class="plain" id="compass-btn">Use device compass</button>
-      <div class="status" id="status">Seeded with Rosita, Colorado. Nothing live yet.</div>
+      <p class="legend" style="margin:12px 0 0">Your exact position stays on this phone. Services are asked about a rounded spot: bedrock about 100 m, weather and earthquakes about 1 km, birds about 10 km.</p>
+      <div class="status" id="status">Set to Rosita, Colorado until GPS starts.</div>
     </div>
 
     <div class="card">
@@ -338,17 +384,16 @@
 'use strict';
 
 const SPY = 31556952;               // seconds in a year
-const EPOCH = (d=>{const y=d.getFullYear(),a=+new Date(y,0,1),b=+new Date(y+1,0,1);return y+(d-a)/(b-a);})(new Date());              // the present, in decimal years
+const yearOf = ms => { const y=new Date(ms).getFullYear(), a=+new Date(y,0,1), b=+new Date(y+1,0,1); return y+(ms-a)/(b-a); };
+const msOf = yr => { const y=Math.floor(yr), d=new Date(2000,0,1); d.setFullYear(y); const a=+d; d.setFullYear(y+1); return a+(yr-y)*(d-a); };
+const EPOCH = yearOf(Date.now());              // the present when the page opened, in decimal years
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ============================ THE FIELD ============================ */
 
 let ENTITIES = [
   {id:'you',    name:'You',                         kind:'observer', born:1976,      died:null, bearing:0,   dist:0,     spread:0,   tau:1,        note:'The one doing the perceiving. Everything on this dial is measured from here, now.'},
-  {id:'sun',    name:'The light you are standing in',kind:'cosmic',  born:EPOCH-0.0001, died:null, bearing:196, dist:0,     spread:360, tau:60,       note:'Eight minutes and twenty seconds old when it reaches your skin. It is always exactly that age, and it never stops arriving.'},
-  {id:'raven',  name:'Ravens over the ridge',        kind:'animal',  born:EPOCH-0.0001, died:null, bearing:70,  dist:400,   spread:14,  tau:1,        note:'Fastest thing in the field. Sits near the centre and races outward.'},
-  {id:'weather',name:'Afternoon build-up',           kind:'weather', born:2026.5697, died:null, bearing:250, dist:9000,  spread:70,  tau:600,      note:'Cumulus stacking over the Sangres. Hours old, gone by evening.'},
-  {id:'grass',  name:'This summer\u2019s grass',      kind:'plant',   born:2026.35,   died:null, bearing:0,   dist:5,     spread:360, tau:86400,    note:'Green since May. It has seen nothing but this year.'},
+  {id:'grass',  name:'This year\u2019s grass',        kind:'plant',   born:Math.floor(EPOCH-0.33)+0.33, died:null, bearing:0, dist:5, spread:360, tau:86400, note:'Up since about May. Green, then gold, then straw. It has seen nothing but this one turn of the year.'},
   {id:'house',  name:'The house',                    kind:'built',   born:1971,      died:null, bearing:20,  dist:15,    spread:0,   tau:3.15e7,   note:'Younger than the ghost town by a century. Older than you by five years.'},
   {id:'pond',   name:'The old ponderosa',            kind:'tree',    born:1590,      died:null, bearing:118, dist:40,    spread:0,   tau:3.15e8,   note:'Standing before the mine, before the town, before the state. It watched all of them and outlasted most.'},
   {id:'fir',    name:'Fire-scarred Douglas-fir',     kind:'tree',    born:1720,      died:null, bearing:145, dist:210,   spread:0,   tau:3.15e8,   note:'The scar dates a fire nobody wrote down.'},
@@ -376,8 +421,8 @@ let EDGES = [
   ['town','decline','became'], ['decline','ghost','became'], ['town','ghost','became'],
   ['ute','town','displaced'], ['ute','strike','displaced'],
   ['you','pond','perceives'], ['you','caldera','perceives'], ['you','ghost','perceives'],
-  ['you','sun','perceives'], ['you','raven','perceives'], ['you','house','perceives'],
-  ['you','grass','perceives'], ['you','weather','perceives'], ['you','aspen','perceives'],
+  ['you','sun','perceives'], ['you','moon','perceives'], ['you','house','perceives'],
+  ['you','grass','perceives'], ['you','air','perceives'], ['you','aspen','perceives'],
   ['sun','pond','illuminates'], ['sun','grass','illuminates'], ['sun','ghost','illuminates'],
   ['house','you','witnessed'], ['house','ghost','witnessed']
 ];
@@ -427,7 +472,7 @@ new ResizeObserver(resize).observe(cv);
 /* ============================ MATH ============================ */
 
 const clamp01 = v => v<0?0:v>1?1:v;
-const nowYear = () => EPOCH + S.drift + S.crown;
+const nowYear = () => yearOf(Date.now()) + S.drift + S.crown;
 
 function radiusFor(ageSec){
   const L = Math.log10(Math.max(ageSec,1));
@@ -441,7 +486,8 @@ function angleFor(bearing){
 const degreeCount = {};
 function recountDegrees(){
   for(const k in degreeCount) delete degreeCount[k];
-  EDGES.forEach(([a,b])=>{ degreeCount[a]=(degreeCount[a]||0)+1; degreeCount[b]=(degreeCount[b]||0)+1; });
+  const on=new Set(ENTITIES.map(e=>e.id));
+  EDGES.forEach(([a,b])=>{ if(!on.has(a)||!on.has(b)) return; degreeCount[a]=(degreeCount[a]||0)+1; degreeCount[b]=(degreeCount[b]||0)+1; });
 }
 recountDegrees();
 
@@ -483,8 +529,8 @@ const RINGS = [
 
 function fmtYear(y){
   if(y >= -9999){
-    const v = Math.round(y);
-    return v<0 ? Math.abs(v).toLocaleString()+' BCE' : v.toLocaleString()+' CE';
+    const v = Math.floor(y+1e-9);
+    return v<0 ? Math.abs(v).toLocaleString()+' BCE' : v+' CE';
   }
   const ago = EPOCH - y;
   if(ago >= 1e9) return (ago/1e9).toFixed(2)+' Ga ago';
@@ -492,6 +538,7 @@ function fmtYear(y){
   return Math.round(ago/1000).toLocaleString()+' ka ago';
 }
 function fmtAge(sec){
+  if(sec < 10) return Math.max(0,sec).toFixed(1)+' s';
   if(sec < 90) return Math.max(0,Math.round(sec))+' s';
   if(sec < 5400) return Math.round(sec/60)+' min';
   if(sec < 172800) return (sec/3600).toFixed(1)+' hr';
@@ -507,23 +554,6 @@ function fmtAge(sec){
 
 let ephemera = [];
 let ephTimer = 0;
-const EPH_KINDS = [
-  {name:'A raven',        bearing:null, dist:300,  life:70,   tau:1,   spread:8},
-  {name:'Wind across the grass', bearing:null, dist:60, life:40, tau:1, spread:50},
-  {name:'Cloud shadow',   bearing:null, dist:1500, life:220,  tau:30,  spread:36},
-  {name:'A breath',       bearing:null, dist:0,    life:5,    tau:1,   spread:360}
-];
-function spawnEphemeron(ny){
-  const k = EPH_KINDS[(Math.random()*EPH_KINDS.length)|0];
-  ephemera.push({
-    id:'eph'+Math.random().toString(36).slice(2,7),
-    name:k.name, kind:'ephemeral', born:ny, died:null,
-    bearing: Math.random()*360, dist:k.dist, spread:k.spread, tau:k.tau,
-    _life:k.life, note:'Here for a moment. On this dial that is not a lesser kind of being, only a faster one.'
-  });
-  if(ephemera.length > 26) ephemera.shift();
-}
-
 /* ============================ DRAW ============================ */
 
 let lastT = performance.now();
@@ -533,15 +563,17 @@ function frame(t){
   lastT = t;
 
   if(S.flow > 0){ S.drift += dt * S.flow; }
-  else { S.drift += dt / SPY; }
 
   const ny = nowYear();
 
   if(!REDUCED && S.flow <= 1){
     ephTimer -= dt;
-    if(ephTimer <= 0){ spawnEphemeron(ny); ephTimer = 0.7 + Math.random()*2.2; }
+    if(ephTimer <= 0){ spawnEphemeron(ny); ephTimer = 1.5 + Math.random()*3.5; }
   }
   ephemera = ephemera.filter(e => (ny - e.born)*SPY < e._life*3 && radiusFor((ny-e.born)*SPY) < 1.15);
+
+  if(t>=skyClock){ laySky(); skyClock=t+(S.flow?400:2000); }
+  for(const e of ENTITIES) if(e.lag!=null) e.born=ny-e.lag/SPY;
 
   draw(ny, dt);
   requestAnimationFrame(frame);
@@ -599,7 +631,7 @@ function draw(ny, dt){
   ctx.restore();
 
   // ---- positions ----
-  const all = ENTITIES.concat(ephemera);
+  const all = ENTITIES.concat(ephemera).filter(visible);
   const pos = {};
   for(const e of all){
     const age = (ny - e.born)*SPY;
@@ -629,6 +661,7 @@ function draw(ny, dt){
     for(const [a,b,kind] of EDGES){
       const pa = pos[a], pb = pos[b];
       if(!pa || !pb) continue;
+      if(kind==='illuminates' && a==='sun' && sunAlt<-0.8) continue;
       const st = EDGE_STYLE[kind] || EDGE_STYLE.witnessed;
       const hot = S.selected && (a===S.selected || b===S.selected);
       const lit = pa.inRay || pb.inRay;
@@ -706,6 +739,19 @@ function draw(ny, dt){
       ctx.fillStyle = `rgba(${cr},${cg},${cb},${0.95*A})`; ctx.fill();
     }
 
+    const src = srcOf(e);
+    if(src==='live' || src==='inferred'){
+      const beat = src==='live' && !REDUCED ? (performance.now()/1600)%1 : 0.35;
+      ctx.beginPath(); ctx.arc(x,y,rad+3+beat*5,0,Math.PI*2);
+      ctx.strokeStyle = `rgba(${cr},${cg},${cb},${(src==='live'?0.85*(1-beat):0.55)*A})`;
+      ctx.lineWidth = 1.2; if(src==='inferred') ctx.setLineDash([2,3]); ctx.stroke(); ctx.setLineDash([]);
+    }
+    if(e.band){                       // how old it might be, drawn as the whole range
+      const r1=screenR(clamp01(radiusFor((ny-e.band[1])*SPY))), r2=screenR(clamp01(radiusFor((ny-e.band[0])*SPY)));
+      ctx.beginPath(); ctx.moveTo(CX+Math.cos(p.a)*r1,CY+Math.sin(p.a)*r1); ctx.lineTo(CX+Math.cos(p.a)*r2,CY+Math.sin(p.a)*r2);
+      ctx.strokeStyle=`rgba(${cr},${cg},${cb},${0.6*A})`; ctx.lineWidth=5; ctx.lineCap='round'; ctx.stroke();
+    }
+
     p._x = x; p._y = y; p._rad = rad;
   }
   ctx.restore();
@@ -715,15 +761,22 @@ function draw(ny, dt){
   ctx.font = '400 12px "IBM Plex Sans Condensed", sans-serif';
   ctx.textBaseline = 'middle';
   const labelled = Object.values(pos)
-    .filter(p => (S.selected ? p.e.id===S.selected : p.inRay) && p.e.kind!=='ephemeral')
-    .sort((a,b)=>b.f-a.f).slice(0,7);
+    .filter(p => (S.selected ? p.e.id===S.selected : p.inRay) && (p.e.kind!=='ephemeral' || p.e.bird))
+    .sort((a,b)=>rank(b)-rank(a) || b.f-a.f);
+  const taken=[]; let birds=0;
   for(const p of labelled){
+    if(taken.length>=9) break;
+    if(p.e.bird && ++birds>2) continue;
     const [cr,cg,cb] = colorOf(p.ch);
     const left = Math.cos(p.a) < 0;
     ctx.textAlign = left ? 'right' : 'left';
     const lx = p._x + (left ? -p._rad-6 : p._rad+6);
     ctx.fillStyle = `rgba(${cr},${cg},${cb},0.9)`;
-    ctx.fillText(p.e.name, lx, p._y);
+    const wd = ctx.measureText(p.e.name).width, bx = left ? lx-wd : lx;
+    if(bx<4 || bx+wd>W-4){ if(p.e.id!==S.selected) continue; }
+    if(taken.some(q=>Math.abs(q.y-p._y)<13 && bx<q.x+q.w+4 && q.x<bx+wd+4)) continue;
+    taken.push({x:bx,y:p._y,w:wd});
+    ctx.fillText(p.e.name, bx<4 ? 4+(left?wd:0) : lx, p._y);
   }
   ctx.restore();
 
@@ -753,6 +806,8 @@ function draw(ny, dt){
   ctx.restore();
 }
 
+const RANK = {live:3, computed:3, measured:2, written:1, inferred:0};
+function rank(p){ return RANK[srcOf(p.e)]; }
 function angDiff(d){ d = ((d%360)+540)%360 - 180; return d; }
 function midAngle(a,b){
   let d = b-a;
@@ -786,17 +841,17 @@ function updateReadout(){
   const ch = channels(e, ny);
   const [cr,cg,cb] = colorOf(ch);
 
-  ageEl.textContent = age>0 ? fmtAge(age)+' old' : 'not yet';
+  ageEl.textContent = age>0 ? (e.band?'about ':'')+fmtAge(age)+' old' : 'not yet';
   nameEl.textContent = e.name;
   nameEl.style.color = `rgb(${cr},${cg},${cb})`;
-  kindEl.textContent = e.kind;
+  kindEl.textContent = e.kind+' \u00B7 '+SRC[srcOf(e)];
   noteEl.textContent = e.note || '';
 
   factsEl.innerHTML = `
-    <dt>born</dt><dd>${fmtYear(e.born)}</dd>
-    <dt>ended</dt><dd>${e.died==null ? 'still going' : fmtYear(e.died)}</dd>
-    <dt>bearing</dt><dd>${String(Math.round(e.bearing)).padStart(3,'0')}\u00B0${e.spread?` \u00B1${Math.round(e.spread/2)}\u00B0`:''}</dd>
-    <dt>distance</dt><dd>${e.dist>=1000?(e.dist/1000).toFixed(1)+' km':Math.round(e.dist)+' m'}</dd>
+    <dt>born</dt><dd>${e.at&&e.lag==null?when(e.at):e.lag!=null&&e.lag<SPY?'left '+when(msOf(e.born)):e.band?'between '+fmtYear(e.band[0])+' and '+fmtYear(e.band[1]):fmtYear(e.yearOnly||e.born)}</dd>
+    <dt>ended</dt><dd>${e.died==null ? (e.lag!=null?'still arriving':'still going') : e.at?'the same minute':fmtYear(e.yearOnly||e.died)}</dd>
+    <dt>bearing</dt><dd>${String(Math.round(e.bearing)).padStart(3,'0')}\u00B0${e.spread>=300?', and all around':e.spread?` \u00B1${Math.round(e.spread/2)}\u00B0`:''}</dd>
+    <dt>distance</dt><dd>${e.lag!=null?'beyond the sky':e.dist>=1000?(e.dist/1000).toFixed(1)+' km':Math.round(e.dist)+' m'}</dd>
     <dt>changes on</dt><dd>${fmtAge(e.tau)}</dd>`;
 
   barsEl.innerHTML = [
@@ -852,7 +907,7 @@ function pick(ev){
   const x = ev.clientX-rect.left, y = ev.clientY-rect.top;
   const ny = nowYear();
   let best=null, bd=1e9;
-  for(const e of ENTITIES.concat(ephemera)){
+  for(const e of ENTITIES.concat(ephemera).filter(visible)){
     const age = (ny-e.born)*SPY; if(age<=0) continue;
     const f = radiusFor(age); if(f>1.06) continue;
     const a = angleFor(e.bearing), r = screenR(Math.max(f,0.004));
@@ -932,18 +987,18 @@ const ROSITA_ROCKS = [   /* Macrostrat (CC BY 4.0), 38.0972 N 105.3361 W, read 2
 const statusEl = document.getElementById('status');
 function say(msg){ statusEl.textContent = msg; }
 
-const ROAMS = new Set(['you','sun','grass','raven','weather']);   // these go where the observer goes
+const ROAMS = new Set(['you','grass']);   // these go where the observer goes
 const LAID = new WeakMap();
 function standAt(x,y){
   for(const e of ENTITIES){
-    if(ROAMS.has(e.id) || e.spread>=300) continue;
+    if(ROAMS.has(e.id) || e.spread>=300 || e.geo || e.lag!=null) continue;
     if(!LAID.has(e)) LAID.set(e,[e.bearing,e.dist]);
     const [b,d]=LAID.get(e), a=b*Math.PI/180, ex=Math.sin(a)*d-x, ey=Math.cos(a)*d-y;
     e.dist=Math.hypot(ex,ey); e.bearing=((Math.atan2(ex,ey)*180/Math.PI)%360+360)%360;
   }
   updateReadout();
 }
-/* GPS. Fixes stay on this device; only the bedrock button sends a position, rounded to about 100 m, to Macrostrat. */
+/* GPS. Fixes stay on this device. Bedrock is asked for at about 100 m, weather and earthquakes at about 1 km, birds at about 10 km. */
 const SEED = {lat:S.lat, lon:S.lon};
 let home = SEED, fix = null, watchId = null, lastView = null;
 try{ const h=JSON.parse(localStorage.getItem('at-home')||'null'); if(h&&isFinite(h.lat)&&isFinite(h.lon)) home=h; }catch(e){}
@@ -953,9 +1008,10 @@ function setFix(p){
   S.lat=fix.lat; S.lon=fix.lon;
   document.getElementById('locus').textContent = Math.abs(fix.lat).toFixed(4)+'\u00B0 '+(fix.lat>=0?'N':'S')+' \u00A0 '+Math.abs(fix.lon).toFixed(4)+'\u00B0 '+(fix.lon>=0?'E':'W')+' \u00A0\u00B7\u00A0 \u00B1'+Math.round(fix.acc)+' m';
   document.getElementById('home-btn').hidden=false;
+  moved();
   const [x,y]=offset(fix), d=Math.hypot(x,y), far=d>6000;
   S.place = far ? 'YOUR POSITION' : d<Math.max(30,fix.acc) ? 'AT THE STARTING SPOT' : Math.round(d)+' M FROM START';
-  if(far){ standAt(0,0,false); say('GPS live, '+(d/1000).toFixed(0)+' km from the starting spot. That is off this field, so the dial still shows Rosita. The bedrock button reads the ground where you are.'); return; }
+  if(far){ standAt(0,0,false); say('GPS live, '+(d/1000).toFixed(0)+' km from the starting spot. That is off this field, so the hand-written places still show Rosita. The sky, weather, earthquakes, fires and records are true for where you are.'); return; }
   standAt(x,y,true);
   say('GPS live, good to about '+Math.round(fix.acc)+' m. Walk and the bearings move with you.');
 }
@@ -998,7 +1054,7 @@ document.getElementById('rock-btn').addEventListener('click', async ()=>{
       const id = 'rock'+i;
       const ent = {
         id, name: u.name || u.strat_name || u.map_unit_name || ('Unit '+(i+1)),
-        kind:'geology',
+        kind:'geology', src:'measured',
         born: EPOCH - bAge*1e6,
         died: isFinite(tAge) && tAge>0 ? EPOCH - tAge*1e6 : null,
         bearing: 0, dist: 0, spread: 360, tau: 3.15e13,
@@ -1042,7 +1098,7 @@ function onOrient(ev){
 
 const box = document.getElementById('data-box');
 function syncBox(){
-  box.value = JSON.stringify({entities:ENTITIES, edges:EDGES}, null, 1);
+  box.value = JSON.stringify({entities:ENTITIES.filter(e=>!e.auto), edges:EDGES}, null, 1);
 }
 syncBox();
 document.getElementById('apply-btn').addEventListener('click', ()=>{
@@ -1053,14 +1109,285 @@ document.getElementById('apply-btn').addEventListener('click', ()=>{
     ENTITIES = parsed.entities;
     EDGES = Array.isArray(parsed.edges) ? parsed.edges : [];
     ephemera = []; S.selected = null;
-    recountDegrees(); updateReadout();
-    st.textContent = 'Applied. '+ENTITIES.length+' entities, '+EDGES.length+' relations.';
+    layAuto(); updateReadout();
+    st.textContent = 'Applied. '+ENTITIES.filter(e=>!e.auto).length+' entities, '+EDGES.length+' relations.';
   }catch(err){
     st.textContent = 'Not valid JSON: '+err.message;
   }
 });
 
+/* ============================ REAL, INFERRED, WRITTEN ============================
+   Every item on the dial says where it came from:
+   live      read from a public instrument or service just now
+   computed  worked out from the clock and this position (sun, moon, stars)
+   measured  a published record, or a tree somebody measured
+   inferred  drawn at random from real counts. A likelihood, never a sighting
+   written   put in by hand. Dates and places are approximate                      */
+
+const SRC = {
+  live:'live reading', computed:'computed from the clock', measured:'measured record',
+  inferred:'inferred, not a sighting', written:'written in by hand'
+};
+const srcOf = e => e.id==='you' ? 'computed' : (e.src || 'written');
+const shown = {live:true, computed:true, measured:true, inferred:true, written:true};
+const visible = e => shown[srcOf(e)];
+
+const RAD = Math.PI/180;
+const here = () => fix ? {lat:fix.lat, lon:fix.lon} : home;
+function place(e){                       // true bearing and distance from where you are
+  if(!e.geo) return;
+  const o=here(), a1=o.lat*RAD, a2=e.geo[0]*RAD, dl=(e.geo[1]-o.lon)*RAD;
+  const h=Math.sin((a2-a1)/2)**2+Math.cos(a1)*Math.cos(a2)*Math.sin(dl/2)**2;
+  e.dist=2*6371000*Math.asin(Math.sqrt(h));
+  e.bearing=(Math.atan2(Math.sin(dl)*Math.cos(a2), Math.cos(a1)*Math.sin(a2)-Math.sin(a1)*Math.cos(a2)*Math.cos(dl))/RAD+360)%360;
+  if(e.wide) e.spread=Math.min(120, 2*Math.atan2(e.wide, Math.max(e.dist,1))/RAD);
+}
+function put(e){                         // add or replace by id, keeping the selection
+  e.auto=true; place(e);
+  const k=ENTITIES.findIndex(x=>x.id===e.id);
+  if(k>=0) ENTITIES[k]=e; else ENTITIES.push(e);
+}
+function drop(test){ ENTITIES=ENTITIES.filter(e=>!(e.auto&&test(e))); }
+
+/* ---------- measured records ---------- */
+const acre = a => Math.sqrt(a*4046.86/Math.PI);   // radius of a circle of that area
+/* Fire perimeters: NIFC Interagency Fire Perimeter History, read 27 December 2026. Centres approximate; the record gives the year. */
+const FIRES = [
+  ['Cuerno Verde fire',2002,442,38.041,-105.327], ['Tyndall Gulch fire',2006,808,38.148,-105.312],
+  ['Junkins fire',2016,18747,38.145,-105.105],    ['Mason fire',2005,11357,38.150,-105.040],
+  ['Duckett fire',2011,4358,38.255,-105.664],     ['Hayden Pass fire',2016,16557,38.299,-105.765],
+  ['Medano fire',2010,6212,37.810,-105.463],      ['Maes Creek fire',1978,2280,37.863,-105.017]
+];
+/* Fire-scarred ponderosa sites: P. M. Brown, NOAA/NCEI International Multiproxy Paleofire Database. */
+const RINGSITES = [
+  ['wms','Wet Mountains South tree rings',1470,1996,37.925,-105.2333,2680],
+  ['blk','Black Mountain tree rings',1570,1996,37.8583,-105.2667,2730]
+];
+function layRecords(){
+  FIRES.forEach(([n,y,ac,la,lo],i)=>put({id:'fire'+i,name:n,kind:'fire',src:'measured',born:y+0.5,died:y+0.6,yearOnly:y,
+    geo:[la,lo],wide:acre(ac),bearing:0,dist:0,spread:0,tau:86400,
+    note:'A mapped burn, '+ac.toLocaleString()+' acres. The arc is about as wide as it would look from here. The federal perimeter record gives the year; the day is not drawn.'}));
+  RINGSITES.forEach(([id,n,a,b,la,lo,el])=>put({id,name:n,kind:'tree-ring record',src:'measured',born:a,died:b,
+    geo:[la,lo],bearing:0,dist:0,spread:0,tau:3.15e7,
+    note:'Fire-scarred ponderosa pines at '+el.toLocaleString()+' m, cross-dated ring by ring by Peter Brown. The record runs '+a+' to '+b+'. It ends when the wood was sampled, not when the trees did.'}));
+}
+
+/* ---------- the sky, computed ---------- */
+const STARS = [   // right ascension (h), declination (deg), light travel time (yr), how well it is known
+  ['Sirius',6.7525,-16.716,8.6,''], ['Procyon',7.655,5.225,11.5,''], ['Altair',19.8464,8.868,16.7,''],
+  ['Vega',18.6156,38.784,25,''], ['Arcturus',14.261,19.182,37,''], ['Capella',5.2782,45.998,43,''],
+  ['Aldebaran',4.5987,16.509,65,''], ['Regulus',10.1395,11.967,79,''], ['Spica',13.4199,-11.161,250,' Roughly.'],
+  ['Pleiades',3.79,24.117,440,''], ['Polaris',2.5303,89.264,440,' Roughly.'],
+  ['Betelgeuse',5.9195,7.407,550,' Its distance is still argued over, by a hundred years or more.'],
+  ['Rigel',5.2423,-8.202,860,' Roughly.'], ['Deneb',20.6905,45.28,2600,' Very roughly: anywhere from about 1,400.'],
+  ['Andromeda galaxy',0.7123,41.269,2.5e6,' A whole galaxy, just visible to the eye on a dark night.']
+];
+const rev = d => ((d%360)+360)%360;
+function skyAt(ms){
+  const o=here(), d=ms/86400000-10957.5;            // days from J2000
+  const lst=rev(280.46061837+360.98564736629*d+o.lon), eps=(23.439-4e-7*d)*RAD, la=o.lat*RAD;
+  const altaz=(ra,de)=>{ const H=(lst-ra)*RAD, D=de*RAD;
+    return {alt:Math.asin(Math.sin(la)*Math.sin(D)+Math.cos(la)*Math.cos(D)*Math.cos(H))/RAD,
+            az:rev(Math.atan2(-Math.sin(H)*Math.cos(D), Math.sin(D)*Math.cos(la)-Math.cos(D)*Math.sin(la)*Math.cos(H))/RAD)}; };
+  const ecl=(lon,lat)=>{ const l=lon*RAD,b=lat*RAD;
+    return altaz(rev(Math.atan2(Math.sin(l)*Math.cos(eps)-Math.tan(b)*Math.sin(eps),Math.cos(l))/RAD),
+                 Math.asin(Math.sin(b)*Math.cos(eps)+Math.cos(b)*Math.sin(eps)*Math.sin(l))/RAD); };
+  const g=(357.529+0.98560028*d)*RAD, sl=280.459+0.98564736*d+1.915*Math.sin(g)+0.020*Math.sin(2*g);
+  const sun=ecl(sl,0); sun.km=149597871*(1.00014-0.01671*Math.cos(g)-0.00014*Math.cos(2*g));
+  const L=218.316+13.176396*d, M=(134.963+13.064993*d)*RAD, F=(93.272+13.229350*d)*RAD, D2=(297.850+12.190749*d)*RAD;
+  const ml=L+6.289*Math.sin(M)+1.274*Math.sin(2*D2-M)+0.658*Math.sin(2*D2)+0.214*Math.sin(2*M)-0.186*Math.sin(g)-0.114*Math.sin(2*F);
+  const mb=5.128*Math.sin(F)+0.281*Math.sin(M+F)+0.278*Math.sin(M-F)+0.173*Math.sin(2*D2-F);
+  const moon=ecl(ml,mb); moon.km=385001-20905*Math.cos(M)-3699*Math.cos(2*D2-M)-2956*Math.cos(2*D2);
+  moon.alt-=Math.asin(6378/moon.km)/RAD*Math.cos(moon.alt*RAD);
+  moon.lit=(1-Math.cos(rev(ml-sl)*RAD))/2; moon.waxing=rev(ml-sl)<180;
+  return {sun,moon,altaz};
+}
+const COMPASS=['north','north-northeast','northeast','east-northeast','east','east-southeast','southeast','south-southeast','south','south-southwest','southwest','west-southwest','west','west-northwest','northwest','north-northwest'];
+const windName = b => COMPASS[Math.round(rev(b)/22.5)%16];
+const up = a => a<15?'low in the sky':a>65?'nearly overhead':Math.round(a)+'\u00B0 up';
+let sunAlt=0, sunAz=180, skyClock=0, wind=null;
+const isSky = e => e.lag!=null || e.id==='sunaway';
+function laySky(){
+  const ms=msOf(nowYear()), near=S.flow===0 && Math.abs(ms-Date.now())<100*SPY*1000;
+  if(!near){ drop(isSky); return; }
+  const {sun,moon,altaz}=skyAt(ms); sunAlt=sun.alt; sunAz=sun.az;
+  const day=sun.alt>-0.8, keep=new Set(['sun','moon','solarwind']);
+  put({id:'sun',src:'computed',kind:'light',name:day?'The light you are standing in':'Sunlight, under your feet',lag:sun.km/299792.458,
+    bearing:sun.az,dist:0,spread:day?360:0,tau:60,died:null,
+    note:day?'It left the sun '+Math.floor(sun.km/299792.458/60)+' minutes and '+Math.round(sun.km/299792.458%60)+' seconds ago. The sun is '+up(sun.alt)+' in the '+windName(sun.az)+'.'
+            :'The sun is '+Math.round(-sun.alt)+'\u00B0 below the horizon, on this bearing, through the ground. Its light is landing on the other side of the Earth.'});
+  if(moon.alt>0) put({id:'moon',src:'computed',kind:'light',name:'Moonlight',lag:moon.km/299792.458,bearing:moon.az,dist:0,spread:day?0:360,tau:60,died:null,
+    note:'It left the moon '+(moon.km/299792.458).toFixed(1)+' seconds ago. The moon is '+Math.round(moon.lit*100)+'% lit and '+(moon.waxing?'growing':'shrinking')+', '+up(moon.alt)+' in the '+windName(moon.az)+'.'});
+  else keep.delete('moon');
+  if(sun.alt<-6) for(const [n,ra,de,yr,q] of STARS){
+    const p=altaz(ra*15,de), id='star-'+n.split(' ')[0]; if(p.alt<8 || (yr>1e6&&sun.alt>-14)) continue;
+    keep.add(id);
+    put({id,src:'computed',kind:'starlight',name:n,lag:yr*SPY,bearing:p.az,dist:0,spread:0,tau:3600,died:null,
+      note:'Look '+windName(p.az)+', '+up(p.alt)+'. The light reaching you left '+(yr>=1e6?(yr/1e6)+' million':yr.toLocaleString())+' years ago.'+q+(n==='Polaris'?' It hardly moves all night.':'')});
+  }
+  drop(e=>isSky(e)&&!keep.has(e.id));
+}
+
+/* ---------- live instruments ---------- */
+const near2 = v => Math.round(v*100)/100;            // about 1 km: all that weather and earthquakes need
+const jget = async u => { const c=new AbortController(), t=setTimeout(()=>c.abort(),12000);
+  try{ const r=await fetch(u,{signal:c.signal,headers:{Accept:'application/geo+json, application/json'}}); if(!r.ok) throw new Error('HTTP '+r.status); return await r.json(); } finally{ clearTimeout(t); } };
+const store = (k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
+const recall = k => { try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } };
+const when = ms => new Date(ms).toLocaleString([], {weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+
+function layAir(a){
+  wind = (a.wind!=null&&a.from!=null&&a.wind>2&&Date.now()-a.at<3*3600e3) ? a : null;
+  put({id:'air',src:'live',at:a.at,kind:'weather',name:'The air: '+a.f+'\u00B0F'+(a.sky?', '+a.sky.toLowerCase():''),born:yearOf(a.at),died:null,geo:a.geo,bearing:0,dist:0,spread:0,tau:600,
+    note:'Read at '+a.station+', '+when(a.at)+'. '+(a.wind!=null?(a.wind<2?'Calm.':'Wind '+Math.round(a.wind)+' mph'+(a.from!=null?' from the '+windName(a.from):'')+'.'):'No wind reading.')+' The nearest station reporting, so your own hollow may differ. National Weather Service.'});
+}
+async function readAir(o){
+  const p=await jget('https://api.weather.gov/points/'+near2(o.lat)+','+near2(o.lon));
+  const s=(await jget(p.properties.observationStations)).features||[];
+  for(const st of s.slice(0,5)){
+    try{
+      const q=(await jget('https://api.weather.gov/stations/'+st.properties.stationIdentifier+'/observations/latest')).properties;
+      const at=Date.parse(q.timestamp), c=q.temperature&&q.temperature.value; if(c==null||!isFinite(at)||Date.now()-at>6*3600e3) continue;
+      const v=q.windSpeed&&q.windSpeed.value, ms=/m_s-1/.test((q.windSpeed||{}).unitCode||'');
+      const a={at,f:Math.round(c*9/5+32),sky:q.textDescription||'',wind:v==null?null:v*(ms?2.23694:0.621371),from:q.windDirection?q.windDirection.value:null,
+        station:st.properties.name,geo:[st.geometry.coordinates[1],st.geometry.coordinates[0]]};
+      store('at-air',a); layAir(a); return;
+    }catch(e){}
+  }
+  throw new Error('no station');
+}
+function layQuakes(l){
+  drop(e=>/^quake/.test(e.id));
+  l.forEach((q,i)=>put({id:'quake'+i,src:'live',at:q.at,kind:'earthquake',name:'M'+q.mag.toFixed(1)+' earthquake',born:yearOf(q.at),died:yearOf(q.at)+60/SPY,geo:q.geo,bearing:0,dist:0,spread:0,tau:1,
+    note:when(q.at)+'. '+q.where+'. US Geological Survey.'}));
+}
+async function readQuakes(o){
+  const j=await jget('https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&latitude='+near2(o.lat)+'&longitude='+near2(o.lon)+'&maxradiuskm=250&limit=6&orderby=time&starttime='+new Date(Date.now()-365*864e5).toISOString().slice(0,10));
+  const l=j.features.filter(f=>f.properties.type==='earthquake'&&f.properties.mag!=null).map(f=>({at:f.properties.time,mag:f.properties.mag,where:f.properties.place||'',geo:[f.geometry.coordinates[1],f.geometry.coordinates[0]]}));
+  store('at-quakes',l); layQuakes(l);
+}
+function layWind(w){ if(Date.now()-w.at>86400e3) return;
+  put({id:'solarwind',src:'live',at:w.at,kind:'solar wind',name:'Solar wind',lag:149.6e6/w.v,bearing:sunAz,dist:0,spread:0,tau:3600,died:null,
+    note:'Passing Earth at '+w.v+' km a second, measured '+when(w.at)+'. At that speed this gas left the sun about '+(149.6e6/w.v/86400).toFixed(1)+' days ago. NOAA Space Weather.'}); }
+async function readWind(){
+  const j=await jget('https://services.swpc.noaa.gov/products/summary/solar-wind-speed.json'), r=Array.isArray(j)?j[0]:j;
+  const v=Number(r.proton_speed??r.WindSpeed), t=String(r.time_tag??r.TimeStamp).replace(' ','T'), at=Date.parse(/Z$/.test(t)?t:t+'Z');
+  if(!(v>100)||!isFinite(at)) throw new Error('no reading'); const w={v,at}; store('at-wind',w); layWind(w);
+}
+
+/* ---------- birds, inferred ---------- */
+/* GBIF records, month by month, in a box about 45 km across. The default is December around Rosita, read 27 December 2026. */
+let BIRDS = {month:12, total:950, list:[['Common Raven',73],['Black-billed Magpie',63],['Mountain Chickadee',51],["Steller's Jay",44],['Red-tailed Hawk',43],['Dark-eyed Junco',43],['American Crow',32],['Pygmy Nuthatch',29],['Horned Lark',29],['European Starling',27],["Clark's Nutcracker",22],['American Tree Sparrow',22],['White-breasted Nuthatch',21],["Townsend's Solitaire",20]]};
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+async function readBirds(o){
+  const m=new Date().getMonth()+1, la=Math.round(o.lat*10)/10, lo=Math.round(o.lon*10)/10, key=[la,lo,m].join();
+  const had=recall('at-birds'); if(had&&had.key===key){ BIRDS=had; return; }
+  if(!had && m===12 && Math.abs(la-38.1)<.05 && Math.abs(lo+105.3)<.05) return;      // the built-in table is this one
+  const f=await jget('https://api.gbif.org/v1/occurrence/search?classKey=212&month='+m+'&decimalLatitude='+(la-.2).toFixed(1)+','+(la+.2).toFixed(1)+'&decimalLongitude='+(lo-.25).toFixed(2)+','+(lo+.25).toFixed(2)+'&limit=0&facet=speciesKey&facetLimit=14');
+  const c=((f.facets||[])[0]||{}).counts||[]; if(!c.length||f.count<50) throw new Error('few records');
+  const list=await Promise.all(c.map(async x=>{ const s=await jget('https://api.gbif.org/v1/species/'+x.name); return [s.vernacularName||s.canonicalName,x.count]; }));
+  BIRDS={key,month:m,total:f.count,list}; store('at-birds',BIRDS);
+}
+function spawnEphemeron(ny){
+  const r=Math.random(), base={id:'eph'+Math.random().toString(36).slice(2,8),kind:'ephemeral',src:'inferred',born:ny,died:null,tau:1};
+  let e=null;
+  if(sunAlt>-4 && r<.6){
+    let n=Math.random()*BIRDS.list.reduce((a,b)=>a+b[1],0), b=BIRDS.list[0];
+    for(b of BIRDS.list){ n-=b[1]; if(n<=0) break; }
+    e={...base,name:b[0],bird:true,bearing:Math.random()*360,dist:20+Math.random()*380,spread:6,_life:70,
+      note:'A likelihood, not a sighting. '+b[1]+' of the '+BIRDS.total.toLocaleString()+' '+MONTHS[BIRDS.month-1]+' bird records around here are this one ('+(100*b[1]/BIRDS.total).toFixed(0)+'%). The moment and direction are made up. Records count what people report, so bold birds run high. GBIF.'};
+  } else if(wind && r<.8){
+    e={...base,name:'A gust',bearing:rev(wind.from+(Math.random()-.5)*40),dist:60,spread:30,_life:40,
+      note:'The direction is real: '+Math.round(wind.wind)+' mph from the '+windName(wind.from)+' at the last station reading. The moment is made up.'};
+  } else if(r>.55){
+    e={...base,name:'A breath',bearing:0,dist:0,spread:360,_life:5,note:'About the pace of a person at rest. Not yours in particular.'};
+  }
+  if(e) ephemera.push(e);
+  if(ephemera.length>26) ephemera.shift();
+}
+
+/* ---------- a tree you measured ---------- */
+let TREES = recall('at-trees'); if(!Array.isArray(TREES)) TREES=[];
+function treeAge(t){
+  const now=Math.floor(yearOf(Date.now()));
+  if(t.rings>0) return {lo:t.rings,mid:t.rings,hi:t.rings};
+  const D=t.girth/Math.PI;                       // inches across
+  let lo=D/0.2, hi=D/0.03;                       // 30 in. in 150 years on good ground; 12 in. in 400 years on poor
+  const mid=Math.sqrt(lo*hi);
+  if(t.ground==='good') hi=mid*1.25; if(t.ground==='poor') lo=mid/1.25;
+  const old=now-1860;                            // Front Range foresters split old growth from regrowth at 1860
+  if(t.signs>=2){ lo=Math.max(lo,old); hi=Math.max(hi,lo*1.6); }
+  else if(t.signs===0 && D<9.84){ hi=Math.min(hi,old); lo=Math.min(lo,hi*.6); }
+  hi=Math.max(Math.min(hi,700),lo*1.2);
+  return {lo,mid:Math.sqrt(lo*hi),hi};
+}
+function layTrees(){
+  drop(e=>/^mytree/.test(e.id));
+  TREES.forEach(t=>{ const a=treeAge(t), r=n=>Math.round(n/10)*10, y=yearOf(t.at);
+    put({id:'mytree'+t.id,name:t.name,kind:'tree',src:'measured',born:y-a.mid,died:null,band:t.rings>0?null:[y-a.hi,y-a.lo],
+      geo:t.geo||null,bearing:t.bearing,dist:t.dist,spread:0,tau:3.15e8,
+      note:t.rings>0?t.rings+' rings counted. A count from the bark at chest height misses the years it took to grow that tall.'
+        :t.girth+' inches around, so '+(t.girth/Math.PI).toFixed(1)+' across. Somewhere from about '+r(a.lo)+' to '+r(a.hi)+' years old. The line on the dial is that whole range; size alone cannot narrow it. A ring core would.'}); });
+  const ul=document.getElementById('tree-list');
+  ul.innerHTML=''; TREES.forEach(t=>{ const li=document.createElement('li'), b=document.createElement('b'), x=document.createElement('button');
+    b.textContent=t.name; x.className='plain'; x.textContent='Remove'; x.style.cssText='width:auto;margin-left:10px';
+    b.onclick=()=>look('mytree'+t.id); x.onclick=()=>{ TREES=TREES.filter(q=>q!==t); store('at-trees',TREES); if(S.selected==='mytree'+t.id) S.selected=null; layTrees(); recountDegrees(); updateReadout(); };
+    li.append(b,x); ul.append(li); });
+}
+document.getElementById('tree-btn').addEventListener('click',()=>{
+  const v=i=>document.getElementById(i), st=v('tree-status'), girth=parseFloat(v('t-girth').value), rings=Math.round(parseFloat(v('t-rings').value))||0, paces=parseFloat(v('t-far').value)||0;
+  if(!(girth>=3&&girth<=500)&&!(rings>0)){ st.textContent='Give the distance around the trunk in inches, between 3 and 500.'; return; }
+  const signs=document.querySelectorAll('#t-signs input:checked').length, b=S.heading*RAD, d=paces*0.3048;
+  const t={id:Date.now().toString(36),name:v('t-name').value.trim()||'A tree I measured',girth:girth>0?girth:0,rings,signs,ground:v('t-ground').value,bearing:S.heading,dist:d,at:Date.now()};
+  if(fix) t.geo=[fix.lat+Math.cos(b)*d/111195, fix.lon+Math.sin(b)*d/(111195*Math.cos(fix.lat*RAD))];
+  TREES.push(t); store('at-trees',TREES); layTrees(); recountDegrees(); look('mytree'+t.id);
+  const a=treeAge(t); st.textContent=rings>0?'On the dial at '+rings+' years.':'On the dial: about '+Math.round(a.lo/10)*10+' to '+Math.round(a.hi/10)*10+' years. Saved on this phone only.';
+});
+
+/* ---------- right now ---------- */
+function look(id){
+  const e=ENTITIES.find(x=>x.id===id); if(!e) return; S.selected=id;
+  if(!S.liveHeading&&e.spread<300){ S.heading=e.bearing; document.getElementById('head').value=Math.round(e.bearing); document.getElementById('head-val').textContent=String(Math.round(e.bearing)).padStart(3,'0')+'\u00B0'; }
+  updateReadout();
+}
+let nowSig='';
+function layNow(){
+  const ny=nowYear(), ul=document.getElementById('now-list');
+  const l=ENTITIES.filter(e=>e.auto&&(srcOf(e)==='live'||srcOf(e)==='computed')&&visible(e)&&(ny-e.born)>0).sort((a,b)=>b.born-a.born);
+  const rows=l.map(e=>[e.id,e.name,fmtAge((ny-e.born)*SPY)+' old \u00B7 '+(e.spread>=300?'all around':windName(e.bearing))+(e.dist>=1000?', '+Math.round(e.dist/1609.34)+' mi':'')]);
+  const sig=JSON.stringify(rows); if(sig===nowSig) return; nowSig=sig;
+  ul.innerHTML=''; rows.forEach(r=>{ const li=document.createElement('li'), b=document.createElement('b'), s=document.createElement('span'); li.dataset.id=r[0]; b.textContent=r[1]; s.textContent=r[2]; li.append(b,s); li.onclick=()=>look(r[0]); ul.append(li); });
+}
+let reading=false, readAt=null;
+async function readAll(){
+  if(reading) return; reading=true;
+  const st=document.getElementById('now-status'), o=here(); st.textContent='Reading the instruments\u2026';
+  const jobs=[['weather',readAir(o)],['earthquakes',readQuakes(o)],['solar wind',readWind()],['birds',readBirds(o)]];
+  const res=await Promise.allSettled(jobs.map(j=>j[1])), bad=jobs.filter((j,i)=>res[i].status==='rejected').map(j=>j[0]);
+  readAt={lat:o.lat,lon:o.lon,t:Date.now()}; reading=false; recountDegrees(); syncBox(); layNow();
+  st.textContent=bad.length===4?'No connection. Showing the last saved readings at their true age.':'Read at '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+(bad.length?'. Could not reach: '+bad.join(', ')+'.':'.');
+}
+document.getElementById('now-btn').addEventListener('click',readAll);
+document.getElementById('src-row').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+  const k=b.dataset.src; shown[k]=!shown[k]; b.setAttribute('aria-pressed',String(shown[k])); layNow(); });
+function moved(){                                    // after a GPS fix: true bearings again, new readings if far away
+  ENTITIES.forEach(place); skyClock=0;
+  const o=here(); if(readAt && Math.hypot(o.lat-readAt.lat,(o.lon-readAt.lon)*Math.cos(o.lat*RAD))>.05) readAll();
+}
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&readAt&&Date.now()-readAt.t>10*60e3) readAll(); });
+setInterval(()=>{ if(!document.hidden) readAll(); }, 15*60e3);
+setInterval(()=>{ layNow(); if(S.selected) updateReadout(); }, 1000);
+
+function layAuto(){
+  layRecords(); laySky(); layTrees();
+  const a=recall('at-air'), q=recall('at-quakes'), w=recall('at-wind'), b=recall('at-birds');
+  if(a&&a.geo&&Date.now()-a.at<864e5) layAir(a); if(Array.isArray(q)) layQuakes(q); if(w) layWind(w);
+  if(b&&b.list&&b.month===new Date().getMonth()+1) BIRDS=b;
+  recountDegrees();
+}
+
 /* ============================ GO ============================ */
+layAuto(); syncBox(); readAll();
 
 resize();
 updateReadout();
