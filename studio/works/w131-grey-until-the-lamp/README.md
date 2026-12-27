@@ -27,7 +27,7 @@ What went wrong on the way. My first render drew the twill as a field of hard gr
 
 Sources. CIE 1931 standard observer and illuminants D65, A, FL2 and FL11 (CIE), and the BabelColor average ColorChecker spectra, all as shipped in colour-science 0.4.7 (BSD 3-Clause). Kubelka and Munk (1931); CIEDE2000 (Sharma, Wu and Dalal's formulation); CAT02 and the CIECAM02 degree of adaptation (CIE 159:2004). Computed in Python with NumPy and SciPy; rendered at 2048 by 900.
 
-Palette:    
+Palette: `#606160` `#706d6a` `#766d6c` `#2c2c2c`
 
 ---
 
