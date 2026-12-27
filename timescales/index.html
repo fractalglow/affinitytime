@@ -215,6 +215,7 @@
     .crown{right:-7px;width:20px;height:84px;top:32%}
     .crown::before{content:'';position:absolute;inset:-14px -8px -14px -14px}
   }
+  .optnote{margin:-4px 0 16px;min-height:0}
   .srcs{display:flex;flex-direction:column;gap:6px}
   .srcs button{background:none;border:0;border-left:3px solid var(--bone);padding:8px 0 8px 12px;min-height:44px;text-align:left;font:400 15px/1.4 var(--sans);color:#A59DB3;cursor:pointer}
   .srcs button b{display:block;font-weight:500;font-size:16px;color:var(--bone)}
@@ -353,6 +354,14 @@
         <button data-flow="1000" aria-pressed="false">1 KA/S</button>
         <button data-flow="1000000" aria-pressed="false">1 MA/S</button>
       </div>
+      <p class="eyebrow">Which way time runs</p>
+      <div class="seg" id="dir-seg"><button data-dir="-1" aria-pressed="false">BACKWARD</button><button data-dir="1" aria-pressed="true">FORWARD</button></div>
+      <div class="status optnote" id="dir-note"></div>
+      <p class="eyebrow">What becomes of things</p>
+      <div class="seg" id="end-seg"><button data-end="on" aria-pressed="true">KEEP GOING</button><button data-end="end" aria-pressed="false">CAN END</button><button data-end="chance" aria-pressed="false">CHANCE</button></div>
+      <div class="status optnote" id="end-note"></div>
+      <p class="eyebrow">Sound made for</p>
+      <div class="seg" id="ear-seg"><button data-ear="phone" aria-pressed="true">PHONE SPEAKER</button><button data-ear="head" aria-pressed="false">HEADPHONES</button></div>
       <label class="ctl">
         <span class="lab"><span>Ray of perception</span><span class="val" id="ray-val">62°</span></span>
         <input type="range" id="ray" min="10" max="360" value="62">
@@ -472,7 +481,7 @@ const S = {
   heading:0, ray:62, flow:0, drift:0, crown:0,
   win:'full', lo:0, hi:17.3,
   chan:{r:true,g:true,b:true},
-  edges:true, rel:'hand', fold:false, face:'past', selected:null,
+  dir:1, ends:'on', ear:'phone', edges:true, rel:'hand', fold:false, face:'past', selected:null,
   lat:38.09722, lon:-105.33611, place:'ROSITA, COLORADO', elev:2685,
   liveHeading:false
 };
@@ -588,11 +597,11 @@ function frame(t){
   const dt = Math.min((t - lastT)/1000, 0.1);
   lastT = t;
 
-  if(S.flow > 0){ S.drift += dt * S.flow; }
+  if(S.flow > 0){ S.drift += dt * S.flow * S.dir; if(S.drift < -4.54e9) S.drift = -4.54e9; }
 
   const ny = nowYear();
 
-  if(!REDUCED && S.flow <= 1 && S.face==='past'){
+  if(!REDUCED && S.flow <= 1 && S.dir > 0 && S.face==='past'){
     ephTimer -= dt;
     if(ephTimer <= 0){ spawnEphemeron(ny); ephTimer = 1.5 + Math.random()*3.5; }
   }
@@ -600,6 +609,7 @@ function frame(t){
 
   if(t>=skyClock){ laySky(); skyClock=t+(S.flow?400:2000); }
   for(const e of ENTITIES) if(e.lag!=null) e.born=ny-e.lag/SPY;
+  futures(ny);
   if(S.face==='coming'){ if(t>=comingClock){ layComing(); comingClock=t+(S.flow?500:30000); } for(const e of FUTURE) if(e.duelag) e.due=ny+e.duelag; }
   foldAmt += ((S.fold&&S.rel==='shared'&&S.selected?1:0)-foldAmt)*(REDUCED?1:Math.min(1,dt*3));
   if(S.rel==='shared' && t>=measClock){ measure(ny); measClock=t+(S.flow?400:5000); }
@@ -675,7 +685,7 @@ function draw(ny, dt){
     const dead = e.died != null && e.died < ny;
     // trail: displayed-time travelled in the last 0.8 s
     const back = Math.max(S.flow*0.8, 0.8/SPY);
-    const fPrev = radiusFor(Math.max(ageOf(e, ny-back), 1));
+    const fPrev = radiusFor(Math.max(ageOf(e, ny-back*(S.flow?S.dir:1)), 1));
     pos[e.id] = {
       e, a, r, f:fc, ch, dead,
       rPrev: screenR(Math.max(fPrev, 0.004)),
@@ -919,7 +929,7 @@ function updateReadout(){
 
   factsEl.innerHTML = `
     <dt>born</dt><dd>${e.at&&e.lag==null?when(e.at):e.lag!=null&&e.lag<SPY?'left '+when(msOf(e.born)):e.band?'between '+fmtYear(e.band[0])+' and '+fmtYear(e.band[1]):fmtYear(e.yearOnly||e.born)}</dd>
-    <dt>ended</dt><dd>${e.died==null ? (e.lag!=null?'still arriving':'still going') : e.at?'the same minute':fmtYear(e.yearOnly||e.died)}</dd>
+    <dt>ended</dt><dd>${e.endNote&&e.died>ny ? e.endNote : e.died==null ? (e.lag!=null?'still arriving':'still going') : e.at?'the same minute':fmtYear(e.yearOnly||e.died)}</dd>
     <dt>bearing</dt><dd>${String(Math.round(e.bearing)).padStart(3,'0')}\u00B0${e.spread>=300?', and all around':e.spread?` \u00B1${Math.round(e.spread/2)}\u00B0`:''}</dd>
     <dt>distance</dt><dd>${e.lag!=null?'beyond the sky':e.dist>=1000?(e.dist/1000).toFixed(1)+' km':Math.round(e.dist)+' m'}</dd>
     <dt>changes on</dt><dd>${fmtAge(e.tau)}</dd>`;
@@ -1047,7 +1057,7 @@ document.getElementById('chan').addEventListener('click', e=>{
   updateReadout();
 });
 document.getElementById('reset-btn').addEventListener('click', ()=>{
-  S.crown = 0; S.drift = 0; S.selected = null; comingClock=0; skyClock=0; updateReadout();
+  S.crown = 0; S.drift = 0; S.selected = null; document.querySelector('#flow-seg [data-flow="0"]').click(); comingClock=0; skyClock=0; updateReadout();
 });
 
 const ROSITA_ROCKS = [   /* Macrostrat (CC BY 4.0), 38.0972 N 105.3361 W, read 26 December 2026 */
@@ -1170,7 +1180,7 @@ function onOrient(ev){
 
 const box = document.getElementById('data-box');
 function syncBox(){
-  box.value = JSON.stringify({entities:ENTITIES.filter(e=>!e.auto), edges:EDGES}, null, 1);
+  box.value = JSON.stringify({entities:ENTITIES.filter(e=>!e.auto).map(e=>{ const o={...e,born:e.born0??e.born,died:e.died0===undefined?e.died:e.died0}; ['born0','died0','gone','endNote','luck'].forEach(k=>delete o[k]); return o; }), edges:EDGES}, null, 1);
 }
 syncBox();
 document.getElementById('apply-btn').addEventListener('click', ()=>{
@@ -1202,7 +1212,7 @@ const SRC = {
 };
 const srcOf = e => e.id==='you' ? 'computed' : (e.src || 'written');
 const shown = {live:true, computed:true, measured:true, inferred:true, witnessed:true, written:true};
-const visible = e => shown[srcOf(e)];
+const visible = e => shown[srcOf(e)] && !e.gone;
 
 const RAD = Math.PI/180;
 const here = () => fix ? {lat:fix.lat, lon:fix.lon} : home;
@@ -1587,6 +1597,47 @@ document.getElementById('edges-btn').addEventListener('click',e=>{
 });
 document.getElementById('fold-btn').addEventListener('click',e=>{ S.fold=!S.fold; e.target.setAttribute('aria-pressed',String(S.fold)); e.target.textContent='Fold: '+(S.fold?'on. Tap a thing.':'off'); });
 
+/* ============================ WHICH FUTURE ============================
+   on      nothing ends unless its ending is already on record
+   end     living things reach the longest age known for their kind, then become traces. Grass starts over each spring
+   chance  one made-up future, drawn at random. Tap again for another. It never draws an ending for you            */
+
+const LIMIT = {tree:1000};                     // about the greatest age known for these conifers
+function futures(ny){
+  for(const e of ENTITIES){
+    if(e.lag!=null) continue;
+    if(e.died0===undefined) e.died0=e.died??null;
+    e.gone=false; e.endNote=null; e.died=e.died0;
+    if(e.id==='grass'){
+      if(e.born0===undefined) e.born0=e.born;
+      const b=S.ends==='on'?e.born0:S.flow>=1000?ny-.5:Math.floor(ny-.33)+.33;
+      if(sweep!=null&&S.flow===1&&Math.abs(b-e.born)>.5&&visible(e)&&S.face==='past') voice(e,.05,AC.currentTime+.01);
+      e.born=b; continue;
+    }
+    if(S.ends==='on'||e.died0!=null) continue;
+    if(e.id==='air'){ e.gone=(ny-e.born)*SPY>6*3600; e.endNote='good for about six hours'; continue; }
+    if(e.id==='you'){ e.died=e.born+122; e.endNote='left open. The ring lasts as long as the longest human life on record'; continue; }
+    if(S.ends==='end'){ if(LIMIT[e.kind]&&e.born+LIMIT[e.kind]>EPOCH){ e.died=e.born+LIMIT[e.kind]; e.endNote='by about '+Math.round(e.died/10)*10+', if it gets as old as its kind can'; } continue; }
+    if(e.luck===undefined) e.luck=Math.random();
+    const u=e.luck, left=LIMIT[e.kind]?Math.max(20,e.born+LIMIT[e.kind]-EPOCH)*u:e.kind==='built'?20+u*280:e.id==='aspen'?100*Math.pow(200,u):null;
+    if(left!=null){ e.died=EPOCH+left; e.endNote='about '+Math.round(e.died)+', in this made-up future'; }
+  }
+}
+const ENDTEXT={on:'Whatever is alive now stays alive, however far time runs.',end:'Living things reach the oldest age known for their kind, then become faint traces. Grass starts over each spring.',chance:'One made-up future, drawn at random. Tap Chance again for a different one. It never draws an ending for you.'};
+const DIRTEXT={'1':'Things age and drift outward.','-1':'Things grow younger, close in on the center, and vanish at the moment they began.'};
+function options(){
+  const press=(id,k,v)=>document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[k]===String(v))));
+  press('dir-seg','dir',S.dir); press('end-seg','end',S.ends); press('ear-seg','ear',S.ear);
+  document.getElementById('dir-note').textContent=DIRTEXT[S.dir]+(S.flow?'':' Pick a speed to set it moving.');
+  document.getElementById('end-note').textContent=ENDTEXT[S.ends];
+  store('at-opts',{ends:S.ends,ear:S.ear});
+}
+document.getElementById('dir-seg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; S.dir=+b.dataset.dir; options(); });
+document.getElementById('end-seg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; S.ends=b.dataset.end; if(S.ends==='chance') ENTITIES.forEach(x=>delete x.luck); measClock=0; futures(nowYear()); options(); updateReadout(); });
+document.getElementById('ear-seg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; S.ear=b.dataset.ear; if(bus) bus.gain.value=S.ear==='phone'?2:.8; if(sweep!=null) setDrones(nowYear()); options(); });
+document.getElementById('flow-seg').addEventListener('click',()=>options());
+{ const o=recall('at-opts'); if(o){ if(ENDTEXT[o.ends]) S.ends=o.ends; if(o.ear==='head') S.ear='head'; } }
+
 /* ============================ LISTEN ============================ */
 
 let AC=null, ear=null, bus=null, sweep=null, sweepLast=0, drones=[];
@@ -1595,9 +1646,10 @@ function voice(e,f,when0){
   const a=(e.bearing-S.heading)*RAD, hz=pitch(f), long=.35+1.9*clamp01(Math.log10(Math.max(e.tau,1))/15), g=AC.createGain(), p=AC.createPanner();
   p.panningModel='HRTF'; p.distanceModel='linear'; p.rolloffFactor=0;
   p.positionX.value=Math.sin(a)*2; p.positionZ.value=-Math.cos(a)*2; p.positionY.value=0;
-  const loud=.20*(srcOf(e)==='inferred'?.5:1)*(1.3-.7*clamp01(f))*(isFinite(e.dist)?1.2-.5*clamp01(Math.log10(Math.max(e.dist,1))/5):1);
+  const over=S.ends!=='on'&&e.died!=null&&e.died<nowYear()&&e.src!=='live';      // where things may end, what has ended is only a trace
+  const loud=.20*(over?.25:1)*(srcOf(e)==='inferred'?.5:1)*(1.3-.7*clamp01(f))*(isFinite(e.dist)?1.2-.5*clamp01(Math.log10(Math.max(e.dist,1))/5):1);
   g.gain.setValueAtTime(0,when0); g.gain.linearRampToValueAtTime(loud,when0+.012); g.gain.exponentialRampToValueAtTime(.0004,when0+long);
-  const low=clamp01((420-hz)/320);                 // a phone speaker cannot make deep notes, but it can make their overtones
+  const low=S.ear==='phone'?clamp01((420-hz)/320):0;                 // a phone speaker cannot make deep notes, but it can make their overtones
   [[1,1],[2.004,.32+.6*low],[3.01,.12+.6*low],[4.02,.35*low]].forEach(([m,v])=>{ const o=AC.createOscillator(), q=AC.createGain(); o.frequency.value=hz*m; q.gain.value=v; o.connect(q).connect(g); o.start(when0); o.stop(when0+long+.05); });
   g.connect(p).connect(bus);
 }
@@ -1605,10 +1657,21 @@ function setDrones(ny){                        // what surrounds you is a held n
   drones.forEach(d=>{ d.g.gain.setTargetAtTime(0,AC.currentTime,.4); d.o.stop(AC.currentTime+2); }); drones=[];
   if(sweep==null) return;
   field().filter(e=>visible(e)&&isRing(e)&&e.kind!=='ephemeral').forEach(e=>{ const f=radiusFor(ageOf(e,ny)); if(!(f>0&&f<=1.02)) return;
-    const o=AC.createOscillator(), g=AC.createGain(); o.setPeriodicWave(AC.createPeriodicWave(new Float32Array(6),new Float32Array([0,1,.6,.45,.3,.2]))); o.frequency.value=pitch(f); g.gain.value=0; g.gain.setTargetAtTime(.03,AC.currentTime,1.2); o.connect(g).connect(bus); o.start(); drones.push({o,g}); });
+    const o=AC.createOscillator(), g=AC.createGain(); if(S.ear==='phone') o.setPeriodicWave(AC.createPeriodicWave(new Float32Array(6),new Float32Array([0,1,.6,.45,.3,.2]))); o.frequency.value=pitch(f); g.gain.value=0; const lv=S.ear==='phone'?.03:.05; g.gain.setTargetAtTime(quiet(e,ny)?0:lv,AC.currentTime,1.2); o.connect(g).connect(bus); o.start(); drones.push({o,g,lv,id:e.id}); });
+}
+const quiet = (e,ny) => !visible(e) || ageOf(e,ny)<=0 || (S.ends!=='on' && e.died!=null && e.died<ny);
+let lastNy=null, lastPing=0;
+function moments(ny){                          // while time runs, a thing sounds as it begins and as it ends
+  const was=lastNy; lastNy=ny; if(was==null||!S.flow||S.face!=='past'||Math.abs(ny-was)>S.flow*.5) return;
+  const a=Math.min(was,ny), b=Math.max(was,ny); let n=0;
+  for(const e of ENTITIES){ if(n>3) break; if(e.gone||!shown[srcOf(e)]||e.lag!=null||e.id==='grass') continue;
+    if(e.born>a&&e.born<=b){ voice(e,.02,AC.currentTime+.01+n*.07); n++; }
+    else if(e.died!=null&&e.died>a&&e.died<=b&&e.src!=='live'&&e.src!=='witnessed'){ voice(e,radiusFor((e.died-e.born)*SPY),AC.currentTime+.01+n*.07); n++; } }
 }
 function sweepOn(t,ny){
-  if(sweep==null) return; const dt=Math.min((t-sweepLast)/1000,.2), was=sweep; sweepLast=t; sweep+=dt*360/14;
+  if(sweep==null){ lastNy=null; return; }
+  moments(ny);
+  for(const d of drones){ const e=field().find(x=>x.id===d.id), mute=!e||quiet(e,ny); d.g.gain.setTargetAtTime(mute?0:d.lv,AC.currentTime,.5); if(!mute) d.o.frequency.setTargetAtTime(pitch(radiusFor(ageOf(e,ny))),AC.currentTime,.05); } const dt=Math.min((t-sweepLast)/1000,.2), was=sweep; sweepLast=t; sweep+=dt*360/14;
   for(const e of field()){ if(!visible(e)||isRing(e)||e.kind==='ephemeral'&&!e.bird) continue; const f=radiusFor(ageOf(e,ny)); if(!(f>0&&f<=1.03)) continue;
     const d=rev(e.bearing-was); if(d>0&&d<=sweep-was) voice(e,f,AC.currentTime+.01); }
   if(sweep>=360){ sweep-=360; setDrones(ny); }
@@ -1617,7 +1680,7 @@ document.getElementById('hear-btn').addEventListener('click',async e=>{
   const b=e.target;
   if(sweep!=null){ sweep=null; setDrones(nowYear()); b.textContent='Listen'; b.setAttribute('aria-pressed','false'); document.getElementById('hear-status').textContent=''; return; }
   try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(x){}
-  if(!AC){ AC=new (window.AudioContext||window.webkitAudioContext)(); const c=AC.createDynamicsCompressor(); bus=AC.createGain(); bus.gain.value=2; ear=AC.createAnalyser(); ear.fftSize=2048; bus.connect(c).connect(ear).connect(AC.destination); }
+  if(!AC){ AC=new (window.AudioContext||window.webkitAudioContext)(); const c=AC.createDynamicsCompressor(); bus=AC.createGain(); bus.gain.value=S.ear==='phone'?2:.8; ear=AC.createAnalyser(); ear.fftSize=2048; bus.connect(c).connect(ear).connect(AC.destination); }
   await AC.resume(); sweep=rev(S.heading); sweepLast=performance.now(); setDrones(nowYear()); b.textContent='Stop listening'; b.setAttribute('aria-pressed','true');
   [660,990].forEach((hz,i)=>{ const o=AC.createOscillator(), g=AC.createGain(), t=AC.currentTime+.05+i*.22; o.frequency.value=hz; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.3,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+.7); o.connect(g).connect(bus); o.start(t); o.stop(t+.8); });
   let top=0, n=0; const st=document.getElementById('hear-status'), buf=new Float32Array(2048); st.textContent='You should hear a two-note chime.';
@@ -1627,7 +1690,7 @@ document.getElementById('hear-btn').addEventListener('click',async e=>{
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&AC&&sweep!=null) AC.resume(); });
 
 /* ============================ GO ============================ */
-layAuto(); syncBox(); readAll();
+layAuto(); options(); syncBox(); readAll();
 
 resize();
 updateReadout();
