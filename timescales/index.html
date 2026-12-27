@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Timescales — field instrument</title>
+<meta name="claude:search" content="Timescales, a deep-time watch dial. Everything around one spot in Rosita, Colorado sits on a round dark dial by age and compass bearing, from a raven to a caldera. Drag the face to turn, drag the crown to move the present, tap a point to read it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans+Condensed:wght@300;400;500;600&family=Spectral:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#0A0910;
+    --ground-2:#12101A;
+    --panel:#16141F;
+    --rule:#282334;
+    --rule-2:#3A3448;
+    --bone:#D9D3C6;
+    --ash:#8B8398;
+    --ash-dim:#5C5568;
+    --ch-r:#FF4238;
+    --ch-g:#4AFF96;
+    --ch-b:#568CFF;
+    --sans:'IBM Plex Sans Condensed',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+    --serif:'Spectral',Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1200px 700px at 50% -10%, #1A1626 0%, transparent 60%),
+      var(--ground);
+    color:var(--bone);
+    font-family:var(--sans);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--bone)}
+
+  header.masthead{
+    border-bottom:1px solid var(--rule);
+    padding:18px 22px 14px;
+    display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;
+  }
+  .wordmark{
+    font-family:var(--sans);font-weight:600;font-size:20px;letter-spacing:.14em;
+    text-transform:uppercase;
+  }
+  .sub{font-family:var(--serif);font-style:italic;color:var(--ash);font-size:14px}
+  .locus{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ash);letter-spacing:.04em}
+
+  main{
+    display:grid;
+    grid-template-columns:minmax(240px,1fr) auto minmax(240px,1fr);
+    gap:22px;
+    padding:22px;
+    align-items:start;
+    max-width:1400px;margin:0 auto;
+  }
+  @media (max-width:1000px){
+    main{grid-template-columns:1fr;}
+    .stage{order:-1}
+  }
+
+  /* ---------- rails ---------- */
+  .rail{display:flex;flex-direction:column;gap:14px}
+  .card{
+    background:linear-gradient(180deg,var(--panel),var(--ground-2));
+    border:1px solid var(--rule);
+    border-radius:3px;
+    padding:14px 14px 16px;
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ash-dim);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;
+  }
+  .eyebrow b{color:var(--ash);font-weight:400}
+
+  label.ctl{display:block;margin:0 0 12px}
+  label.ctl .lab{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font-size:12px;letter-spacing:.06em;color:var(--ash);margin-bottom:5px;
+  }
+  label.ctl .val{font-family:var(--mono);font-size:11px;color:var(--bone)}
+  input[type=range]{
+    width:100%;height:16px;-webkit-appearance:none;appearance:none;background:transparent;margin:0;
+  }
+  input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--rule-2)}
+  input[type=range]::-moz-range-track{height:1px;background:var(--rule-2)}
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:9px;height:16px;background:var(--bone);border-radius:1px;margin-top:-8px;cursor:grab;
+  }
+  input[type=range]::-moz-range-thumb{width:9px;height:16px;background:var(--bone);border:0;border-radius:1px;cursor:grab}
+  input[type=range]:focus-visible{outline:2px solid var(--ch-b);outline-offset:4px}
+
+  .seg{display:flex;gap:0;border:1px solid var(--rule-2);border-radius:2px;overflow:hidden;margin-bottom:12px}
+  .seg button{
+    flex:1;background:transparent;border:0;border-right:1px solid var(--rule-2);
+    color:var(--ash);font-family:var(--mono);font-size:10px;letter-spacing:.06em;
+    padding:7px 2px;cursor:pointer;
+  }
+  .seg button:last-child{border-right:0}
+  .seg button[aria-pressed="true"]{background:var(--bone);color:var(--ground)}
+  .seg button:focus-visible{outline:2px solid var(--ch-b);outline-offset:-2px}
+
+  button.plain{
+    background:transparent;border:1px solid var(--rule-2);color:var(--ash);
+    font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+    padding:8px 10px;cursor:pointer;border-radius:2px;width:100%;
+  }
+  button.plain:hover{color:var(--bone);border-color:var(--ash-dim)}
+  button.plain:focus-visible{outline:2px solid var(--ch-b);outline-offset:2px}
+
+  .chan{display:flex;gap:8px}
+  .chan button{
+    flex:1;background:transparent;border:1px solid var(--rule-2);border-radius:2px;
+    padding:8px 4px;cursor:pointer;color:var(--ash-dim);
+    font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;
+  }
+  .chan button .dot{display:block;width:100%;height:3px;margin-bottom:6px;background:currentColor;opacity:.35}
+  .chan button[aria-pressed="true"]{color:var(--bone)}
+  .chan button[aria-pressed="true"] .dot{opacity:1}
+  .chan button[data-ch=r][aria-pressed="true"] .dot{background:var(--ch-r)}
+  .chan button[data-ch=g][aria-pressed="true"] .dot{background:var(--ch-g)}
+  .chan button[data-ch=b][aria-pressed="true"] .dot{background:var(--ch-b)}
+
+  /* ---------- readout ---------- */
+  .readout h2{
+    font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.15;margin:0 0 4px;
+  }
+  .readout .kind{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ash-dim);margin-bottom:12px}
+  .readout p{font-family:var(--serif);font-size:14px;line-height:1.5;color:var(--ash);margin:0 0 12px}
+  .facts{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-family:var(--mono);font-size:11px;margin-bottom:12px}
+  .facts dt{color:var(--ash-dim)}
+  .facts dd{margin:0;color:var(--bone)}
+  .bars{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+  .bar{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--ash-dim)}
+  .bar .track{flex:1;height:2px;background:var(--rule)}
+  .bar .fill{height:100%;display:block}
+  .chain{list-style:none;margin:0;padding:0;border-left:1px solid var(--rule-2)}
+  .chain li{padding:5px 0 5px 12px;position:relative;font-size:13px;color:var(--ash);cursor:pointer}
+  .chain li:hover{color:var(--bone)}
+  .chain li::before{
+    content:'';position:absolute;left:-3px;top:12px;width:5px;height:5px;background:var(--rule-2);
+  }
+  .chain li b{font-weight:500;color:var(--bone)}
+  .chain li span{font-family:var(--mono);font-size:10px;color:var(--ash-dim);display:block}
+
+  /* ---------- stage / watch ---------- */
+  .stage{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .watch{position:relative;padding:14px;filter:drop-shadow(0 24px 50px rgba(0,0,0,.6))}
+  .bezel{
+    position:relative;width:392px;height:478px;border-radius:78px;
+    background:linear-gradient(150deg,#3A3646,#171420 40%,#2A2635);
+    padding:11px;
+  }
+  @media (max-width:460px){
+    .bezel{width:320px;height:390px;border-radius:64px}
+  }
+  .glass{
+    width:100%;height:100%;border-radius:68px;background:#050409;overflow:hidden;position:relative;
+    box-shadow:inset 0 0 40px rgba(0,0,0,.9);
+  }
+  canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+  .crown{
+    position:absolute;right:-9px;top:150px;width:13px;height:62px;border-radius:4px;
+    background:linear-gradient(90deg,#4A4557,#211D2C);cursor:ns-resize;touch-action:none;
+    border:1px solid #0C0A12;
+  }
+  .crown::after{
+    content:'';position:absolute;inset:4px 3px;
+    background:repeating-linear-gradient(0deg,#6A6478 0 1px,transparent 1px 4px);opacity:.5;
+  }
+  .crown-hint{
+    position:absolute;right:-96px;top:168px;width:78px;font-family:var(--mono);font-size:9px;
+    letter-spacing:.08em;color:var(--ash-dim);line-height:1.4;
+  }
+  @media (max-width:1000px){.crown-hint{display:none}}
+  .stagenote{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--ash-dim);text-align:center;max-width:392px;line-height:1.6}
+
+  textarea{
+    width:100%;height:150px;background:#0A0810;border:1px solid var(--rule-2);color:var(--bone);
+    font-family:var(--mono);font-size:10px;line-height:1.5;padding:8px;border-radius:2px;resize:vertical;
+  }
+  textarea:focus-visible{outline:2px solid var(--ch-b);outline-offset:2px}
+  .status{font-family:var(--mono);font-size:10px;color:var(--ash-dim);margin-top:8px;min-height:14px;line-height:1.4}
+  details summary{
+    cursor:pointer;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ash-dim);
+  }
+  details[open] summary{margin-bottom:12px}
+  .legend{font-family:var(--mono);font-size:10px;color:var(--ash-dim);line-height:1.7}
+  .legend b{color:var(--ash);font-weight:400}
+
+  /* phone fit: full-width dial, readable text, 44px targets */
+  body{overflow-x:clip;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+  .rail,.card,main{min-width:0}
+  .eyebrow,.kind,.legend,.status,.stagenote,.locus,.facts,.bar,.chain li span,details summary,label.ctl .val,.planscale{font-size:13px!important}
+  .eyebrow,.readout .kind,details summary{letter-spacing:.06em!important;color:var(--ash)!important}
+  .legend,.status,.stagenote,.facts dt,.bar,.chain li span,.planscale{color:#A59DB3!important}
+  .readout p{font-size:17px;color:#BDB5C6}.readout h2{font-size:26px}.chain li{font-size:16px}label.ctl .lab{font-size:15px}.sub{font-size:16px}
+  .bar span:last-child{min-width:34px;text-align:right}.bar span:first-child{width:96px!important}
+  .seg button,button.plain,.chan button,.socket select{font-size:13px!important;letter-spacing:.02em!important;min-height:44px}
+  .seg{flex-wrap:wrap}
+  textarea{font-size:16px}
+  input[type=range]{height:36px}
+  input[type=range]::-webkit-slider-thumb{width:18px;height:28px;margin-top:-14px}
+  @media (max-width:560px){
+    header.masthead{padding:12px 16px 10px;gap:4px 12px}.locus{margin-left:0}
+    main{padding:12px;gap:14px}
+    .stage>.card{width:100%!important}
+    .watch{padding:0;width:100%;display:flex;justify-content:center}
+    .bezel{width:min(100%,430px);height:auto;aspect-ratio:392/478;border-radius:21%/17%;padding:9px}
+    .glass{border-radius:20%/16%}
+    .crown{right:-7px;width:20px;height:84px;top:32%}
+    .crown::before{content:'';position:absolute;inset:-14px -8px -14px -14px}
+  }
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Timescales">
+<meta name="theme-color" content="#0A0910">
+</head>
+<body>
+
+<header class="masthead">
+  <span class="wordmark">Timescales</span>
+  <span class="sub">everything here is a different age, and all of it is present</span>
+  <span class="locus" id="locus">38.0972° N &nbsp; 105.3361° W &nbsp;·&nbsp; ROSITA, COLORADO &nbsp;·&nbsp; 2685 m</span>
+</header>
+
+<main>
+  <!-- LEFT RAIL: readout -->
+  <section class="rail">
+    <div class="card readout" id="readout">
+      <p class="eyebrow">Field notes <b id="ro-age"></b></p>
+      <h2 id="ro-name">The field</h2>
+      <div class="kind" id="ro-kind">nothing selected</div>
+      <p id="ro-note">Tap anything on the dial. Distance from the centre is age, on a logarithmic scale. Direction is a real compass bearing from where you stand.</p>
+      <dl class="facts" id="ro-facts"></dl>
+      <div class="bars" id="ro-bars"></div>
+      <p class="eyebrow" id="ro-chain-label" style="display:none">Witness chain</p>
+      <ul class="chain" id="ro-chain"></ul>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">Reading the colour</p>
+      <div class="legend">
+        <b style="color:var(--ch-r)">R — rate.</b> How fast the thing changes now.<br>
+        <b style="color:var(--ch-g)">G — endurance.</b> How long it has already lasted.<br>
+        <b style="color:var(--ch-b)">B — relation.</b> How many others it touches.<br>
+        <br>
+        Light is additive here, as it is in the eye. Where a geological, an arboreal and a human presence overlap on the same bearing, the field goes white. White means full co-presence.<br><br>
+        <b>Trail length</b> is speed: how far a thing moved outward in the last second of displayed time. The raven streaks. The caldera does not move.
+      </div>
+    </div>
+  </section>
+
+  <!-- CENTRE: the watch -->
+  <section class="stage">
+    <div class="watch">
+      <div class="bezel">
+        <div class="glass"><canvas id="dial"></canvas></div>
+        <div class="crown" id="crown" role="slider" aria-label="Scrub the present moment" tabindex="0"></div>
+        <div class="crown-hint">CROWN<br>drag to move<br>the present</div>
+      </div>
+    </div>
+    <p class="stagenote">Drag the face to turn your body. The lit wedge is where you are looking.</p>
+  </section>
+
+  <!-- RIGHT RAIL: controls -->
+  <section class="rail">
+    <div class="card">
+      <p class="eyebrow">Window <b id="win-name">full</b></p>
+      <div class="seg" id="win-seg">
+        <button data-win="full" aria-pressed="true">FULL</button>
+        <button data-win="human" aria-pressed="false">HUMAN</button>
+        <button data-win="deep" aria-pressed="false">DEEP</button>
+        <button data-win="breath" aria-pressed="false">BREATH</button>
+      </div>
+      <p class="eyebrow">Flow <b id="flow-name">still</b></p>
+      <div class="seg" id="flow-seg">
+        <button data-flow="0" aria-pressed="true">STILL</button>
+        <button data-flow="1" aria-pressed="false">1 YR/S</button>
+        <button data-flow="1000" aria-pressed="false">1 KA/S</button>
+        <button data-flow="1000000" aria-pressed="false">1 MA/S</button>
+      </div>
+      <label class="ctl">
+        <span class="lab"><span>Ray of perception</span><span class="val" id="ray-val">62°</span></span>
+        <input type="range" id="ray" min="10" max="360" value="62">
+      </label>
+      <label class="ctl" style="margin-bottom:6px">
+        <span class="lab"><span>Heading</span><span class="val" id="head-val">000°</span></span>
+        <input type="range" id="head" min="0" max="359" value="0">
+      </label>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">Channels</p>
+      <div class="chan" id="chan">
+        <button data-ch="r" aria-pressed="true"><span class="dot"></span>rate</button>
+        <button data-ch="g" aria-pressed="true"><span class="dot"></span>endure</button>
+        <button data-ch="b" aria-pressed="true"><span class="dot"></span>relate</button>
+      </div>
+      <div style="height:12px"></div>
+      <button class="plain" id="edges-btn" aria-pressed="true">Relations: shown</button>
+      <div style="height:8px"></div>
+      <button class="plain" id="reset-btn">Return to now</button>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">Live sources</p>
+      <button class="plain" id="geo-btn">Start GPS</button><div style="height:8px"></div>
+      <button class="plain" id="home-btn" hidden>Make this the starting spot</button><div style="height:8px"></div>
+      <button class="plain" id="rock-btn">Read the bedrock here (Macrostrat)</button>
+      <div style="height:8px"></div>
+      <button class="plain" id="compass-btn">Use device compass</button>
+      <div class="status" id="status">Seeded with Rosita, Colorado. Nothing live yet.</div>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>Edit the field</summary>
+        <p class="legend" style="margin-top:0">Each entity: <b>born</b> and <b>died</b> in years (negative = BCE, −33000000 = 33 Ma). <b>bearing</b> in degrees from true north, <b>dist</b> in metres, <b>spread</b> in degrees for things that occupy an arc rather than a point, <b>tau</b> = characteristic time of change, in seconds.</p>
+        <textarea id="data-box" spellcheck="false"></textarea>
+        <div style="height:8px"></div>
+        <button class="plain" id="apply-btn">Apply</button>
+        <div class="status" id="data-status"></div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+'use strict';
+
+const SPY = 31556952;               // seconds in a year
+const EPOCH = (d=>{const y=d.getFullYear(),a=+new Date(y,0,1),b=+new Date(y+1,0,1);return y+(d-a)/(b-a);})(new Date());              // the present, in decimal years
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ============================ THE FIELD ============================ */
+
+let ENTITIES = [
+  {id:'you',    name:'You',                         kind:'observer', born:1976,      died:null, bearing:0,   dist:0,     spread:0,   tau:1,        note:'The one doing the perceiving. Everything on this dial is measured from here, now.'},
+  {id:'sun',    name:'The light you are standing in',kind:'cosmic',  born:EPOCH-0.0001, died:null, bearing:196, dist:0,     spread:360, tau:60,       note:'Eight minutes and twenty seconds old when it reaches your skin. It is always exactly that age, and it never stops arriving.'},
+  {id:'raven',  name:'Ravens over the ridge',        kind:'animal',  born:EPOCH-0.0001, died:null, bearing:70,  dist:400,   spread:14,  tau:1,        note:'Fastest thing in the field. Sits near the centre and races outward.'},
+  {id:'weather',name:'Afternoon build-up',           kind:'weather', born:2026.5697, died:null, bearing:250, dist:9000,  spread:70,  tau:600,      note:'Cumulus stacking over the Sangres. Hours old, gone by evening.'},
+  {id:'grass',  name:'This summer\u2019s grass',      kind:'plant',   born:2026.35,   died:null, bearing:0,   dist:5,     spread:360, tau:86400,    note:'Green since May. It has seen nothing but this year.'},
+  {id:'house',  name:'The house',                    kind:'built',   born:1971,      died:null, bearing:20,  dist:15,    spread:0,   tau:3.15e7,   note:'Younger than the ghost town by a century. Older than you by five years.'},
+  {id:'pond',   name:'The old ponderosa',            kind:'tree',    born:1590,      died:null, bearing:118, dist:40,    spread:0,   tau:3.15e8,   note:'Standing before the mine, before the town, before the state. It watched all of them and outlasted most.'},
+  {id:'fir',    name:'Fire-scarred Douglas-fir',     kind:'tree',    born:1720,      died:null, bearing:145, dist:210,   spread:0,   tau:3.15e8,   note:'The scar dates a fire nobody wrote down.'},
+  {id:'ute',    name:'Tabeguache Ute presence',      kind:'human',   born:1300,      died:1880, bearing:300, dist:2000,  spread:120, tau:3.15e8,   note:'Seasonal use of these parks and hills for centuries before the strike. The trees overlap this entirely.'},
+  {id:'strike', name:'The silver strike',            kind:'event',   born:1870,      died:1870.9,bearing:88,  dist:1200,  spread:6,   tau:2.6e6,    note:'One discovery. Everything human on this dial after it is downstream of it.'},
+  {id:'town',   name:'Rosita, the town',             kind:'human',   born:1872,      died:1966,  bearing:95,  dist:800,   spread:34,  tau:3.15e7,   note:'Founded 1872. Over a thousand people by 1874, near two thousand at its peak. Post office closed 1966.'},
+  {id:'seat',   name:'County seat',                  kind:'event',   born:1878,      died:1886,  bearing:99,  dist:800,   spread:8,   tau:3.15e7,   note:'Taken from Ula in 1878, lost to Silver Cliff in 1886.'},
+  {id:'decline',name:'The ore ran out',              kind:'event',   born:1880,      died:1890,  bearing:104, dist:1500,  spread:18,  tau:3.15e7,   note:'The veins were shallow. The people migrated to Querida and Silver Cliff, and then away.'},
+  {id:'ghost',  name:'The absence of the town',      kind:'trace',   born:1966,      died:null,  bearing:95,  dist:800,   spread:34,  tau:3.15e9,   note:'A ghost town is not nothing. It is a thing with an age, and it is still here, and it is still changing \u2014 just very slowly.'},
+  {id:'aspen',  name:'The aspen clone',              kind:'plant',   born:-6000,     died:null,  bearing:330, dist:600,   spread:40,  tau:3.15e9,   note:'One organism, ten thousand years of root, wearing this century\u2019s leaves.'},
+  {id:'caldera',name:'Rosita Hills volcanic centre', kind:'geology', born:-35400000, died:-32000000,bearing:0, dist:4000, spread:230, tau:3.15e13,  note:'Andesite and rhyolite, erupted and then collapsed. The ground of everything above. Its dying is still the newest fact about this landscape.'},
+  {id:'collapse',name:'The caldera collapse',        kind:'event',   born:-32000000, died:-31900000,bearing:0, dist:4000, spread:60,  tau:3.15e12,  note:'The summit fell into its own emptied chamber. That shape is the bowl you live in.'},
+  {id:'ore',    name:'The veins forming',            kind:'geology', born:-31000000, died:-30000000,bearing:88, dist:1200, spread:20,  tau:3.15e13,  note:'Sulphide fissure veins. Thirty million years of waiting for 1870.'},
+  {id:'base',   name:'Precambrian basement',         kind:'geology', born:-1700000000,died:null, bearing:0,   dist:0,     spread:360, tau:3.15e15,  note:'The Wet Mountains beneath all of it. Older than complex life.'}
+];
+
+let EDGES = [
+  ['pond','ute','witnessed'], ['pond','town','witnessed'], ['pond','strike','witnessed'],
+  ['pond','ghost','witnessed'], ['pond','you','witnessed'], ['pond','decline','witnessed'],
+  ['fir','ute','witnessed'], ['fir','town','witnessed'], ['fir','you','witnessed'],
+  ['aspen','ute','witnessed'], ['aspen','pond','witnessed'], ['aspen','you','witnessed'],
+  ['base','caldera','underlies'], ['caldera','collapse','became'], ['collapse','ore','became'],
+  ['caldera','pond','underlies'], ['caldera','town','underlies'], ['caldera','you','underlies'],
+  ['ore','strike','became'], ['strike','town','became'], ['town','seat','became'],
+  ['town','decline','became'], ['decline','ghost','became'], ['town','ghost','became'],
+  ['ute','town','displaced'], ['ute','strike','displaced'],
+  ['you','pond','perceives'], ['you','caldera','perceives'], ['you','ghost','perceives'],
+  ['you','sun','perceives'], ['you','raven','perceives'], ['you','house','perceives'],
+  ['you','grass','perceives'], ['you','weather','perceives'], ['you','aspen','perceives'],
+  ['sun','pond','illuminates'], ['sun','grass','illuminates'], ['sun','ghost','illuminates'],
+  ['house','you','witnessed'], ['house','ghost','witnessed']
+];
+
+const EDGE_STYLE = {
+  witnessed:  {label:'witnessed',      alpha:.55, dash:null},
+  underlies:  {label:'is ground for',  alpha:.34, dash:null},
+  became:     {label:'became',         alpha:.44, dash:[3,4]},
+  displaced:  {label:'was displaced by',alpha:.34,dash:[1,4]},
+  perceives:  {label:'perceives',      alpha:.5,  dash:[6,5]},
+  illuminates:{label:'illuminates',    alpha:.26, dash:[1,6]}
+};
+
+/* ============================ STATE ============================ */
+
+const WINDOWS = {
+  full:   {lo:0,   hi:17.3, name:'second \u2192 earth'},
+  human:  {lo:3.5, hi:11.6, name:'hour \u2192 10 ka'},
+  deep:   {lo:9.4, hi:17.3, name:'century \u2192 earth'},
+  breath: {lo:0,   hi:7.6,  name:'second \u2192 year'}
+};
+
+const S = {
+  heading:0, ray:62, flow:0, drift:0, crown:0,
+  win:'full', lo:0, hi:17.3,
+  chan:{r:true,g:true,b:true},
+  edges:true, selected:null,
+  lat:38.09722, lon:-105.33611, place:'ROSITA, COLORADO', elev:2685,
+  liveHeading:false
+};
+
+const cv = document.getElementById('dial');
+const ctx = cv.getContext('2d');
+let W=0, H=0, CX=0, CY=0, R0=0, R1=0;
+
+function resize(){
+  const dpr = Math.min(window.devicePixelRatio||1, 2);
+  const rect = cv.getBoundingClientRect();
+  W = rect.width; H = rect.height;
+  cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  CX = W/2; CY = H*0.47;
+  R0 = 9; R1 = Math.min(W,H)*0.455;
+}
+new ResizeObserver(resize).observe(cv);
+
+/* ============================ MATH ============================ */
+
+const clamp01 = v => v<0?0:v>1?1:v;
+const nowYear = () => EPOCH + S.drift + S.crown;
+
+function radiusFor(ageSec){
+  const L = Math.log10(Math.max(ageSec,1));
+  return (L - S.lo) / (S.hi - S.lo);
+}
+function screenR(f){ return R0 + f*(R1-R0); }
+function angleFor(bearing){
+  return ((bearing - S.heading) * Math.PI/180) - Math.PI/2;
+}
+
+const degreeCount = {};
+function recountDegrees(){
+  for(const k in degreeCount) delete degreeCount[k];
+  EDGES.forEach(([a,b])=>{ degreeCount[a]=(degreeCount[a]||0)+1; degreeCount[b]=(degreeCount[b]||0)+1; });
+}
+recountDegrees();
+
+function channels(e, ny){
+  const span = S.hi - S.lo;
+  const rate = clamp01(1 - (Math.log10(Math.max(e.tau,1)) - S.lo)/span);
+  const endYr = (e.died==null) ? ny : Math.min(e.died, ny);
+  const durSec = Math.max((endYr - e.born)*SPY, 1);
+  const endure = clamp01((Math.log10(durSec) - S.lo)/span);
+  const relate = clamp01((degreeCount[e.id]||0)/7);
+  return {rate, endure, relate};
+}
+
+function colorOf(c){
+  let r = S.chan.r ? c.rate*255 : 0;
+  let g = S.chan.g ? c.endure*255 : 0;
+  let b = S.chan.b ? c.relate*255 : 0;
+  const m = Math.max(r,g,b);
+  if(m < 1) return [90,86,102];
+  if(m < 195){ const k = 195/m; r*=k; g*=k; b*=k; }
+  return [Math.round(r),Math.round(g),Math.round(b)];
+}
+
+/* ============================ TIME LABELS ============================ */
+
+const RINGS = [
+  {sec:1,           lab:'1 sec'},
+  {sec:60,          lab:'1 min'},
+  {sec:3600,        lab:'1 hour'},
+  {sec:86400,       lab:'1 day'},
+  {sec:2.6e6,       lab:'1 month'},
+  {sec:SPY,         lab:'1 year'},
+  {sec:SPY*100,     lab:'1 century'},
+  {sec:SPY*1e4,     lab:'10 ka'},
+  {sec:SPY*1e6,     lab:'1 Ma'},
+  {sec:SPY*1e8,     lab:'100 Ma'},
+  {sec:SPY*4.54e9,  lab:'earth'}
+];
+
+function fmtYear(y){
+  if(y >= -9999){
+    const v = Math.round(y);
+    return v<0 ? Math.abs(v).toLocaleString()+' BCE' : v.toLocaleString()+' CE';
+  }
+  const ago = EPOCH - y;
+  if(ago >= 1e9) return (ago/1e9).toFixed(2)+' Ga ago';
+  if(ago >= 1e6) return (ago/1e6).toFixed(2)+' Ma ago';
+  return Math.round(ago/1000).toLocaleString()+' ka ago';
+}
+function fmtAge(sec){
+  if(sec < 90) return Math.max(0,Math.round(sec))+' s';
+  if(sec < 5400) return Math.round(sec/60)+' min';
+  if(sec < 172800) return (sec/3600).toFixed(1)+' hr';
+  if(sec < SPY) return Math.round(sec/86400)+' days';
+  const y = sec/SPY;
+  if(y < 1e4) return Math.round(y).toLocaleString()+' yr';
+  if(y < 1e6) return (y/1000).toFixed(1)+' ka';
+  if(y < 1e9) return (y/1e6).toFixed(2)+' Ma';
+  return (y/1e9).toFixed(2)+' Ga';
+}
+
+/* ============================ EPHEMERA ============================ */
+
+let ephemera = [];
+let ephTimer = 0;
+const EPH_KINDS = [
+  {name:'A raven',        bearing:null, dist:300,  life:70,   tau:1,   spread:8},
+  {name:'Wind across the grass', bearing:null, dist:60, life:40, tau:1, spread:50},
+  {name:'Cloud shadow',   bearing:null, dist:1500, life:220,  tau:30,  spread:36},
+  {name:'A breath',       bearing:null, dist:0,    life:5,    tau:1,   spread:360}
+];
+function spawnEphemeron(ny){
+  const k = EPH_KINDS[(Math.random()*EPH_KINDS.length)|0];
+  ephemera.push({
+    id:'eph'+Math.random().toString(36).slice(2,7),
+    name:k.name, kind:'ephemeral', born:ny, died:null,
+    bearing: Math.random()*360, dist:k.dist, spread:k.spread, tau:k.tau,
+    _life:k.life, note:'Here for a moment. On this dial that is not a lesser kind of being, only a faster one.'
+  });
+  if(ephemera.length > 26) ephemera.shift();
+}
+
+/* ============================ DRAW ============================ */
+
+let lastT = performance.now();
+
+function frame(t){
+  const dt = Math.min((t - lastT)/1000, 0.1);
+  lastT = t;
+
+  if(S.flow > 0){ S.drift += dt * S.flow; }
+  else { S.drift += dt / SPY; }
+
+  const ny = nowYear();
+
+  if(!REDUCED && S.flow <= 1){
+    ephTimer -= dt;
+    if(ephTimer <= 0){ spawnEphemeron(ny); ephTimer = 0.7 + Math.random()*2.2; }
+  }
+  ephemera = ephemera.filter(e => (ny - e.born)*SPY < e._life*3 && radiusFor((ny-e.born)*SPY) < 1.15);
+
+  draw(ny, dt);
+  requestAnimationFrame(frame);
+}
+
+function draw(ny, dt){
+  if(!W) return;
+  ctx.clearRect(0,0,W,H);
+
+  // ---- ground ----
+  const bg = ctx.createRadialGradient(CX,CY,0,CX,CY,R1*1.5);
+  bg.addColorStop(0,'#0E0B18'); bg.addColorStop(1,'#040309');
+  ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
+
+  // ---- perception ray ----
+  const half = (S.ray/2)*Math.PI/180;
+  const rayGrad = ctx.createRadialGradient(CX,CY,R0,CX,CY,R1);
+  rayGrad.addColorStop(0,'rgba(216,210,198,0.12)');
+  rayGrad.addColorStop(1,'rgba(216,210,198,0.015)');
+  ctx.beginPath(); ctx.moveTo(CX,CY);
+  ctx.arc(CX,CY,R1*1.02, -Math.PI/2-half, -Math.PI/2+half);
+  ctx.closePath(); ctx.fillStyle = rayGrad; ctx.fill();
+
+  // ---- rings ----
+  ctx.save();
+  ctx.font = '11px "IBM Plex Mono", monospace';
+  ctx.textAlign = 'center';
+  for(const ring of RINGS){
+    const f = radiusFor(ring.sec);
+    if(f < 0.012 || f > 1.005) continue;
+    const r = screenR(f);
+    ctx.beginPath(); ctx.arc(CX,CY,r,0,Math.PI*2);
+    ctx.strokeStyle = 'rgba(138,130,155,0.16)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = 'rgba(138,130,155,0.5)';
+    ctx.fillText(ring.lab, CX, CY - r - 4);
+  }
+  ctx.restore();
+
+  // ---- compass ticks ----
+  ctx.save();
+  for(let d=0; d<360; d+=15){
+    const a = angleFor(d);
+    const inner = R1*1.0, outer = R1*(d%90===0?1.055:1.028);
+    ctx.beginPath();
+    ctx.moveTo(CX+Math.cos(a)*inner, CY+Math.sin(a)*inner);
+    ctx.lineTo(CX+Math.cos(a)*outer, CY+Math.sin(a)*outer);
+    ctx.strokeStyle = d%90===0 ? 'rgba(216,210,198,0.5)' : 'rgba(138,130,155,0.22)';
+    ctx.lineWidth = 1; ctx.stroke();
+  }
+  const NA = angleFor(0);
+  ctx.fillStyle = 'rgba(216,210,198,0.75)';
+  ctx.font = '600 12px "IBM Plex Sans Condensed", sans-serif';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('N', CX+Math.cos(NA)*R1*1.1, CY+Math.sin(NA)*R1*1.1);
+  ctx.restore();
+
+  // ---- positions ----
+  const all = ENTITIES.concat(ephemera);
+  const pos = {};
+  for(const e of all){
+    const age = (ny - e.born)*SPY;
+    if(age <= 0) continue;
+    const f = radiusFor(age);
+    if(f > 1.06) continue;
+    const fc = Math.max(f, 0.004);
+    const a = angleFor(e.bearing);
+    const r = screenR(fc);
+    const ch = channels(e, ny);
+    const dead = e.died != null && e.died < ny;
+    // trail: displayed-time travelled in the last 0.8 s
+    const back = Math.max(S.flow*0.8, 0.8/SPY);
+    const fPrev = radiusFor(Math.max((ny - back - e.born)*SPY, 1));
+    pos[e.id] = {
+      e, a, r, f:fc, ch, dead,
+      rPrev: screenR(Math.max(fPrev, 0.004)),
+      inRay: Math.abs(angDiff(e.bearing - S.heading)) <= (S.ray/2) + (e.spread/2),
+      fade: f > 1 ? 1-(f-1)/0.06 : 1
+    };
+  }
+
+  // ---- edges ----
+  if(S.edges){
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for(const [a,b,kind] of EDGES){
+      const pa = pos[a], pb = pos[b];
+      if(!pa || !pb) continue;
+      const st = EDGE_STYLE[kind] || EDGE_STYLE.witnessed;
+      const hot = S.selected && (a===S.selected || b===S.selected);
+      const lit = pa.inRay || pb.inRay;
+      let alpha = st.alpha * 0.30;
+      if(lit) alpha = st.alpha * 0.62;
+      if(hot) alpha = st.alpha * 1.5;
+      if(S.selected && !hot) alpha *= 0.22;
+      const x1 = CX+Math.cos(pa.a)*pa.r, y1 = CY+Math.sin(pa.a)*pa.r;
+      const x2 = CX+Math.cos(pb.a)*pb.r, y2 = CY+Math.sin(pb.a)*pb.r;
+      const mr = (pa.r+pb.r)/2 * 0.62;
+      const ma = midAngle(pa.a, pb.a);
+      ctx.beginPath();
+      ctx.moveTo(x1,y1);
+      ctx.quadraticCurveTo(CX+Math.cos(ma)*mr, CY+Math.sin(ma)*mr, x2,y2);
+      const ca = colorOf(pa.ch), cb = colorOf(pb.ch);
+      const g = ctx.createLinearGradient(x1,y1,x2,y2);
+      g.addColorStop(0,`rgba(${ca[0]},${ca[1]},${ca[2]},${alpha})`);
+      g.addColorStop(1,`rgba(${cb[0]},${cb[1]},${cb[2]},${alpha})`);
+      ctx.strokeStyle = g;
+      ctx.lineWidth = hot ? 1.6 : 1;
+      ctx.setLineDash(st.dash || []);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    ctx.restore();
+  }
+
+  // ---- entities ----
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  for(const id in pos){
+    const p = pos[id], e = p.e;
+    const [cr,cg,cb] = colorOf(p.ch);
+    const dim = S.selected ? (id===S.selected ? 1 : 0.30) : (p.inRay ? 1 : 0.44);
+    const A = dim * p.fade;
+    const x = CX+Math.cos(p.a)*p.r, y = CY+Math.sin(p.a)*p.r;
+
+    // drift trail
+    if(Math.abs(p.r - p.rPrev) > 0.6){
+      const tg = ctx.createLinearGradient(
+        CX+Math.cos(p.a)*p.rPrev, CY+Math.sin(p.a)*p.rPrev, x, y);
+      tg.addColorStop(0,`rgba(${cr},${cg},${cb},0)`);
+      tg.addColorStop(1,`rgba(${cr},${cg},${cb},${0.5*A})`);
+      ctx.beginPath();
+      ctx.moveTo(CX+Math.cos(p.a)*p.rPrev, CY+Math.sin(p.a)*p.rPrev);
+      ctx.lineTo(x,y);
+      ctx.strokeStyle = tg; ctx.lineWidth = 2.2; ctx.lineCap='round'; ctx.stroke();
+    }
+
+    if(e.spread > 0){
+      // arc band — a thing that occupies a stretch of the horizon
+      const hw = (Math.min(e.spread,360)/2)*Math.PI/180;
+      ctx.beginPath();
+      ctx.arc(CX,CY,p.r, p.a-hw, p.a+hw);
+      ctx.strokeStyle = `rgba(${cr},${cg},${cb},${0.42*A})`;
+      ctx.lineWidth = p.dead ? 1 : 2.4;
+      if(p.dead) ctx.setLineDash([2,4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // node
+    const near = 1 - clamp01(Math.log10(Math.max(e.dist,1))/5);
+    const rad = 2 + near*3.4 + (id===S.selected?2.4:0);
+    const glow = ctx.createRadialGradient(x,y,0,x,y,rad*5.5);
+    glow.addColorStop(0,`rgba(${cr},${cg},${cb},${0.55*A})`);
+    glow.addColorStop(1,`rgba(${cr},${cg},${cb},0)`);
+    ctx.beginPath(); ctx.arc(x,y,rad*5.5,0,Math.PI*2); ctx.fillStyle = glow; ctx.fill();
+
+    ctx.beginPath(); ctx.arc(x,y,rad,0,Math.PI*2);
+    if(p.dead){
+      ctx.strokeStyle = `rgba(${cr},${cg},${cb},${0.85*A})`;
+      ctx.lineWidth = 1.2; ctx.stroke();
+    } else {
+      ctx.fillStyle = `rgba(${cr},${cg},${cb},${0.95*A})`; ctx.fill();
+    }
+
+    p._x = x; p._y = y; p._rad = rad;
+  }
+  ctx.restore();
+
+  // ---- labels for what is in the ray ----
+  ctx.save();
+  ctx.font = '400 12px "IBM Plex Sans Condensed", sans-serif';
+  ctx.textBaseline = 'middle';
+  const labelled = Object.values(pos)
+    .filter(p => (S.selected ? p.e.id===S.selected : p.inRay) && p.e.kind!=='ephemeral')
+    .sort((a,b)=>b.f-a.f).slice(0,7);
+  for(const p of labelled){
+    const [cr,cg,cb] = colorOf(p.ch);
+    const left = Math.cos(p.a) < 0;
+    ctx.textAlign = left ? 'right' : 'left';
+    const lx = p._x + (left ? -p._rad-6 : p._rad+6);
+    ctx.fillStyle = `rgba(${cr},${cg},${cb},0.9)`;
+    ctx.fillText(p.e.name, lx, p._y);
+  }
+  ctx.restore();
+
+  // ---- centre: the observer ----
+  const pulse = REDUCED ? 1 : (1 + Math.sin(performance.now()/700)*0.16);
+  ctx.save();
+  ctx.beginPath(); ctx.arc(CX,CY,R0*0.62*pulse,0,Math.PI*2);
+  ctx.fillStyle = 'rgba(232,228,218,0.92)'; ctx.fill();
+  ctx.beginPath(); ctx.arc(CX,CY,R0*1.5,0,Math.PI*2);
+  ctx.strokeStyle = 'rgba(232,228,218,0.22)'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.restore();
+
+  // ---- readouts on glass ----
+  ctx.save();
+  ctx.textAlign='center';
+  ctx.font = '500 15px "IBM Plex Mono", monospace';
+  ctx.fillStyle = 'rgba(217,211,198,0.95)';
+  ctx.fillText((ny>=1000&&ny<3000)?Math.floor(ny)+' CE':fmtYear(ny), CX, H-46);
+  ctx.font = '11px "IBM Plex Mono", monospace';
+  ctx.fillStyle = 'rgba(138,130,155,0.75)';
+  ctx.fillText(S.place, CX, H-30);
+  ctx.textAlign='left';
+  ctx.fillStyle = 'rgba(138,130,155,0.6)';
+  ctx.fillText(String(Math.round(S.heading)).padStart(3,'0')+'\u00B0', 46, 34);
+  ctx.textAlign='right';
+  ctx.fillText(WINDOWS[S.win].name.toUpperCase(), W-46, 34);
+  ctx.restore();
+}
+
+function angDiff(d){ d = ((d%360)+540)%360 - 180; return d; }
+function midAngle(a,b){
+  let d = b-a;
+  while(d > Math.PI) d -= Math.PI*2;
+  while(d < -Math.PI) d += Math.PI*2;
+  return a + d/2;
+}
+
+/* ============================ READOUT ============================ */
+
+function updateReadout(){
+  const ny = nowYear();
+  const id = S.selected;
+  const nameEl = document.getElementById('ro-name');
+  const kindEl = document.getElementById('ro-kind');
+  const noteEl = document.getElementById('ro-note');
+  const factsEl = document.getElementById('ro-facts');
+  const barsEl = document.getElementById('ro-bars');
+  const chainEl = document.getElementById('ro-chain');
+  const chainLab = document.getElementById('ro-chain-label');
+  const ageEl = document.getElementById('ro-age');
+
+  const e = ENTITIES.concat(ephemera).find(x=>x.id===id);
+  if(!e){
+    nameEl.textContent='The field'; kindEl.textContent='nothing selected'; ageEl.textContent='';
+    noteEl.textContent='Tap anything on the dial. Distance from the centre is age, on a logarithmic scale. Direction is a real compass bearing from where you stand.';
+    factsEl.innerHTML=''; barsEl.innerHTML=''; chainEl.innerHTML=''; chainLab.style.display='none';
+    return;
+  }
+  const age = (ny - e.born)*SPY;
+  const ch = channels(e, ny);
+  const [cr,cg,cb] = colorOf(ch);
+
+  ageEl.textContent = age>0 ? fmtAge(age)+' old' : 'not yet';
+  nameEl.textContent = e.name;
+  nameEl.style.color = `rgb(${cr},${cg},${cb})`;
+  kindEl.textContent = e.kind;
+  noteEl.textContent = e.note || '';
+
+  factsEl.innerHTML = `
+    <dt>born</dt><dd>${fmtYear(e.born)}</dd>
+    <dt>ended</dt><dd>${e.died==null ? 'still going' : fmtYear(e.died)}</dd>
+    <dt>bearing</dt><dd>${String(Math.round(e.bearing)).padStart(3,'0')}\u00B0${e.spread?` \u00B1${Math.round(e.spread/2)}\u00B0`:''}</dd>
+    <dt>distance</dt><dd>${e.dist>=1000?(e.dist/1000).toFixed(1)+' km':Math.round(e.dist)+' m'}</dd>
+    <dt>changes on</dt><dd>${fmtAge(e.tau)}</dd>`;
+
+  barsEl.innerHTML = [
+    ['rate', ch.rate, 'var(--ch-r)'],
+    ['endure', ch.endure, 'var(--ch-g)'],
+    ['relate', ch.relate, 'var(--ch-b)']
+  ].map(([l,v,c])=>`<div class="bar"><span style="width:44px">${l.toUpperCase()}</span>
+     <span class="track"><span class="fill" style="width:${(v*100).toFixed(0)}%;background:${c}"></span></span>
+     <span>${v.toFixed(2)}</span></div>`).join('');
+
+  const links = EDGES.filter(([a,b])=>a===e.id||b===e.id).map(([a,b,k])=>{
+    const otherId = a===e.id ? b : a;
+    const other = ENTITIES.find(x=>x.id===otherId);
+    if(!other) return null;
+    const dir = a===e.id ? EDGE_STYLE[k].label : 'is '+EDGE_STYLE[k].label.replace(/^is /,'')+' by';
+    return {other, k, dir: a===e.id ? EDGE_STYLE[k].label : EDGE_STYLE[k].label};
+  }).filter(Boolean).sort((x,y)=>x.other.born-y.other.born);
+
+  chainLab.style.display = links.length ? '' : 'none';
+  chainEl.innerHTML = links.map(l=>
+    `<li data-id="${l.other.id}"><b>${l.dir}</b> ${l.other.name}<span>${fmtYear(l.other.born)}${l.other.died!=null?' \u2013 '+fmtYear(l.other.died):' \u2013 still going'}</span></li>`
+  ).join('');
+  chainEl.querySelectorAll('li').forEach(li=>{
+    li.addEventListener('click',()=>{ S.selected = li.dataset.id; updateReadout(); });
+  });
+}
+
+/* ============================ INTERACTION ============================ */
+
+let drag = null;
+cv.addEventListener('pointerdown', ev=>{
+  cv.setPointerCapture(ev.pointerId);
+  drag = {x:ev.clientX, y:ev.clientY, h:S.heading, moved:0};
+});
+cv.addEventListener('pointermove', ev=>{
+  if(!drag) return;
+  const dx = ev.clientX - drag.x;
+  drag.moved = Math.max(drag.moved, Math.abs(dx)+Math.abs(ev.clientY-drag.y));
+  if(drag.moved > 4 && !S.liveHeading){
+    S.heading = ((drag.h + dx*0.5)%360+360)%360;
+    document.getElementById('head').value = Math.round(S.heading);
+    document.getElementById('head-val').textContent = String(Math.round(S.heading)).padStart(3,'0')+'\u00B0';
+  }
+});
+cv.addEventListener('pointerup', ev=>{
+  if(drag && drag.moved <= 4) pick(ev);
+  drag = null;
+});
+cv.addEventListener('pointercancel', ()=>{ drag=null; });
+
+function pick(ev){
+  const rect = cv.getBoundingClientRect();
+  const x = ev.clientX-rect.left, y = ev.clientY-rect.top;
+  const ny = nowYear();
+  let best=null, bd=1e9;
+  for(const e of ENTITIES.concat(ephemera)){
+    const age = (ny-e.born)*SPY; if(age<=0) continue;
+    const f = radiusFor(age); if(f>1.06) continue;
+    const a = angleFor(e.bearing), r = screenR(Math.max(f,0.004));
+    const ex = CX+Math.cos(a)*r, ey = CY+Math.sin(a)*r;
+    const d = Math.hypot(x-ex,y-ey);
+    if(d<bd){ bd=d; best=e; }
+  }
+  S.selected = (best && bd < 26) ? best.id : null;
+  updateReadout();
+}
+
+// crown
+let crownDrag = null;
+const crownEl = document.getElementById('crown');
+crownEl.addEventListener('pointerdown', ev=>{
+  crownEl.setPointerCapture(ev.pointerId);
+  crownDrag = {y:ev.clientY, c:S.crown};
+  ev.preventDefault();
+});
+crownEl.addEventListener('pointermove', ev=>{
+  if(!crownDrag) return;
+  const k = Math.pow(10, S.hi - 7.5)/20000;
+  S.crown = crownDrag.c - (ev.clientY - crownDrag.y)*k;
+  updateReadout();
+});
+crownEl.addEventListener('pointerup', ()=>{ crownDrag=null; });
+crownEl.addEventListener('keydown', ev=>{
+  const k = Math.pow(10, S.hi - 7.5)/20000 * (ev.shiftKey?20:1) * 12;
+  if(ev.key==='ArrowUp'||ev.key==='ArrowRight'){ S.crown += k; ev.preventDefault(); updateReadout(); }
+  if(ev.key==='ArrowDown'||ev.key==='ArrowLeft'){ S.crown -= k; ev.preventDefault(); updateReadout(); }
+});
+
+// controls
+document.getElementById('ray').addEventListener('input', e=>{
+  S.ray = +e.target.value;
+  document.getElementById('ray-val').textContent = S.ray+'\u00B0';
+});
+document.getElementById('head').addEventListener('input', e=>{
+  S.heading = +e.target.value; S.liveHeading = false;
+  document.getElementById('head-val').textContent = String(S.heading).padStart(3,'0')+'\u00B0';
+});
+document.getElementById('win-seg').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  S.win = b.dataset.win;
+  const w = WINDOWS[S.win]; S.lo = w.lo; S.hi = w.hi;
+  document.getElementById('win-name').textContent = w.name;
+  [...e.currentTarget.children].forEach(c=>c.setAttribute('aria-pressed', String(c===b)));
+  updateReadout();
+});
+document.getElementById('flow-seg').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  S.flow = +b.dataset.flow;
+  document.getElementById('flow-name').textContent = b.textContent.toLowerCase();
+  [...e.currentTarget.children].forEach(c=>c.setAttribute('aria-pressed', String(c===b)));
+});
+document.getElementById('chan').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  const ch = b.dataset.ch; S.chan[ch] = !S.chan[ch];
+  b.setAttribute('aria-pressed', String(S.chan[ch]));
+  updateReadout();
+});
+document.getElementById('edges-btn').addEventListener('click', e=>{
+  S.edges = !S.edges;
+  e.target.setAttribute('aria-pressed', String(S.edges));
+  e.target.textContent = 'Relations: '+(S.edges?'shown':'hidden');
+});
+document.getElementById('reset-btn').addEventListener('click', ()=>{
+  S.crown = 0; S.drift = 0; S.selected = null; updateReadout();
+});
+
+const ROSITA_ROCKS = [   /* Macrostrat (CC BY 4.0), 38.0972 N 105.3361 W, read 26 December 2026 */
+  {name:'Pre-ash-flow andesitic lavas, breccias, tuffs, and conglomerates', b_age:37.8, t_age:28.1, lith:'Mostly andesite, with volcanic rock and conglomerate.'},
+  {name:'Felsic and hornblendic gneisses', b_age:2500, t_age:1600, lith:'Largely metavolcanic. Paleoproterozoic: 2.5 to 1.6 billion years old.'}
+];
+/* ============================ LIVE SOURCES ============================ */
+
+const statusEl = document.getElementById('status');
+function say(msg){ statusEl.textContent = msg; }
+
+const ROAMS = new Set(['you','sun','grass','raven','weather']);   // these go where the observer goes
+const LAID = new WeakMap();
+function standAt(x,y){
+  for(const e of ENTITIES){
+    if(ROAMS.has(e.id) || e.spread>=300) continue;
+    if(!LAID.has(e)) LAID.set(e,[e.bearing,e.dist]);
+    const [b,d]=LAID.get(e), a=b*Math.PI/180, ex=Math.sin(a)*d-x, ey=Math.cos(a)*d-y;
+    e.dist=Math.hypot(ex,ey); e.bearing=((Math.atan2(ex,ey)*180/Math.PI)%360+360)%360;
+  }
+  updateReadout();
+}
+/* GPS. Fixes stay on this device; only the bedrock button sends a position, rounded to about 100 m, to Macrostrat. */
+const SEED = {lat:S.lat, lon:S.lon};
+let home = SEED, fix = null, watchId = null, lastView = null;
+try{ const h=JSON.parse(localStorage.getItem('at-home')||'null'); if(h&&isFinite(h.lat)&&isFinite(h.lon)) home=h; }catch(e){}
+function offset(a){ const k=Math.PI/180*6371000; return [(a.lon-home.lon)*k*Math.cos(home.lat*Math.PI/180), (a.lat-home.lat)*k]; }
+function setFix(p){
+  fix={lat:p.coords.latitude, lon:p.coords.longitude, acc:p.coords.accuracy};
+  S.lat=fix.lat; S.lon=fix.lon;
+  document.getElementById('locus').textContent = Math.abs(fix.lat).toFixed(4)+'\u00B0 '+(fix.lat>=0?'N':'S')+' \u00A0 '+Math.abs(fix.lon).toFixed(4)+'\u00B0 '+(fix.lon>=0?'E':'W')+' \u00A0\u00B7\u00A0 \u00B1'+Math.round(fix.acc)+' m';
+  document.getElementById('home-btn').hidden=false;
+  const [x,y]=offset(fix), d=Math.hypot(x,y), far=d>6000;
+  S.place = far ? 'YOUR POSITION' : d<Math.max(30,fix.acc) ? 'AT THE STARTING SPOT' : Math.round(d)+' M FROM START';
+  if(far){ standAt(0,0,false); say('GPS live, '+(d/1000).toFixed(0)+' km from the starting spot. That is off this field, so the dial still shows Rosita. The bedrock button reads the ground where you are.'); return; }
+  standAt(x,y,true);
+  say('GPS live, good to about '+Math.round(fix.acc)+' m. Walk and the bearings move with you.');
+}
+document.getElementById('geo-btn').addEventListener('click',()=>{
+  const b=document.getElementById('geo-btn');
+  if(watchId!=null){ navigator.geolocation.clearWatch(watchId); watchId=null; b.textContent='Start GPS'; say('GPS stopped.'); return; }
+  if(!navigator.geolocation){ say('No GPS in this browser.'); return; }
+  say('Asking for your position\u2026'); b.textContent='Stop GPS';
+  watchId=navigator.geolocation.watchPosition(setFix, err=>{
+    if(err.code===1){ navigator.geolocation.clearWatch(watchId); watchId=null; b.textContent='Start GPS';
+      say('Location is off for this app. On iPhone: Settings, Privacy & Security, Location Services, Safari Websites, While Using.'); }
+    else say('No position yet ('+err.message+'). Still trying.');
+  }, {enableHighAccuracy:true, maximumAge:5000, timeout:30000});
+});
+document.getElementById('home-btn').addEventListener('click',()=>{
+  if(!fix) return; home={lat:fix.lat,lon:fix.lon};
+  try{ localStorage.setItem('at-home',JSON.stringify(home)); }catch(e){}
+  lastView=null; standAt(0,0,true); S.place='AT THE STARTING SPOT'; say('This is the starting spot now. Bearings and distances are measured from here. Saved on this phone only.');
+});
+document.getElementById('rock-btn').addEventListener('click', async ()=>{
+  say('Reading the bedrock\u2026');
+  try{
+    let units, live=true;
+    try{
+      const r = await fetch('https://macrostrat.org/api/v2/geologic_units/map?lat='+S.lat.toFixed(3)+'&lng='+S.lon.toFixed(3));
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      const seen=new Set();
+      units = ((await r.json()).success||{}).data||[];
+      units = units.filter(u=>{ const k=String(u.name||u.strat_name||'').slice(0,24).toLowerCase(), g=[u.t_age,u.b_age].join(); if(seen.has(k)||seen.has(g)) return false; seen.add(k); seen.add(g); return true; });
+    }catch(e){
+      if(fix && Math.hypot(...offset(fix))>6000) throw new Error('no connection to Macrostrat');
+      units = ROSITA_ROCKS; live=false;
+    }
+    if(!units.length){ say('Macrostrat has no mapped rock at this spot.'); return; }
+    let added = 0;
+    units.slice(0,4).forEach((u,i)=>{
+      const bAge = Number(u.b_age ?? u.b_int_age);
+      const tAge = Number(u.t_age ?? u.t_int_age);
+      if(!isFinite(bAge)) return;
+      const id = 'rock'+i;
+      const ent = {
+        id, name: u.name || u.strat_name || u.map_unit_name || ('Unit '+(i+1)),
+        kind:'geology',
+        born: EPOCH - bAge*1e6,
+        died: isFinite(tAge) && tAge>0 ? EPOCH - tAge*1e6 : null,
+        bearing: 0, dist: 0, spread: 360, tau: 3.15e13,
+        note: (u.lith || u.descrip || 'Mapped bedrock unit.').slice(0,340)
+      };
+      const k = ENTITIES.findIndex(x=>x.id===id);
+      if(k>=0) ENTITIES[k]=ent; else ENTITIES.push(ent);
+      if(k<0) EDGES.push([id,'you','underlies']);
+      added++;
+    });
+    recountDegrees(); syncBox();
+    say('Added '+(added)+' bedrock units'+(live?', read live from Macrostrat for this spot.':', from the saved Rosita reading (no connection).'));
+  }catch(err){
+    say('Could not add the bedrock: '+err.message);
+  }
+});
+
+document.getElementById('compass-btn').addEventListener('click', async ()=>{
+  const none='No compass signal. On iPhone: open this in Safari or from its Home Screen icon, and allow Motion & Orientation. Drag the dial to turn.';
+  try{
+    if(window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission){
+      const p = await DeviceOrientationEvent.requestPermission();
+      if(p!=='granted'){ say('Compass permission declined. Drag the dial to turn.'); return; } }
+    window.addEventListener('deviceorientationabsolute',onOrient,true);
+    window.addEventListener('deviceorientation',onOrient,true);
+    say('Listening for the compass\u2026');
+    setTimeout(()=>say(S.liveHeading ? 'Compass live. Turn your body.' : none),1500);
+  }catch(err){ say(none); }
+});
+function onOrient(ev){
+  let h = null;
+  if(typeof ev.webkitCompassHeading === 'number') h = ev.webkitCompassHeading;
+  else if(ev.absolute && typeof ev.alpha === 'number') h = 360 - ev.alpha;
+  if(h==null) return;
+  S.liveHeading=true; S.heading = ((h%360)+360)%360;
+  document.getElementById('head').value = Math.round(S.heading);
+  document.getElementById('head-val').textContent = String(Math.round(S.heading)).padStart(3,'0')+'\u00B0';
+}
+
+/* ============================ DATA EDITOR ============================ */
+
+const box = document.getElementById('data-box');
+function syncBox(){
+  box.value = JSON.stringify({entities:ENTITIES, edges:EDGES}, null, 1);
+}
+syncBox();
+document.getElementById('apply-btn').addEventListener('click', ()=>{
+  const st = document.getElementById('data-status');
+  try{
+    const parsed = JSON.parse(box.value);
+    if(!Array.isArray(parsed.entities)) throw new Error('entities must be a list');
+    ENTITIES = parsed.entities;
+    EDGES = Array.isArray(parsed.edges) ? parsed.edges : [];
+    ephemera = []; S.selected = null;
+    recountDegrees(); updateReadout();
+    st.textContent = 'Applied. '+ENTITIES.length+' entities, '+EDGES.length+' relations.';
+  }catch(err){
+    st.textContent = 'Not valid JSON: '+err.message;
+  }
+});
+
+/* ============================ GO ============================ */
+
+resize();
+updateReadout();
+if(REDUCED){ S.flow = 0; }
+requestAnimationFrame(t=>{ lastT = t; frame(t); });
+
+})();
+</script>
+<script>if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>

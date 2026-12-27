@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Affinity Time — field instrument</title>
+<meta name="claude:search" content="Affinity Time field instrument. A round dark dial of everything present around one spot in Rosita, Colorado, by age and compass bearing, with a whiteness needle, a channel mount, and a tomogram plan you build by tapping new places to stand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans+Condensed:wght@300;400;500;600&family=Spectral:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#0A0910; --ground-2:#12101A; --panel:#16141F;
+    --rule:#282334; --rule-2:#3A3448;
+    --bone:#D9D3C6; --ash:#8B8398; --ash-dim:#5C5568;
+    --ch-r:#FF4238; --ch-g:#4AFF96; --ch-b:#568CFF;
+    --sans:'IBM Plex Sans Condensed',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+    --serif:'Spectral',Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 700px at 50% -10%, #1A1626 0%, transparent 60%), var(--ground);
+    color:var(--bone); font-family:var(--sans); min-height:100vh; -webkit-font-smoothing:antialiased;
+  }
+  header.masthead{border-bottom:1px solid var(--rule);padding:18px 22px 14px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .wordmark{font-weight:600;font-size:20px;letter-spacing:.14em;text-transform:uppercase}
+  .sub{font-family:var(--serif);font-style:italic;color:var(--ash);font-size:14px}
+  .locus{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ash);letter-spacing:.04em}
+
+  main{display:grid;grid-template-columns:minmax(230px,.85fr) auto minmax(280px,1fr);gap:20px;padding:20px;align-items:start;max-width:1500px;margin:0 auto}
+  @media (max-width:1080px){ main{grid-template-columns:1fr} .stage{order:-1} }
+  .rail{display:flex;flex-direction:column;gap:14px}
+  .card{background:linear-gradient(180deg,var(--panel),var(--ground-2));border:1px solid var(--rule);border-radius:3px;padding:14px}
+  .eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ash-dim);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .eyebrow b{color:var(--ash);font-weight:400;letter-spacing:.08em}
+
+  label.ctl{display:block;margin:0 0 12px}
+  label.ctl .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;letter-spacing:.06em;color:var(--ash);margin-bottom:5px}
+  label.ctl .val{font-family:var(--mono);font-size:11px;color:var(--bone)}
+  input[type=range]{width:100%;height:16px;-webkit-appearance:none;appearance:none;background:transparent;margin:0}
+  input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--rule-2)}
+  input[type=range]::-moz-range-track{height:1px;background:var(--rule-2)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:9px;height:16px;background:var(--bone);border-radius:1px;margin-top:-8px;cursor:grab}
+  input[type=range]::-moz-range-thumb{width:9px;height:16px;background:var(--bone);border:0;border-radius:1px}
+  input[type=range]:focus-visible{outline:2px solid var(--ch-b);outline-offset:4px}
+
+  .seg{display:flex;border:1px solid var(--rule-2);border-radius:2px;overflow:hidden;margin-bottom:12px}
+  .seg button{flex:1;background:transparent;border:0;border-right:1px solid var(--rule-2);color:var(--ash);font-family:var(--mono);font-size:10px;letter-spacing:.05em;padding:7px 2px;cursor:pointer}
+  .seg button:last-child{border-right:0}
+  .seg button[aria-pressed="true"]{background:var(--bone);color:var(--ground)}
+  .seg button:focus-visible{outline:2px solid var(--ch-b);outline-offset:-2px}
+
+  button.plain{background:transparent;border:1px solid var(--rule-2);color:var(--ash);font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:8px 10px;cursor:pointer;border-radius:2px;width:100%}
+  button.plain:hover{color:var(--bone);border-color:var(--ash-dim)}
+  button.plain:focus-visible{outline:2px solid var(--ch-b);outline-offset:2px}
+  .row{display:flex;gap:8px}
+
+  /* channel mount */
+  .mount{display:flex;flex-direction:column;gap:8px}
+  .socket{display:flex;align-items:center;gap:9px}
+  .socket .key{width:12px;height:12px;border-radius:2px;flex:none}
+  .socket select{
+    flex:1;background:#0A0810;border:1px solid var(--rule-2);color:var(--bone);
+    font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:6px 6px;border-radius:2px;
+  }
+  .socket select:focus-visible{outline:2px solid var(--ch-b);outline-offset:1px}
+
+  .readout h2{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.15;margin:0 0 4px}
+  .readout .kind{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ash-dim);margin-bottom:12px}
+  .readout p{font-family:var(--serif);font-size:14px;line-height:1.5;color:var(--ash);margin:0 0 12px}
+  .facts{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-family:var(--mono);font-size:11px;margin-bottom:12px}
+  .facts dt{color:var(--ash-dim)} .facts dd{margin:0;color:var(--bone)}
+  .bars{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+  .bar{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--ash-dim)}
+  .bar .track{flex:1;height:2px;background:var(--rule)}
+  .bar .fill{height:100%;display:block}
+  .chain{list-style:none;margin:0;padding:0;border-left:1px solid var(--rule-2)}
+  .chain li{padding:5px 0 5px 12px;position:relative;font-size:13px;color:var(--ash);cursor:pointer}
+  .chain li:hover{color:var(--bone)}
+  .chain li::before{content:'';position:absolute;left:-3px;top:12px;width:5px;height:5px;background:var(--rule-2)}
+  .chain li b{font-weight:500;color:var(--bone)}
+  .chain li span{font-family:var(--mono);font-size:10px;color:var(--ash-dim);display:block}
+
+  .stage{display:flex;flex-direction:column;align-items:center;gap:14px}
+  .watch{position:relative;filter:drop-shadow(0 24px 50px rgba(0,0,0,.6))}
+  .bezel{position:relative;width:392px;height:478px;border-radius:78px;background:linear-gradient(150deg,#3A3646,#171420 40%,#2A2635);padding:11px}
+  @media (max-width:460px){ .bezel{width:318px;height:388px;border-radius:62px} }
+  .glass{width:100%;height:100%;border-radius:68px;background:#050409;overflow:hidden;position:relative;box-shadow:inset 0 0 40px rgba(0,0,0,.9)}
+  canvas{display:block;touch-action:none}
+  #dial{width:100%;height:100%;cursor:crosshair}
+  .crown{position:absolute;right:-9px;top:150px;width:13px;height:62px;border-radius:4px;background:linear-gradient(90deg,#4A4557,#211D2C);cursor:ns-resize;touch-action:none;border:1px solid #0C0A12}
+  .crown::after{content:'';position:absolute;inset:4px 3px;background:repeating-linear-gradient(0deg,#6A6478 0 1px,transparent 1px 4px);opacity:.5}
+  .stagenote{font-family:var(--mono);font-size:10px;letter-spacing:.07em;color:var(--ash-dim);text-align:center;max-width:392px;line-height:1.6}
+
+  /* tomogram */
+  .plan{position:relative;width:100%;aspect-ratio:1;background:#060510;border:1px solid var(--rule-2);border-radius:2px;overflow:hidden}
+  #tomo{width:100%;height:100%;cursor:crosshair}
+  .planscale{position:absolute;left:8px;bottom:6px;font-family:var(--mono);font-size:9px;color:var(--ash-dim);letter-spacing:.08em;pointer-events:none}
+  .rosewrap{position:relative;width:100%;aspect-ratio:2/1;margin-top:10px}
+  #rose{width:100%;height:100%}
+
+  textarea{width:100%;height:130px;background:#0A0810;border:1px solid var(--rule-2);color:var(--bone);font-family:var(--mono);font-size:10px;line-height:1.5;padding:8px;border-radius:2px;resize:vertical}
+  .status{font-family:var(--mono);font-size:10px;color:var(--ash-dim);margin-top:8px;min-height:14px;line-height:1.5}
+  details summary{cursor:pointer;font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ash-dim)}
+  details[open] summary{margin-bottom:12px}
+  .legend{font-family:var(--mono);font-size:10px;color:var(--ash-dim);line-height:1.7}
+  .legend b{color:var(--ash);font-weight:400}
+
+  /* phone fit: full-width dial, readable text, 44px targets */
+  body{overflow-x:clip;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+  .rail,.card,main{min-width:0}
+  .eyebrow,.kind,.legend,.status,.stagenote,.locus,.facts,.bar,.chain li span,details summary,label.ctl .val,.planscale{font-size:13px!important}
+  .eyebrow,.readout .kind,details summary{letter-spacing:.06em!important;color:var(--ash)!important}
+  .legend,.status,.stagenote,.facts dt,.bar,.chain li span,.planscale{color:#A59DB3!important}
+  .readout p{font-size:17px;color:#BDB5C6}.readout h2{font-size:26px}.chain li{font-size:16px}label.ctl .lab{font-size:15px}.sub{font-size:16px}
+  .bar span:last-child{min-width:34px;text-align:right}.bar span:first-child{width:96px!important}
+  .seg button,button.plain,.chan button,.socket select{font-size:13px!important;letter-spacing:.02em!important;min-height:44px}
+  .seg{flex-wrap:wrap}
+  textarea{font-size:16px}
+  input[type=range]{height:36px}
+  input[type=range]::-webkit-slider-thumb{width:18px;height:28px;margin-top:-14px}
+  @media (max-width:560px){
+    header.masthead{padding:12px 16px 10px;gap:4px 12px}.locus{margin-left:0}
+    main{padding:12px;gap:14px}
+    .stage>.card{width:100%!important}
+    .watch{padding:0;width:100%;display:flex;justify-content:center}
+    .bezel{width:min(100%,430px);height:auto;aspect-ratio:392/478;border-radius:21%/17%;padding:9px}
+    .glass{border-radius:20%/16%}
+    .crown{right:-7px;width:20px;height:84px;top:32%}
+    .crown::before{content:'';position:absolute;inset:-14px -8px -14px -14px}
+  }
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Field Instrument">
+<meta name="theme-color" content="#0A0910">
+</head>
+<body>
+
+<header class="masthead">
+  <span class="wordmark">Affinity Time</span>
+  <span class="sub">a field instrument for standing somewhere</span>
+  <span class="locus" id="locus">38.0972° N &nbsp; 105.3361° W &nbsp;·&nbsp; ROSITA, COLORADO</span>
+</header>
+
+<main>
+  <!-- LEFT: readout + mount -->
+  <section class="rail">
+    <div class="card">
+      <p class="eyebrow">Channel mount</p>
+      <div class="mount" id="mount">
+        <div class="socket"><span class="key" style="background:var(--ch-r)"></span><select data-slot="r"></select></div>
+        <div class="socket"><span class="key" style="background:var(--ch-g)"></span><select data-slot="g"></select></div>
+        <div class="socket"><span class="key" style="background:var(--ch-b)"></span><select data-slot="b"></select></div>
+      </div>
+      <div style="height:10px"></div>
+      <div class="legend">White is where all three sockets read high at once. The needle on the rim points at the whitest bearing. Change what you mount and you change what the needle looks for.</div>
+    </div>
+
+    <div class="card readout" id="readout">
+      <p class="eyebrow">Field notes <b id="ro-age"></b></p>
+      <h2 id="ro-name">The field</h2>
+      <div class="kind" id="ro-kind">nothing selected</div>
+      <p id="ro-note">Tap anything on the dial. Radius is age. Bearing is real. Brightness is what survives the shadow between you and it.</p>
+      <dl class="facts" id="ro-facts"></dl>
+      <div class="bars" id="ro-bars"></div>
+      <p class="eyebrow" id="ro-chain-label" style="display:none">Witness chain</p>
+      <ul class="chain" id="ro-chain"></ul>
+    </div>
+  </section>
+
+  <!-- CENTRE: the watch -->
+  <section class="stage">
+    <div class="watch">
+      <div class="bezel">
+        <div class="glass"><canvas id="dial"></canvas></div>
+        <div class="crown" id="crown" role="slider" aria-label="Scrub the present moment" tabindex="0"></div>
+      </div>
+    </div>
+    <p class="stagenote">Drag the face to turn. Drag the crown to move the present.<br>The lit wedge is your ray. The bar ring is whiteness by bearing.</p>
+    <div class="card" style="width:392px;max-width:100%">
+      <p class="eyebrow">Window <b id="win-name">second → earth</b></p>
+      <div class="seg" id="win-seg">
+        <button data-win="full" aria-pressed="true">FULL</button>
+        <button data-win="human" aria-pressed="false">HUMAN</button>
+        <button data-win="deep" aria-pressed="false">DEEP</button>
+        <button data-win="breath" aria-pressed="false">BREATH</button>
+      </div>
+      <p class="eyebrow">Flow <b id="flow-name">still</b></p>
+      <div class="seg" id="flow-seg">
+        <button data-flow="0" aria-pressed="true">STILL</button>
+        <button data-flow="1" aria-pressed="false">1 YR/S</button>
+        <button data-flow="1000" aria-pressed="false">1 KA/S</button>
+        <button data-flow="1000000" aria-pressed="false">1 MA/S</button>
+      </div>
+      <label class="ctl" style="margin-bottom:4px">
+        <span class="lab"><span>Ray of perception</span><span class="val" id="ray-val">62°</span></span>
+        <input type="range" id="ray" min="8" max="360" value="62">
+      </label>
+    </div>
+  </section>
+
+  <!-- RIGHT: tomogram -->
+  <section class="rail">
+    <div class="card">
+      <p class="eyebrow">Tomogram <b id="views-n">0 views</b></p>
+      <div class="plan">
+        <canvas id="tomo"></canvas>
+        <span class="planscale" id="planscale">12 km across · north up</span>
+      </div>
+      <div style="height:10px"></div>
+      <div class="row">
+        <button class="plain" id="walk-btn">Walk a transect</button>
+        <button class="plain" id="clear-btn">Clear</button>
+      </div>
+      <div style="height:8px"></div>
+      <div class="seg" id="tomo-seg">
+        <button data-mode="tomo" aria-pressed="true">RECONSTRUCTED</button>
+        <button data-mode="truth" aria-pressed="false">ACTUAL FIELD</button>
+      </div>
+      <div class="status" id="tomo-status">Click the plan to stand somewhere. One vertex gives you streaks — the field only resolves once you move.</div>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">Whiteness by bearing</p>
+      <div class="rosewrap"><canvas id="rose"></canvas></div>
+      <div class="status" id="rose-status"></div>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">Live sources</p>
+      <button class="plain" id="geo-btn">Start GPS</button><div style="height:8px"></div>
+      <button class="plain" id="home-btn" hidden>Make this the starting spot</button><div style="height:8px"></div>
+      <div class="row"><button class="plain" id="compass-btn">Use compass</button></div>
+      <div style="height:8px"></div>
+      <button class="plain" id="rock-btn">Read the bedrock here (Macrostrat)</button>
+      <div class="status" id="status">Seeded with Rosita, Colorado.</div>
+    </div>
+
+    <div class="card">
+      <details>
+        <summary>Edit the field</summary>
+        <p class="legend" style="margin-top:0"><b>born/died</b> in years (−35400000 = 35.4 Ma). <b>bearing</b>° and <b>dist</b> m from the origin. <b>spread</b>° for arc-shaped things. <b>tau</b> = characteristic time of change (s). <b>period</b> = recurrence interval (s, 0 = never). <b>intensity</b> 0–1, and <b>felt</b> = the year you logged it, so intensity can age.</p>
+        <textarea id="data-box" spellcheck="false"></textarea>
+        <div style="height:8px"></div>
+        <button class="plain" id="apply-btn">Apply</button>
+        <div class="status" id="data-status"></div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+'use strict';
+
+const SPY = 31556952, EPOCH = (d=>{const y=d.getFullYear(),a=+new Date(y,0,1),b=+new Date(y+1,0,1);return y+(d-a)/(b-a);})(new Date());
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp01 = v => v<0?0:v>1?1:v;
+const L10 = v => Math.log10(Math.max(v,1));
+
+/* ======================== FIELD ======================== */
+
+let ENTITIES = [
+ {id:'you',    name:'You',                          kind:'observer',born:1976,       died:null,      bearing:0,  dist:0,    spread:0,  tau:1,      period:86400,  intensity:1,  felt:2026, note:'Everything here is measured from you. Move, and the whole field re-bears.'},
+ {id:'sun',    name:'The light you stand in',        kind:'cosmic',  born:EPOCH-0.0001,  died:null,      bearing:196,dist:0,    spread:360,tau:60,     period:86400,  intensity:.5, felt:2026, note:'Eight minutes and twenty seconds old at your skin. Always exactly that age. Never stops arriving.'},
+ {id:'raven',  name:'Ravens over the ridge',         kind:'animal',  born:EPOCH-0.0001,  died:null,      bearing:70, dist:400,  spread:14, tau:1,      period:3600,   intensity:.3, felt:2026, note:'Fastest thing here. Sits near the centre and races outward.'},
+ {id:'weather',name:'Afternoon build-up',            kind:'weather', born:2026.5697,  died:null,      bearing:250,dist:9000, spread:70, tau:600,    period:259200, intensity:.2, felt:2026, note:'Cumulus stacking over the Sangres. Gone by evening.'},
+ {id:'grass',  name:'This summer\u2019s grass',       kind:'plant',   born:2026.35,    died:null,      bearing:0,  dist:5,    spread:360,tau:86400,  period:SPY,    intensity:.3, felt:2026, note:'Green since May. It has seen nothing but this year.'},
+ {id:'house',  name:'The house',                     kind:'built',   born:1971,       died:null,      bearing:20, dist:15,   spread:0,  tau:3.15e7, period:0,      intensity:.6, felt:2020, note:'Younger than the ghost town by a century. Older than you by five years.'},
+ {id:'pond',   name:'The old ponderosa',             kind:'tree',    born:1590,       died:null,      bearing:118,dist:40,   spread:0,  tau:3.15e8, period:SPY,    intensity:.85,felt:2024, note:'Standing before the mine, before the town, before the state. It watched all of them and outlasted most.'},
+ {id:'fir',    name:'Fire-scarred Douglas-fir',      kind:'tree',    born:1720,       died:null,      bearing:145,dist:210,  spread:0,  tau:3.15e8, period:SPY,    intensity:.5, felt:2023, note:'The scar dates a fire nobody wrote down.'},
+ {id:'ute',    name:'Tabeguache Ute presence',       kind:'human',   born:1300,       died:1880,      bearing:300,dist:2000, spread:120,tau:3.15e8, period:SPY,    intensity:.7, felt:2025, note:'Seasonal use of these parks for centuries before the strike. The trees overlap this entirely.'},
+ {id:'strike', name:'The silver strike',             kind:'event',   born:1870,       died:1870.9,    bearing:88, dist:1200, spread:6,  tau:2.6e6,  period:0,      intensity:.4, felt:2022, note:'One discovery. Everything human after it is downstream of it.'},
+ {id:'town',   name:'Rosita, the town',              kind:'human',   born:1872,       died:1966,      bearing:95, dist:800,  spread:34, tau:3.15e7, period:0,      intensity:.6, felt:2024, note:'Founded 1872. Over a thousand people by 1874. Post office closed 1966.'},
+ {id:'seat',   name:'County seat',                   kind:'event',   born:1878,       died:1886,      bearing:99, dist:800,  spread:8,  tau:3.15e7, period:0,      intensity:.2, felt:2022, note:'Taken from Ula in 1878, lost to Silver Cliff in 1886.'},
+ {id:'decline',name:'The ore ran out',               kind:'event',   born:1880,       died:1890,      bearing:104,dist:1500, spread:18, tau:3.15e7, period:0,      intensity:.4, felt:2022, note:'The veins were shallow. People migrated to Querida and Silver Cliff, and then away.'},
+ {id:'ghost',  name:'The absence of the town',       kind:'trace',   born:1966,       died:null,      bearing:95, dist:800,  spread:34, tau:3.15e9, period:0,      intensity:.75,felt:2026, note:'A ghost town is not nothing. It has an age, it is still here, and it is still changing \u2014 only very slowly.'},
+ {id:'aspen',  name:'The aspen clone',               kind:'plant',   born:-6000,      died:null,      bearing:330,dist:600,  spread:40, tau:3.15e9, period:SPY,    intensity:.6, felt:2025, note:'One organism, ten thousand years of root, wearing this century\u2019s leaves.'},
+ {id:'caldera',name:'Rosita Hills volcanic centre',  kind:'geology', born:-35400000,  died:-32000000, bearing:0,  dist:4000, spread:230,tau:3.15e13,period:0,      intensity:.9, felt:2026, note:'Andesite and rhyolite, erupted and then collapsed. The ground of everything above.'},
+ {id:'collapse',name:'The caldera collapse',         kind:'event',   born:-32000000,  died:-31900000, bearing:0,  dist:4000, spread:60, tau:3.15e12,period:0,      intensity:.8, felt:2026, note:'The summit fell into its own emptied chamber. That shape is the bowl you live in.'},
+ {id:'ore',    name:'The veins forming',             kind:'geology', born:-31000000,  died:-30000000, bearing:88, dist:1200, spread:20, tau:3.15e13,period:0,      intensity:.5, felt:2022, note:'Sulphide fissure veins. Thirty million years of waiting for 1870.'},
+ {id:'base',   name:'Precambrian basement',          kind:'geology', born:-1700000000,died:null,      bearing:0,  dist:0,    spread:360,tau:3.15e15,period:0,      intensity:.6, felt:2026, note:'The Wet Mountains beneath all of it. Older than complex life.'}
+];
+
+let EDGES = [
+ ['pond','ute','witnessed'],['pond','town','witnessed'],['pond','strike','witnessed'],['pond','ghost','witnessed'],
+ ['pond','you','witnessed'],['pond','decline','witnessed'],['fir','ute','witnessed'],['fir','town','witnessed'],
+ ['fir','you','witnessed'],['aspen','ute','witnessed'],['aspen','pond','witnessed'],['aspen','you','witnessed'],
+ ['base','caldera','underlies'],['caldera','collapse','became'],['collapse','ore','became'],
+ ['caldera','pond','underlies'],['caldera','town','underlies'],['caldera','you','underlies'],
+ ['ore','strike','became'],['strike','town','became'],['town','seat','became'],['town','decline','became'],
+ ['decline','ghost','became'],['town','ghost','became'],['ute','town','displaced'],['ute','strike','displaced'],
+ ['you','pond','perceives'],['you','caldera','perceives'],['you','ghost','perceives'],['you','sun','perceives'],
+ ['you','raven','perceives'],['you','house','perceives'],['you','grass','perceives'],['you','weather','perceives'],
+ ['you','aspen','perceives'],['sun','pond','illuminates'],['sun','grass','illuminates'],['sun','ghost','illuminates'],
+ ['house','you','witnessed'],['house','ghost','witnessed']
+];
+
+const EDGE_STYLE = {
+  witnessed:{label:'witnessed',alpha:.55,dash:null}, underlies:{label:'is ground for',alpha:.34,dash:null},
+  became:{label:'became',alpha:.44,dash:[3,4]}, displaced:{label:'was displaced by',alpha:.34,dash:[1,4]},
+  perceives:{label:'perceives',alpha:.5,dash:[6,5]}, illuminates:{label:'illuminates',alpha:.26,dash:[1,6]}
+};
+
+/* ======================== MEASURES ======================== */
+
+const MEASURES = {
+  rate:      {label:'RATE',      fn:(e)=> clamp01(1 - (L10(e.tau) - S.lo)/(S.hi-S.lo)) },
+  endurance: {label:'ENDURANCE', fn:(e,ny)=>{ const end = e.died==null?ny:Math.min(e.died,ny);
+                                              return clamp01((L10(Math.max((end-e.born)*SPY,1)) - S.lo)/(S.hi-S.lo)); } },
+  relation:  {label:'RELATION',  fn:(e)=> clamp01((degree[e.id]||0)/7) },
+  proximity: {label:'PROXIMITY', fn:(e)=> clamp01(1 - L10(dist(e))/4.2) },
+  recurrence:{label:'RECURRENCE',fn:(e)=> e.period>0 ? clamp01((9.7 - L10(e.period))/5.5) : 0 },
+  intensity: {label:'INTENSITY', fn:(e,ny)=>{ const i = e.intensity||0, f = e.felt==null?ny:e.felt;
+                                              const yrs = Math.max(ny - f, 0);
+                                              return clamp01(i * Math.exp(-yrs/22)); } }
+};
+const MEASURE_KEYS = Object.keys(MEASURES);
+
+/* ======================== STATE ======================== */
+
+const WINDOWS = {
+  full:{lo:0,hi:17.3,name:'second \u2192 earth'}, human:{lo:3.5,hi:11.6,name:'hour \u2192 10 ka'},
+  deep:{lo:9.4,hi:17.3,name:'century \u2192 earth'}, breath:{lo:0,hi:7.6,name:'second \u2192 year'}
+};
+
+const S = {
+  heading:0, ray:62, flow:0, drift:0, crown:0,
+  win:'full', lo:0, hi:17.3,
+  mount:{r:'rate', g:'endurance', b:'relation'},
+  selected:null, edges:true, liveHeading:false,
+  ox:0, oy:0,                       // observer position, metres from origin
+  place:'ROSITA, COLORADO',
+  lat:38.09722, lon:-105.33611,
+  tomoMode:'tomo'
+};
+
+const nowYear = () => EPOCH + S.drift + S.crown;
+const degree = {};
+function recount(){ for(const k in degree) delete degree[k];
+  EDGES.forEach(([a,b])=>{degree[a]=(degree[a]||0)+1; degree[b]=(degree[b]||0)+1;}); }
+recount();
+
+// world positions
+function worldXY(e){
+  const a = e.bearing*Math.PI/180;
+  return [Math.sin(a)*e.dist, Math.cos(a)*e.dist];
+}
+function dist(e){ const [x,y]=worldXY(e); return Math.hypot(x-S.ox, y-S.oy); }
+function bearingTo(e){ const [x,y]=worldXY(e);
+  return ((Math.atan2(x-S.ox, y-S.oy)*180/Math.PI)%360+360)%360; }
+
+function weights(e, ny){
+  return [ MEASURES[S.mount.r].fn(e,ny), MEASURES[S.mount.g].fn(e,ny), MEASURES[S.mount.b].fn(e,ny) ];
+}
+function toRGB(w){
+  let [r,g,b] = w.map(v=>v*255);
+  const m = Math.max(r,g,b);
+  if(m<1) return [90,86,102];
+  if(m<195){ const k=195/m; r*=k; g*=k; b*=k; }
+  return [r|0,g|0,b|0];
+}
+
+/* ======================== GRID FIELD ======================== */
+
+const N = 96, EXT = 6000, CELL = (2*EXT)/N;   // metres
+let field = new Float32Array(N*N*3);
+let fieldStamp = -1;
+
+function rebuildField(ny){
+  field.fill(0);
+  for(const e of ENTITIES){
+    if((ny - e.born) <= 0) continue;
+    const [ex,ey] = worldXY(e);
+    const w = weights(e, ny);
+    if(w[0]+w[1]+w[2] < 0.02) continue;
+    // spatial extent: arc length for spread, floor of 60 m
+    let sig = e.spread>=300 ? 4200 : Math.max(60, (e.spread*Math.PI/180)*Math.max(e.dist,80)*0.5 + 90);
+    const cx = e.spread>=300 ? 0 : ex, cy = e.spread>=300 ? 0 : ey;
+    const rad = Math.min(sig*2.6, EXT*1.6);
+    const i0 = Math.max(0, Math.floor((cx-rad+EXT)/CELL)), i1 = Math.min(N-1, Math.ceil((cx+rad+EXT)/CELL));
+    const j0 = Math.max(0, Math.floor((cy-rad+EXT)/CELL)), j1 = Math.min(N-1, Math.ceil((cy+rad+EXT)/CELL));
+    const inv = 1/(2*sig*sig);
+    for(let j=j0;j<=j1;j++){
+      const wy = -EXT + (j+0.5)*CELL;
+      for(let i=i0;i<=i1;i++){
+        const wx = -EXT + (i+0.5)*CELL;
+        const d2 = (wx-cx)*(wx-cx)+(wy-cy)*(wy-cy);
+        const g = Math.exp(-d2*inv);
+        if(g < 0.004) continue;
+        const k = (j*N+i)*3;
+        field[k  ] += w[0]*g; field[k+1] += w[1]*g; field[k+2] += w[2]*g;
+      }
+    }
+  }
+}
+function sampleField(x,y,out){
+  const i = ((x+EXT)/CELL - 0.5), j = ((y+EXT)/CELL - 0.5);
+  const i0 = Math.floor(i), j0 = Math.floor(j);
+  if(i0<0||j0<0||i0>=N-1||j0>=N-1){ out[0]=out[1]=out[2]=0; return; }
+  const fx = i-i0, fy = j-j0;
+  for(let c=0;c<3;c++){
+    const a = field[(j0*N+i0)*3+c],     b = field[(j0*N+i0+1)*3+c];
+    const d = field[((j0+1)*N+i0)*3+c], f = field[((j0+1)*N+i0+1)*3+c];
+    out[c] = (a*(1-fx)+b*fx)*(1-fy) + (d*(1-fx)+f*fx)*fy;
+  }
+}
+
+/* ======================== RAY MARCH + SHADOW ======================== */
+
+const NB = 180;                       // bearings per projection
+const STEP = CELL*0.85, MAXT = 11000;
+const KAPPA = 0.00042;                // per-channel extinction per unit density per metre
+const _s = new Float32Array(3);
+
+function projectFrom(ox, oy){
+  const p = [new Float32Array(NB), new Float32Array(NB), new Float32Array(NB)];
+  for(let k=0;k<NB;k++){
+    const th = (k/NB)*Math.PI*2;
+    const dx = Math.sin(th), dy = Math.cos(th);
+    let tr = 1, tg = 1, tb = 1;
+    for(let t=STEP; t<MAXT; t+=STEP){
+      sampleField(ox+dx*t, oy+dy*t, _s);
+      if(_s[0]+_s[1]+_s[2] < 1e-4) continue;
+      p[0][k] += _s[0]*tr*STEP*1e-3; tr *= Math.exp(-KAPPA*_s[0]*STEP);
+      p[1][k] += _s[1]*tg*STEP*1e-3; tg *= Math.exp(-KAPPA*_s[1]*STEP);
+      p[2][k] += _s[2]*tb*STEP*1e-3; tb *= Math.exp(-KAPPA*_s[2]*STEP);
+      if(tr+tg+tb < 0.01) break;
+    }
+  }
+  return p;
+}
+
+// transmittance from observer to a point, per channel (the shadowmap)
+function transmittance(tx, ty, out){
+  const dx = tx-S.ox, dy = ty-S.oy, D = Math.hypot(dx,dy);
+  out[0]=out[1]=out[2]=1;
+  if(D < 1) return out;
+  const ux = dx/D, uy = dy/D;
+  for(let t=STEP; t<D; t+=STEP){
+    sampleField(S.ox+ux*t, S.oy+uy*t, _s);
+    out[0] *= Math.exp(-KAPPA*_s[0]*STEP);
+    out[1] *= Math.exp(-KAPPA*_s[1]*STEP);
+    out[2] *= Math.exp(-KAPPA*_s[2]*STEP);
+  }
+  return out;
+}
+
+/* ======================== TOMOGRAPHY ======================== */
+
+const TN = 96, TEXT = EXT;
+let tomo = [new Float32Array(TN*TN), new Float32Array(TN*TN), new Float32Array(TN*TN)];
+let views = [];
+
+function rampFilter(p){                       // crude ramp: second difference, angular
+  const out = new Float32Array(p.length);
+  for(let i=0;i<p.length;i++){
+    const a = p[(i-1+p.length)%p.length], b = p[i], c = p[(i+1)%p.length];
+    out[i] = b*1.6 - 0.3*(a+c);
+  }
+  return out;
+}
+
+function addView(ox, oy, ny){
+  rebuildField(ny);
+  const p = projectFrom(ox, oy).map(rampFilter);
+  views.push({x:ox, y:oy, p});
+  backproject(views[views.length-1]);
+  document.getElementById('views-n').textContent = views.length+' view'+(views.length===1?'':'s');
+  document.getElementById('tomo-status').textContent = views.length===1
+    ? 'One vertex. Everything smears along its bearing — that starburst is not structure, it is the reconstruction telling you it cannot localise from here. Move and click again.'
+    : views.length<4
+      ? views.length+' vertices. The streaks are beginning to intersect. Sparse-view artefacts still dominate.'
+      : views.length+' vertices. Blobs resolving. Streaks that remain are artefacts of sparse sampling, not features of the field.';
+}
+
+function backproject(v){
+  for(let j=0;j<TN;j++){
+    const wy = -TEXT + (j+0.5)*(2*TEXT/TN);
+    for(let i=0;i<TN;i++){
+      const wx = -TEXT + (i+0.5)*(2*TEXT/TN);
+      const dx = wx-v.x, dy = wy-v.y, D = Math.hypot(dx,dy);
+      if(D < 40 || D > MAXT) continue;
+      const th = ((Math.atan2(dx,dy))%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
+      const k = Math.round(th/(Math.PI*2)*NB) % NB;
+      const wgt = 1/Math.sqrt(D);            // fan-beam distance weighting
+      const idx = j*TN+i;
+      tomo[0][idx] += v.p[0][k]*wgt;
+      tomo[1][idx] += v.p[1][k]*wgt;
+      tomo[2][idx] += v.p[2][k]*wgt;
+    }
+  }
+}
+function clearTomo(){
+  tomo.forEach(a=>a.fill(0)); views = [];
+  document.getElementById('views-n').textContent = '0 views';
+  document.getElementById('tomo-status').textContent = 'Cleared. Click the plan to stand somewhere.';
+}
+
+/* ======================== CANVASES ======================== */
+
+const cv = document.getElementById('dial'), ctx = cv.getContext('2d');
+const tcv = document.getElementById('tomo'), tctx = tcv.getContext('2d');
+const rcv = document.getElementById('rose'), rctx = rcv.getContext('2d');
+let W=0,H=0,CX=0,CY=0,R0=9,R1=0;
+
+function fit(c, cx){
+  const dpr = Math.min(devicePixelRatio||1, 2), r = c.getBoundingClientRect();
+  c.width = Math.max(1,Math.round(r.width*dpr)); c.height = Math.max(1,Math.round(r.height*dpr));
+  cx.setTransform(dpr,0,0,dpr,0,0);
+  return [r.width, r.height];
+}
+function resize(){
+  [W,H] = fit(cv, ctx); CX = W/2; CY = H*0.485; R1 = Math.min(W,H)*0.40;
+  fit(tcv, tctx); fit(rcv, rctx);
+}
+new ResizeObserver(resize).observe(cv);
+new ResizeObserver(()=>{fit(tcv,tctx);fit(rcv,rctx);}).observe(tcv);
+
+/* ======================== DIAL ======================== */
+
+const RINGS = [{sec:1,lab:'1 sec'},{sec:60,lab:'1 min'},{sec:3600,lab:'1 hour'},{sec:86400,lab:'1 day'},
+  {sec:2.6e6,lab:'1 month'},{sec:SPY,lab:'1 year'},{sec:SPY*100,lab:'1 century'},{sec:SPY*1e4,lab:'10 ka'},
+  {sec:SPY*1e6,lab:'1 Ma'},{sec:SPY*1e8,lab:'100 Ma'},{sec:SPY*4.54e9,lab:'earth'}];
+
+const radiusFor = age => (L10(age) - S.lo)/(S.hi - S.lo);
+const screenR = f => R0 + f*(R1-R0);
+const angleFor = b => ((b - S.heading)*Math.PI/180) - Math.PI/2;
+function angDiff(d){ return ((d%360)+540)%360 - 180; }
+function midAngle(a,b){ let d=b-a; while(d>Math.PI)d-=2*Math.PI; while(d<-Math.PI)d+=2*Math.PI; return a+d/2; }
+
+function fmtYear(y){
+  if(y >= -9999){ const v = Math.round(y); return v<0 ? Math.abs(v).toLocaleString()+' BCE' : v.toLocaleString()+' CE'; }
+  const ago = EPOCH-y;
+  if(ago>=1e9) return (ago/1e9).toFixed(2)+' Ga ago';
+  if(ago>=1e6) return (ago/1e6).toFixed(2)+' Ma ago';
+  return Math.round(ago/1000).toLocaleString()+' ka ago';
+}
+function fmtAge(sec){
+  if(sec<90) return Math.max(0,Math.round(sec))+' s';
+  if(sec<5400) return Math.round(sec/60)+' min';
+  if(sec<172800) return (sec/3600).toFixed(1)+' hr';
+  if(sec<SPY) return Math.round(sec/86400)+' days';
+  const y = sec/SPY;
+  if(y<1e4) return Math.round(y).toLocaleString()+' yr';
+  if(y<1e6) return (y/1000).toFixed(1)+' ka';
+  if(y<1e9) return (y/1e6).toFixed(2)+' Ma';
+  return (y/1e9).toFixed(2)+' Ga';
+}
+
+let ephemera = [], ephT = 0;
+const EPH = [{name:'A raven',dist:300,life:70,tau:1,spread:8},{name:'Wind across the grass',dist:60,life:40,tau:1,spread:50},
+             {name:'Cloud shadow',dist:1500,life:220,tau:30,spread:36},{name:'A breath',dist:0,life:5,tau:1,spread:360}];
+
+// whiteness rose, recomputed a few times a second
+let rose = {p:null, W:new Float32Array(NB), best:0, stamp:-1};
+function whiteness(pr,pg,pb){
+  const mx = Math.max(pr,pg,pb), mn = Math.min(pr,pg,pb);
+  if(mx < 1e-4) return 0;
+  const lum = clamp01(mx/1.2);
+  const neutral = clamp01(mn/(mx+1e-6));
+  return lum * Math.pow(neutral, 0.7);
+}
+function refreshRose(ny){
+  rebuildField(ny);
+  const p = projectFrom(S.ox, S.oy);
+  let best=0, bv=-1;
+  for(let k=0;k<NB;k++){
+    rose.W[k] = whiteness(p[0][k], p[1][k], p[2][k]);
+    if(rose.W[k] > bv){ bv = rose.W[k]; best = k; }
+  }
+  rose.p = p; rose.best = best;
+  const bearing = Math.round(best/NB*360);
+  document.getElementById('rose-status').textContent =
+    bv < 0.02 ? 'No white anywhere. Nothing on this mount co-occurs.'
+              : 'Whitest bearing ' + String(bearing).padStart(3,'0') + '\u00B0 \u00B7 W = ' + bv.toFixed(3);
+  drawRose();
+}
+
+let lastT = performance.now(), roseT = 0;
+function frame(t){
+  const dt = Math.min((t-lastT)/1000, .1); lastT = t;
+  S.drift += S.flow>0 ? dt*S.flow : dt/SPY;
+  const ny = nowYear();
+
+  if(!REDUCED && S.flow<=1){
+    ephT -= dt;
+    if(ephT<=0){
+      const k = EPH[(Math.random()*EPH.length)|0];
+      ephemera.push({id:'e'+Math.random().toString(36).slice(2,7), name:k.name, kind:'ephemeral',
+        born:ny, died:null, bearing:Math.random()*360, dist:k.dist, spread:k.spread, tau:k.tau,
+        period:0, intensity:.2, felt:ny, _life:k.life,
+        note:'Here for a moment. On this dial that is not a lesser kind of being, only a faster one.'});
+      if(ephemera.length>24) ephemera.shift();
+      ephT = .7 + Math.random()*2.2;
+    }
+  }
+  ephemera = ephemera.filter(e => radiusFor((ny-e.born)*SPY) < 1.15);
+
+  roseT -= dt;
+  if(roseT <= 0){ refreshRose(ny); roseT = 0.4; }
+
+  drawDial(ny);
+  drawTomo();
+  requestAnimationFrame(frame);
+}
+
+function drawDial(ny){
+  if(!W) return;
+  ctx.clearRect(0,0,W,H);
+  const bg = ctx.createRadialGradient(CX,CY,0,CX,CY,R1*1.6);
+  bg.addColorStop(0,'#0E0B18'); bg.addColorStop(1,'#040309');
+  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+
+  // ray wedge
+  const half = (S.ray/2)*Math.PI/180;
+  const rg = ctx.createRadialGradient(CX,CY,R0,CX,CY,R1);
+  rg.addColorStop(0,'rgba(216,210,198,0.12)'); rg.addColorStop(1,'rgba(216,210,198,0.015)');
+  ctx.beginPath(); ctx.moveTo(CX,CY); ctx.arc(CX,CY,R1*1.02,-Math.PI/2-half,-Math.PI/2+half);
+  ctx.closePath(); ctx.fillStyle=rg; ctx.fill();
+
+  // rings
+  ctx.font='11px "IBM Plex Mono",monospace'; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+  for(const r of RINGS){
+    const f = radiusFor(r.sec); if(f<0.012||f>1.005) continue;
+    const rr = screenR(f);
+    ctx.beginPath(); ctx.arc(CX,CY,rr,0,Math.PI*2);
+    ctx.strokeStyle='rgba(138,130,155,0.15)'; ctx.lineWidth=1; ctx.stroke();
+    ctx.fillStyle='rgba(138,130,155,0.45)'; ctx.fillText(r.lab, CX, CY-rr-4);
+  }
+
+  // whiteness rose ring on the rim
+  if(rose.p){
+    ctx.save(); ctx.globalCompositeOperation='lighter';
+    const base = R1*1.045, span = R1*0.13;
+    for(let k=0;k<NB;k++){
+      const th = (k/NB)*360;
+      const a = angleFor(th);
+      const w = rose.W[k];
+      const pr = rose.p[0][k], pg = rose.p[1][k], pb = rose.p[2][k];
+      const m = Math.max(pr,pg,pb,1e-6);
+      const col = [pr/m*255|0, pg/m*255|0, pb/m*255|0];
+      const len = 2 + w*span;
+      ctx.beginPath();
+      ctx.moveTo(CX+Math.cos(a)*base, CY+Math.sin(a)*base);
+      ctx.lineTo(CX+Math.cos(a)*(base+len), CY+Math.sin(a)*(base+len));
+      ctx.strokeStyle = `rgba(${col[0]},${col[1]},${col[2]},${0.25+w*0.75})`;
+      ctx.lineWidth = 1.7; ctx.stroke();
+    }
+    // needle
+    const na = angleFor(rose.best/NB*360);
+    ctx.beginPath();
+    ctx.moveTo(CX+Math.cos(na)*(base-R1*0.05), CY+Math.sin(na)*(base-R1*0.05));
+    ctx.lineTo(CX+Math.cos(na)*(base+span+7), CY+Math.sin(na)*(base+span+7));
+    ctx.strokeStyle='rgba(255,255,255,0.9)'; ctx.lineWidth=1.4; ctx.stroke();
+    ctx.restore();
+  }
+
+  // compass ticks
+  for(let d=0;d<360;d+=15){
+    const a = angleFor(d), i0 = R1*0.995, o = R1*(d%90===0?1.03:1.015);
+    ctx.beginPath(); ctx.moveTo(CX+Math.cos(a)*i0,CY+Math.sin(a)*i0); ctx.lineTo(CX+Math.cos(a)*o,CY+Math.sin(a)*o);
+    ctx.strokeStyle = d%90===0?'rgba(216,210,198,0.45)':'rgba(138,130,155,0.18)'; ctx.lineWidth=1; ctx.stroke();
+  }
+
+  // positions + shadowmap
+  const all = ENTITIES.concat(ephemera), pos = {}, tOut = new Float32Array(3);
+  for(const e of all){
+    const age = (ny-e.born)*SPY; if(age<=0) continue;
+    const f = radiusFor(age); if(f>1.03) continue;
+    const [wx,wy] = worldXY(e);
+    transmittance(wx, wy, tOut);
+    const w = weights(e, ny);
+    const shaded = [w[0]*tOut[0], w[1]*tOut[1], w[2]*tOut[2]];
+    const back = Math.max(S.flow*0.8, 0.8/SPY);
+    pos[e.id] = {
+      e, f:Math.max(f,0.004), a:angleFor(bearingTo(e)), r:screenR(Math.max(f,0.004)),
+      rPrev:screenR(Math.max(radiusFor(Math.max((ny-back-e.born)*SPY,1)),0.004)),
+      col:toRGB(shaded), raw:w, trans:[tOut[0],tOut[1],tOut[2]],
+      dead: e.died!=null && e.died<ny,
+      inRay: Math.abs(angDiff(bearingTo(e)-S.heading)) <= S.ray/2 + e.spread/2,
+      d: dist(e)
+    };
+  }
+
+  // edges
+  if(S.edges){
+    ctx.save(); ctx.globalCompositeOperation='lighter';
+    for(const [a,b,kind] of EDGES){
+      const pa=pos[a], pb=pos[b]; if(!pa||!pb) continue;
+      const st = EDGE_STYLE[kind]||EDGE_STYLE.witnessed;
+      const hot = S.selected && (a===S.selected||b===S.selected);
+      let al = st.alpha*(pa.inRay||pb.inRay ? .6 : .28);
+      if(hot) al = st.alpha*1.5; else if(S.selected) al *= .2;
+      const x1=CX+Math.cos(pa.a)*pa.r, y1=CY+Math.sin(pa.a)*pa.r;
+      const x2=CX+Math.cos(pb.a)*pb.r, y2=CY+Math.sin(pb.a)*pb.r;
+      const mr=(pa.r+pb.r)/2*.62, ma=midAngle(pa.a,pb.a);
+      const g = ctx.createLinearGradient(x1,y1,x2,y2);
+      g.addColorStop(0,`rgba(${pa.col[0]},${pa.col[1]},${pa.col[2]},${al})`);
+      g.addColorStop(1,`rgba(${pb.col[0]},${pb.col[1]},${pb.col[2]},${al})`);
+      ctx.beginPath(); ctx.moveTo(x1,y1);
+      ctx.quadraticCurveTo(CX+Math.cos(ma)*mr, CY+Math.sin(ma)*mr, x2,y2);
+      ctx.strokeStyle=g; ctx.lineWidth=hot?1.6:1; ctx.setLineDash(st.dash||[]); ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.restore();
+  }
+
+  // entities
+  ctx.save(); ctx.globalCompositeOperation='lighter';
+  for(const id in pos){
+    const p = pos[id], e = p.e, [cr,cg,cb] = p.col;
+    const A = (S.selected ? (id===S.selected?1:.28) : (p.inRay?1:.42));
+    const x = CX+Math.cos(p.a)*p.r, y = CY+Math.sin(p.a)*p.r;
+
+    if(Math.abs(p.r-p.rPrev) > .6){
+      const tg = ctx.createLinearGradient(CX+Math.cos(p.a)*p.rPrev, CY+Math.sin(p.a)*p.rPrev, x, y);
+      tg.addColorStop(0,`rgba(${cr},${cg},${cb},0)`); tg.addColorStop(1,`rgba(${cr},${cg},${cb},${.5*A})`);
+      ctx.beginPath(); ctx.moveTo(CX+Math.cos(p.a)*p.rPrev, CY+Math.sin(p.a)*p.rPrev); ctx.lineTo(x,y);
+      ctx.strokeStyle=tg; ctx.lineWidth=2.2; ctx.lineCap='round'; ctx.stroke();
+    }
+    if(e.spread>0){
+      const hw = (Math.min(e.spread,360)/2)*Math.PI/180;
+      ctx.beginPath(); ctx.arc(CX,CY,p.r,p.a-hw,p.a+hw);
+      ctx.strokeStyle=`rgba(${cr},${cg},${cb},${.4*A})`; ctx.lineWidth=p.dead?1:2.4;
+      if(p.dead) ctx.setLineDash([2,4]); ctx.stroke(); ctx.setLineDash([]);
+    }
+    const near = 1 - clamp01(L10(p.d)/5), rad = 2 + near*3.4 + (id===S.selected?2.4:0);
+    const gl = ctx.createRadialGradient(x,y,0,x,y,rad*5.5);
+    gl.addColorStop(0,`rgba(${cr},${cg},${cb},${.5*A})`); gl.addColorStop(1,`rgba(${cr},${cg},${cb},0)`);
+    ctx.beginPath(); ctx.arc(x,y,rad*5.5,0,Math.PI*2); ctx.fillStyle=gl; ctx.fill();
+    ctx.beginPath(); ctx.arc(x,y,rad,0,Math.PI*2);
+    if(p.dead){ ctx.strokeStyle=`rgba(${cr},${cg},${cb},${.85*A})`; ctx.lineWidth=1.2; ctx.stroke(); }
+    else { ctx.fillStyle=`rgba(${cr},${cg},${cb},${.95*A})`; ctx.fill(); }
+    p._x=x; p._y=y; p._rad=rad;
+  }
+  ctx.restore();
+
+  // labels
+  ctx.font='400 12px "IBM Plex Sans Condensed",sans-serif'; ctx.textBaseline='middle';
+  Object.values(pos).filter(p => (S.selected ? p.e.id===S.selected : p.inRay) && p.e.kind!=='ephemeral')
+    .sort((a,b)=>b.f-a.f).slice(0,7).forEach(p=>{
+      const left = Math.cos(p.a)<0; ctx.textAlign = left?'right':'left';
+      ctx.fillStyle=`rgba(${p.col[0]},${p.col[1]},${p.col[2]},0.9)`;
+      ctx.fillText(p.e.name, p._x+(left?-p._rad-6:p._rad+6), p._y);
+    });
+
+  // centre
+  const pulse = REDUCED?1:(1+Math.sin(performance.now()/700)*.16);
+  ctx.beginPath(); ctx.arc(CX,CY,R0*.62*pulse,0,Math.PI*2); ctx.fillStyle='rgba(232,228,218,0.92)'; ctx.fill();
+  ctx.beginPath(); ctx.arc(CX,CY,R0*1.5,0,Math.PI*2); ctx.strokeStyle='rgba(232,228,218,0.2)'; ctx.lineWidth=1; ctx.stroke();
+
+  // glass readouts
+  ctx.textAlign='center'; ctx.font='500 15px "IBM Plex Mono",monospace'; ctx.fillStyle='rgba(217,211,198,0.95)';
+  ctx.fillText((ny>=1000&&ny<3000)?Math.floor(ny)+' CE':fmtYear(ny), CX, H-34);
+  ctx.font='11px "IBM Plex Mono",monospace'; ctx.fillStyle='rgba(138,130,155,0.7)';
+  ctx.fillText(S.place, CX, H-18);
+  ctx.textAlign='left'; ctx.fillText(String(Math.round(S.heading)).padStart(3,'0')+'\u00B0', 40, 26);
+  ctx.textAlign='right'; ctx.fillText(WINDOWS[S.win].name.toUpperCase(), W-40, 26);
+}
+
+/* ======================== TOMOGRAM PANEL ======================== */
+
+let tomoImg = null;
+function drawTomo(){
+  const w = tcv.clientWidth, h = tcv.clientHeight; if(!w) return;
+  if(!tomoImg || tomoImg.width!==TN) tomoImg = tctx.createImageData(TN,TN);
+  const px = tomoImg.data;
+  const src = S.tomoMode==='truth' ? field : null;
+  let mx = 1e-6;
+  if(src){ for(let i=0;i<TN*TN*3;i++) if(src[i]>mx) mx=src[i]; }
+  else { for(let c=0;c<3;c++) for(let i=0;i<TN*TN;i++) if(tomo[c][i]>mx) mx=tomo[c][i]; }
+  for(let j=0;j<TN;j++) for(let i=0;i<TN;i++){
+    const o = ((TN-1-j)*TN+i)*4, k = j*TN+i;   // flip so north is up
+    let r,g,b;
+    if(src){ r=src[k*3]/mx; g=src[k*3+1]/mx; b=src[k*3+2]/mx; }
+    else   { r=tomo[0][k]/mx; g=tomo[1][k]/mx; b=tomo[2][k]/mx; }
+    px[o]   = Math.min(255, Math.pow(Math.max(r,0),0.65)*255);
+    px[o+1] = Math.min(255, Math.pow(Math.max(g,0),0.65)*255);
+    px[o+2] = Math.min(255, Math.pow(Math.max(b,0),0.65)*255);
+    px[o+3] = 255;
+  }
+  tctx.imageSmoothingEnabled = true;
+  tctx.clearRect(0,0,w,h);
+  const off = document.createElement('canvas'); off.width=TN; off.height=TN;
+  off.getContext('2d').putImageData(tomoImg,0,0);
+  tctx.drawImage(off, 0,0,w,h);
+
+  // vertices + observer
+  const toPx = (x,y)=>[ (x+TEXT)/(2*TEXT)*w, (1-(y+TEXT)/(2*TEXT))*h ];
+  tctx.lineWidth = 1;
+  views.forEach((v,i)=>{
+    const [px_,py_] = toPx(v.x,v.y);
+    tctx.beginPath(); tctx.arc(px_,py_,3,0,Math.PI*2);
+    tctx.strokeStyle='rgba(217,211,198,0.55)'; tctx.stroke();
+    if(i>0){ const [qx,qy]=toPx(views[i-1].x,views[i-1].y);
+      tctx.beginPath(); tctx.moveTo(qx,qy); tctx.lineTo(px_,py_);
+      tctx.strokeStyle='rgba(217,211,198,0.2)'; tctx.stroke(); }
+  });
+  const [ox,oy] = toPx(S.ox,S.oy);
+  tctx.beginPath(); tctx.arc(ox,oy,4.5,0,Math.PI*2); tctx.fillStyle='rgba(255,255,255,0.95)'; tctx.fill();
+  const na = (rose.best/NB)*Math.PI*2;
+  tctx.beginPath(); tctx.moveTo(ox,oy);
+  tctx.lineTo(ox+Math.sin(na)*22, oy-Math.cos(na)*22);
+  tctx.strokeStyle='rgba(255,255,255,0.75)'; tctx.lineWidth=1.4; tctx.stroke();
+}
+
+function drawRose(){
+  const w = rcv.clientWidth, h = rcv.clientHeight; if(!w||!rose.p) return;
+  rctx.clearRect(0,0,w,h);
+  rctx.fillStyle='#08070E'; rctx.fillRect(0,0,w,h);
+  const pad = 14, gw = w-pad*2, gh = h-pad*2;
+  rctx.strokeStyle='rgba(138,130,155,0.18)'; rctx.lineWidth=1;
+  [0,90,180,270,360].forEach(d=>{
+    const x = pad + d/360*gw;
+    rctx.beginPath(); rctx.moveTo(x,pad); rctx.lineTo(x,pad+gh); rctx.stroke();
+  });
+  rctx.save(); rctx.globalCompositeOperation='lighter';
+  for(let k=0;k<NB;k++){
+    const x = pad + (k/NB)*gw;
+    const pr=rose.p[0][k], pg=rose.p[1][k], pb=rose.p[2][k];
+    const m = Math.max(pr,pg,pb,1e-6);
+    const hgt = rose.W[k]*gh;
+    rctx.fillStyle = `rgba(${pr/m*255|0},${pg/m*255|0},${pb/m*255|0},0.85)`;
+    rctx.fillRect(x, pad+gh-hgt, Math.max(1,gw/NB-0.4), hgt);
+  }
+  rctx.restore();
+  const bx = pad + (rose.best/NB)*gw;
+  rctx.beginPath(); rctx.moveTo(bx,pad-4); rctx.lineTo(bx,pad+gh);
+  rctx.strokeStyle='rgba(255,255,255,0.8)'; rctx.lineWidth=1; rctx.stroke();
+  rctx.fillStyle='rgba(138,130,155,0.65)'; rctx.font='11px "IBM Plex Mono",monospace';
+  rctx.textAlign='left';  rctx.fillText('000\u00B0', pad, h-3);
+  rctx.textAlign='center';rctx.fillText('180\u00B0', pad+gw/2, h-3);
+  rctx.textAlign='right'; rctx.fillText('360\u00B0', pad+gw, h-3);
+}
+
+/* ======================== READOUT ======================== */
+
+function updateReadout(){
+  const ny = nowYear();
+  const e = ENTITIES.concat(ephemera).find(x=>x.id===S.selected);
+  const $ = id => document.getElementById(id);
+  if(!e){
+    $('ro-name').textContent='The field'; $('ro-name').style.color='';
+    $('ro-kind').textContent='nothing selected'; $('ro-age').textContent='';
+    $('ro-note').textContent='Tap anything on the dial. Radius is age. Bearing is real. Brightness is what survives the shadow between you and it.';
+    $('ro-facts').innerHTML=''; $('ro-bars').innerHTML=''; $('ro-chain').innerHTML='';
+    $('ro-chain-label').style.display='none'; return;
+  }
+  const age = (ny-e.born)*SPY, w = weights(e,ny);
+  const tOut = new Float32Array(3); const [wx,wy]=worldXY(e); transmittance(wx,wy,tOut);
+  const col = toRGB([w[0]*tOut[0], w[1]*tOut[1], w[2]*tOut[2]]);
+  $('ro-age').textContent = age>0 ? fmtAge(age)+' old' : 'not yet';
+  $('ro-name').textContent = e.name; $('ro-name').style.color = `rgb(${col[0]},${col[1]},${col[2]})`;
+  $('ro-kind').textContent = e.kind; $('ro-note').textContent = e.note||'';
+  $('ro-facts').innerHTML = `
+    <dt>born</dt><dd>${fmtYear(e.born)}</dd>
+    <dt>ended</dt><dd>${e.died==null?'still going':fmtYear(e.died)}</dd>
+    <dt>bearing</dt><dd>${String(Math.round(bearingTo(e))).padStart(3,'0')}\u00B0${e.spread?` \u00B1${Math.round(e.spread/2)}\u00B0`:''}</dd>
+    <dt>distance</dt><dd>${dist(e)>=1000?(dist(e)/1000).toFixed(2)+' km':Math.round(dist(e))+' m'}</dd>
+    <dt>changes on</dt><dd>${fmtAge(e.tau)}</dd>
+    <dt>transmit</dt><dd>${tOut[0].toFixed(2)} / ${tOut[1].toFixed(2)} / ${tOut[2].toFixed(2)}</dd>`;
+  const cols = ['var(--ch-r)','var(--ch-g)','var(--ch-b)'], slots = ['r','g','b'];
+  $('ro-bars').innerHTML = w.map((v,i)=>{
+    const lbl = MEASURES[S.mount[slots[i]]].label;
+    return `<div class="bar"><span style="width:74px">${lbl}</span>
+      <span class="track"><span class="fill" style="width:${(v*100).toFixed(0)}%;background:${cols[i]}"></span></span>
+      <span>${v.toFixed(2)}</span></div>`;
+  }).join('');
+  const links = EDGES.filter(([a,b])=>a===e.id||b===e.id).map(([a,b,k])=>{
+    const other = ENTITIES.find(x=>x.id===(a===e.id?b:a));
+    return other ? {other, lab:EDGE_STYLE[k].label} : null;
+  }).filter(Boolean).sort((x,y)=>x.other.born-y.other.born);
+  $('ro-chain-label').style.display = links.length?'':'none';
+  $('ro-chain').innerHTML = links.map(l=>
+    `<li data-id="${l.other.id}"><b>${l.lab}</b> ${l.other.name}<span>${fmtYear(l.other.born)}${l.other.died!=null?' \u2013 '+fmtYear(l.other.died):' \u2013 still going'}</span></li>`).join('');
+  $('ro-chain').querySelectorAll('li').forEach(li=>li.addEventListener('click',()=>{S.selected=li.dataset.id;updateReadout();}));
+}
+
+/* ======================== INTERACTION ======================== */
+
+let drag=null;
+cv.addEventListener('pointerdown',ev=>{ cv.setPointerCapture(ev.pointerId); drag={x:ev.clientX,y:ev.clientY,h:S.heading,m:0}; });
+cv.addEventListener('pointermove',ev=>{
+  if(!drag) return;
+  const dx = ev.clientX-drag.x;
+  drag.m = Math.max(drag.m, Math.abs(dx)+Math.abs(ev.clientY-drag.y));
+  if(drag.m>4 && !S.liveHeading){ S.heading = ((drag.h+dx*.5)%360+360)%360; }
+});
+cv.addEventListener('pointerup',ev=>{ if(drag&&drag.m<=4) pick(ev); drag=null; });
+cv.addEventListener('pointercancel',()=>drag=null);
+
+function pick(ev){
+  const r = cv.getBoundingClientRect(), x = ev.clientX-r.left, y = ev.clientY-r.top, ny = nowYear();
+  let best=null, bd=1e9;
+  for(const e of ENTITIES.concat(ephemera)){
+    const age=(ny-e.born)*SPY; if(age<=0) continue;
+    const f=radiusFor(age); if(f>1.03) continue;
+    const a=angleFor(bearingTo(e)), rr=screenR(Math.max(f,.004));
+    const d=Math.hypot(x-(CX+Math.cos(a)*rr), y-(CY+Math.sin(a)*rr));
+    if(d<bd){bd=d;best=e;}
+  }
+  S.selected = (best&&bd<26)?best.id:null; updateReadout();
+}
+
+// tomogram: click to stand there
+tcv.addEventListener('pointerdown',ev=>{
+  const r = tcv.getBoundingClientRect();
+  const fx = (ev.clientX-r.left)/r.width, fy = (ev.clientY-r.top)/r.height;
+  S.ox = -TEXT + fx*2*TEXT;
+  S.oy =  TEXT - fy*2*TEXT;
+  addView(S.ox, S.oy, nowYear());
+  updateReadout();
+});
+
+document.getElementById('walk-btn').addEventListener('click',()=>{
+  const ny = nowYear();
+  const r0 = 1400 + Math.random()*900, ph = Math.random()*Math.PI*2;
+  for(let i=0;i<6;i++){
+    const th = ph + i/6*Math.PI*2;
+    S.ox = Math.sin(th)*r0; S.oy = Math.cos(th)*r0;
+    addView(S.ox, S.oy, ny);
+  }
+  updateReadout();
+});
+document.getElementById('clear-btn').addEventListener('click',clearTomo);
+document.getElementById('tomo-seg').addEventListener('click',e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  S.tomoMode = b.dataset.mode;
+  [...e.currentTarget.children].forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
+});
+
+// crown
+let cd=null; const crownEl=document.getElementById('crown');
+crownEl.addEventListener('pointerdown',ev=>{crownEl.setPointerCapture(ev.pointerId);cd={y:ev.clientY,c:S.crown};ev.preventDefault();});
+crownEl.addEventListener('pointermove',ev=>{ if(!cd)return;
+  S.crown = cd.c - (ev.clientY-cd.y)*(Math.pow(10,S.hi-7.5)/20000); updateReadout(); });
+crownEl.addEventListener('pointerup',()=>cd=null);
+crownEl.addEventListener('keydown',ev=>{
+  const k = Math.pow(10,S.hi-7.5)/20000*(ev.shiftKey?20:1)*12;
+  if(ev.key==='ArrowUp'||ev.key==='ArrowRight'){S.crown+=k;ev.preventDefault();updateReadout();}
+  if(ev.key==='ArrowDown'||ev.key==='ArrowLeft'){S.crown-=k;ev.preventDefault();updateReadout();}
+});
+
+// mount selects
+document.querySelectorAll('#mount select').forEach(sel=>{
+  MEASURE_KEYS.forEach(k=>{
+    const o = document.createElement('option'); o.value=k; o.textContent=MEASURES[k].label; sel.appendChild(o);
+  });
+  sel.value = S.mount[sel.dataset.slot];
+  sel.addEventListener('change',()=>{ S.mount[sel.dataset.slot] = sel.value; clearTomo(); updateReadout(); });
+});
+
+document.getElementById('ray').addEventListener('input',e=>{
+  S.ray=+e.target.value; document.getElementById('ray-val').textContent=S.ray+'\u00B0'; });
+document.getElementById('win-seg').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  S.win=b.dataset.win; S.lo=WINDOWS[S.win].lo; S.hi=WINDOWS[S.win].hi;
+  document.getElementById('win-name').textContent=WINDOWS[S.win].name;
+  [...e.currentTarget.children].forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
+  clearTomo(); updateReadout();
+});
+document.getElementById('flow-seg').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  S.flow=+b.dataset.flow; document.getElementById('flow-name').textContent=b.textContent.toLowerCase();
+  [...e.currentTarget.children].forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
+});
+
+const ROSITA_ROCKS = [   /* Macrostrat (CC BY 4.0), 38.0972 N 105.3361 W, read 26 December 2026 */
+  {name:'Pre-ash-flow andesitic lavas, breccias, tuffs, and conglomerates', b_age:37.8, t_age:28.1, lith:'Mostly andesite, with volcanic rock and conglomerate.'},
+  {name:'Felsic and hornblendic gneisses', b_age:2500, t_age:1600, lith:'Largely metavolcanic. Paleoproterozoic: 2.5 to 1.6 billion years old.'}
+];
+/* ======================== LIVE SOURCES ======================== */
+
+const say = m => document.getElementById('status').textContent = m;
+function standAt(x,y,view){
+  S.ox=x; S.oy=y;
+  if(view && (!lastView || Math.hypot(x-lastView[0],y-lastView[1])>60)){   // a new place to stand: one more tomogram vertex
+    if(!lastView) clearTomo();
+    addView(x,y,nowYear()); lastView=[x,y];
+  }
+  updateReadout();
+}
+/* GPS. Fixes stay on this device; only the bedrock button sends a position, rounded to about 100 m, to Macrostrat. */
+const SEED = {lat:S.lat, lon:S.lon};
+let home = SEED, fix = null, watchId = null, lastView = null;
+try{ const h=JSON.parse(localStorage.getItem('at-home')||'null'); if(h&&isFinite(h.lat)&&isFinite(h.lon)) home=h; }catch(e){}
+function offset(a){ const k=Math.PI/180*6371000; return [(a.lon-home.lon)*k*Math.cos(home.lat*Math.PI/180), (a.lat-home.lat)*k]; }
+function setFix(p){
+  fix={lat:p.coords.latitude, lon:p.coords.longitude, acc:p.coords.accuracy};
+  S.lat=fix.lat; S.lon=fix.lon;
+  document.getElementById('locus').textContent = Math.abs(fix.lat).toFixed(4)+'\u00B0 '+(fix.lat>=0?'N':'S')+' \u00A0 '+Math.abs(fix.lon).toFixed(4)+'\u00B0 '+(fix.lon>=0?'E':'W')+' \u00A0\u00B7\u00A0 \u00B1'+Math.round(fix.acc)+' m';
+  document.getElementById('home-btn').hidden=false;
+  const [x,y]=offset(fix), d=Math.hypot(x,y), far=d>6000;
+  S.place = far ? 'YOUR POSITION' : d<Math.max(30,fix.acc) ? 'AT THE STARTING SPOT' : Math.round(d)+' M FROM START';
+  if(far){ standAt(0,0,false); say('GPS live, '+(d/1000).toFixed(0)+' km from the starting spot. That is off this field, so the dial still shows Rosita. The bedrock button reads the ground where you are.'); return; }
+  standAt(x,y,true);
+  say('GPS live, good to about '+Math.round(fix.acc)+' m. Walk and the bearings move with you.');
+}
+document.getElementById('geo-btn').addEventListener('click',()=>{
+  const b=document.getElementById('geo-btn');
+  if(watchId!=null){ navigator.geolocation.clearWatch(watchId); watchId=null; b.textContent='Start GPS'; say('GPS stopped.'); return; }
+  if(!navigator.geolocation){ say('No GPS in this browser.'); return; }
+  say('Asking for your position\u2026'); b.textContent='Stop GPS';
+  watchId=navigator.geolocation.watchPosition(setFix, err=>{
+    if(err.code===1){ navigator.geolocation.clearWatch(watchId); watchId=null; b.textContent='Start GPS';
+      say('Location is off for this app. On iPhone: Settings, Privacy & Security, Location Services, Safari Websites, While Using.'); }
+    else say('No position yet ('+err.message+'). Still trying.');
+  }, {enableHighAccuracy:true, maximumAge:5000, timeout:30000});
+});
+document.getElementById('home-btn').addEventListener('click',()=>{
+  if(!fix) return; home={lat:fix.lat,lon:fix.lon};
+  try{ localStorage.setItem('at-home',JSON.stringify(home)); }catch(e){}
+  lastView=null; standAt(0,0,true); S.place='AT THE STARTING SPOT'; say('This is the starting spot now. Bearings and distances are measured from here. Saved on this phone only.');
+});
+document.getElementById('rock-btn').addEventListener('click', async ()=>{
+  say('Reading the bedrock\u2026');
+  try{
+    let units, live=true;
+    try{
+      const r = await fetch('https://macrostrat.org/api/v2/geologic_units/map?lat='+S.lat.toFixed(3)+'&lng='+S.lon.toFixed(3));
+      if(!r.ok) throw new Error('HTTP '+r.status);
+      const seen=new Set();
+      units = ((await r.json()).success||{}).data||[];
+      units = units.filter(u=>{ const k=String(u.name||u.strat_name||'').slice(0,24).toLowerCase(), g=[u.t_age,u.b_age].join(); if(seen.has(k)||seen.has(g)) return false; seen.add(k); seen.add(g); return true; });
+    }catch(e){
+      if(fix && Math.hypot(...offset(fix))>6000) throw new Error('no connection to Macrostrat');
+      units = ROSITA_ROCKS; live=false;
+    }
+    if(!units.length){ say('Macrostrat has no mapped rock at this spot.'); return; }
+    let n=0;
+    units.slice(0,4).forEach((u,i)=>{
+      const bA = Number(u.b_age ?? u.b_int_age), tA = Number(u.t_age ?? u.t_int_age);
+      if(!isFinite(bA)) return;
+      const id='rock'+i;
+      const ent={id, name:u.name||u.strat_name||('Unit '+(i+1)), kind:'geology',
+        born:EPOCH-bA*1e6, died:(isFinite(tA)&&tA>0)?EPOCH-tA*1e6:null,
+        bearing:0, dist:0, spread:360, tau:3.15e13, period:0, intensity:.5, felt:EPOCH,
+        note:(u.lith||u.descrip||'Mapped bedrock unit.').slice(0,340)};
+      const k=ENTITIES.findIndex(x=>x.id===id); if(k>=0)ENTITIES[k]=ent; else ENTITIES.push(ent);
+      if(k<0) EDGES.push([id,'you','underlies']); n++;
+    });
+    recount(); syncBox(); clearTomo();
+    say('Added '+(n)+' bedrock units'+(live?', read live from Macrostrat for this spot.':', from the saved Rosita reading (no connection).'));
+  }catch(err){ say('Could not add the bedrock: '+err.message); }
+});
+document.getElementById('compass-btn').addEventListener('click', async ()=>{
+  const none='No compass signal. On iPhone: open this in Safari or from its Home Screen icon, and allow Motion & Orientation. Drag the dial to turn.';
+  try{
+    if(window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission){
+      const p = await DeviceOrientationEvent.requestPermission();
+      if(p!=='granted'){ say('Compass permission declined. Drag the dial to turn.'); return; } }
+    window.addEventListener('deviceorientationabsolute',onOrient,true);
+    window.addEventListener('deviceorientation',onOrient,true);
+    say('Listening for the compass\u2026');
+    setTimeout(()=>say(S.liveHeading ? 'Compass live. Turn your body.' : none),1500);
+  }catch(err){ say(none); }
+});
+function onOrient(ev){
+  let h=null;
+  if(typeof ev.webkitCompassHeading==='number') h=ev.webkitCompassHeading;
+  else if(ev.absolute && typeof ev.alpha==='number') h=360-ev.alpha;
+  if(h==null) return; S.liveHeading=true; S.heading=((h%360)+360)%360;
+}
+
+/* ======================== DATA EDITOR ======================== */
+
+const box = document.getElementById('data-box');
+function syncBox(){ box.value = JSON.stringify({entities:ENTITIES, edges:EDGES}, null, 1); }
+syncBox();
+document.getElementById('apply-btn').addEventListener('click',()=>{
+  const st = document.getElementById('data-status');
+  try{
+    const p = JSON.parse(box.value);
+    if(!Array.isArray(p.entities)) throw new Error('entities must be a list');
+    ENTITIES = p.entities; EDGES = Array.isArray(p.edges)?p.edges:[];
+    ephemera=[]; S.selected=null; recount(); clearTomo(); updateReadout();
+    st.textContent = 'Applied. '+ENTITIES.length+' entities, '+EDGES.length+' relations.';
+  }catch(err){ st.textContent = 'Not valid JSON: '+err.message; }
+});
+
+/* ======================== GO ======================== */
+
+resize();
+rebuildField(nowYear());
+updateReadout();
+addView(0, 0, nowYear());
+requestAnimationFrame(t=>{ lastT=t; frame(t); });
+
+})();
+</script>
+<script>if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>
