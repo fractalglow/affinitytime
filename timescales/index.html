@@ -223,6 +223,9 @@
   .fld{display:block;font-size:15px;color:#A59DB3;margin:0 0 12px}
   .fld input,.fld select{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 10px;font:400 16px var(--sans);color:var(--bone);background:#0A0810;border:1px solid var(--rule-2);border-radius:2px}
   .fld input::placeholder{color:#7d7589}
+  .dialbar{display:flex;gap:10px;width:100%;max-width:430px;align-items:stretch}.dialbar .seg{flex:1;margin:0}.dialbar button.plain{width:auto;padding:8px 16px}button.plain[aria-pressed=true]#hear-btn,button.plain[aria-pressed=true]#fold-btn{background:var(--bone);color:var(--ground)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chips button.plain{width:auto;text-transform:none;font-family:var(--sans);font-size:15px!important;color:var(--bone)}
+  #seen-list li{display:flex;align-items:center;justify-content:space-between}#seen-list li button{width:auto}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .signs{margin-bottom:12px}.signs label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:16px;color:var(--bone)}.signs input{width:22px;height:22px;accent-color:var(--bone)}
   #now-list li{min-height:44px;padding-top:8px}#tree-list li{display:flex;align-items:center;justify-content:space-between}
@@ -249,7 +252,7 @@
       <p class="eyebrow">Field notes <b id="ro-age"></b></p>
       <h2 id="ro-name">The field</h2>
       <div class="kind" id="ro-kind">nothing selected</div>
-      <p id="ro-note">Tap anything on the dial. Distance from the centre is age, on a logarithmic scale. Direction is a real compass bearing from where you stand.</p>
+      <p id="ro-note">Tap anything on the dial. Distance from the center is age: each ring is many times older than the one inside it. A dot has a direction. A ring surrounds you.</p>
       <dl class="facts" id="ro-facts"></dl>
       <div class="bars" id="ro-bars"></div>
       <p class="eyebrow" id="ro-chain-label" style="display:none">Witness chain</p>
@@ -257,11 +260,22 @@
     </div>
 
     <div class="card">
-      <p class="eyebrow">Right now</p>
+      <p class="eyebrow" id="now-title">Right now</p>
       <ul class="chain" id="now-list"></ul>
       <div style="height:12px"></div>
       <button class="plain" id="now-btn">Read again</button>
       <div class="status" id="now-status" role="status"></div>
+    </div>
+
+    <div class="card">
+      <p class="eyebrow">I saw it</p>
+      <p class="legend" style="margin-top:0">Face it, then tap its name. Each sighting is kept on this phone and nudges the bird odds toward your own hillside.</p>
+      <div class="chips" id="seen-chips"></div>
+      <div class="two" style="grid-template-columns:1fr auto;align-items:end"><label class="fld" style="margin:0">Something else<input id="seen-other" type="text" maxlength="40" placeholder="Elk, coyote, first bluebird"></label><button class="plain" id="seen-btn" style="width:auto">Record</button></div>
+      <div class="status" id="seen-status" role="status"></div>
+      <ul class="chain" id="seen-list"></ul>
+      <div style="height:12px"></div>
+      <button class="plain" id="seen-copy">Copy my sightings and trees</button>
     </div>
 
     <div class="card">
@@ -271,6 +285,7 @@
         <button data-src="computed" aria-pressed="true"><b>Computed</b> Sun, moon and stars, from the clock and your position.</button>
         <button data-src="measured" aria-pressed="true"><b>Measured</b> Mapped fires, tree-ring sites, bedrock, trees you tape.</button>
         <button data-src="inferred" aria-pressed="true"><b>Inferred</b> Birds and gusts drawn from real odds. Dashed ring. Not sightings.</button>
+        <button data-src="witnessed" aria-pressed="true"><b>Witnessed</b> You saw it yourself and tapped it in.</button>
         <button data-src="written" aria-pressed="true"><b>Written in</b> Put here by hand. Dates and places approximate.</button>
       </div>
       <div class="status">Tap one to hide or show it.</div>
@@ -312,6 +327,11 @@
         <div class="crown-hint">CROWN<br>drag to move<br>the present</div>
       </div>
     </div>
+    <div class="dialbar">
+      <div class="seg" id="face-seg"><button data-face="past" aria-pressed="true">Already here</button><button data-face="coming" aria-pressed="false">On its way</button></div>
+      <button class="plain" id="hear-btn" aria-pressed="false">Listen</button>
+    </div>
+    <p class="stagenote" id="face-note">The center is this moment and distance is how long it has been here.</p>
     <p class="stagenote">Drag the face to turn your body. The lit wedge is where you are looking.</p>
   </section>
 
@@ -350,7 +370,9 @@
         <button data-ch="b" aria-pressed="true"><span class="dot"></span>relate</button>
       </div>
       <div style="height:12px"></div>
-      <button class="plain" id="edges-btn" aria-pressed="true">Relations: shown</button>
+      <button class="plain" id="edges-btn" aria-pressed="true">Lines: drawn by hand</button>
+      <div class="status" id="rel-status" role="status"></div>
+      <button class="plain" id="fold-btn" aria-pressed="false" hidden>Fold: off</button>
       <div style="height:8px"></div>
       <button class="plain" id="reset-btn">Return to now</button>
     </div>
@@ -449,7 +471,7 @@ const S = {
   heading:0, ray:62, flow:0, drift:0, crown:0,
   win:'full', lo:0, hi:17.3,
   chan:{r:true,g:true,b:true},
-  edges:true, selected:null,
+  edges:true, rel:'hand', fold:false, face:'past', selected:null,
   lat:38.09722, lon:-105.33611, place:'ROSITA, COLORADO', elev:2685,
   liveHeading:false
 };
@@ -474,9 +496,12 @@ new ResizeObserver(resize).observe(cv);
 const clamp01 = v => v<0?0:v>1?1:v;
 const nowYear = () => yearOf(Date.now()) + S.drift + S.crown;
 
+const WARP=[[0,0],[7.5,.33],[11.5,.70],[17.3,1]];
 function radiusFor(ageSec){
   const L = Math.log10(Math.max(ageSec,1));
-  return (L - S.lo) / (S.hi - S.lo);
+  if(S.win!=='full') return (L - S.lo) / (S.hi - S.lo);
+  for(let i=1;i<WARP.length;i++) if(L<=WARP[i][0] || i===WARP.length-1){          // one year to ten thousand gets the widest band
+    const [a,x]=WARP[i-1], [b,y]=WARP[i]; return x+(L-a)/(b-a)*(y-x); }
 }
 function screenR(f){ return R0 + f*(R1-R0); }
 function angleFor(bearing){
@@ -495,7 +520,7 @@ function channels(e, ny){
   const span = S.hi - S.lo;
   const rate = clamp01(1 - (Math.log10(Math.max(e.tau,1)) - S.lo)/span);
   const endYr = (e.died==null) ? ny : Math.min(e.died, ny);
-  const durSec = Math.max((endYr - e.born)*SPY, 1);
+  const durSec = Math.max(e.due!=null ? (e.due-ny)*SPY : (endYr - e.born)*SPY, 1);
   const endure = clamp01((Math.log10(durSec) - S.lo)/span);
   const relate = clamp01((degreeCount[e.id]||0)/7);
   return {rate, endure, relate};
@@ -546,7 +571,7 @@ function fmtAge(sec){
   const y = sec/SPY;
   if(y < 1e4) return Math.round(y).toLocaleString()+' yr';
   if(y < 1e6) return (y/1000).toFixed(1)+' ka';
-  if(y < 1e9) return (y/1e6).toFixed(2)+' Ma';
+  if(y < 9.99e8) return (y/1e6).toFixed(2)+' Ma';
   return (y/1e9).toFixed(2)+' Ga';
 }
 
@@ -566,7 +591,7 @@ function frame(t){
 
   const ny = nowYear();
 
-  if(!REDUCED && S.flow <= 1){
+  if(!REDUCED && S.flow <= 1 && S.face==='past'){
     ephTimer -= dt;
     if(ephTimer <= 0){ spawnEphemeron(ny); ephTimer = 1.5 + Math.random()*3.5; }
   }
@@ -574,6 +599,10 @@ function frame(t){
 
   if(t>=skyClock){ laySky(); skyClock=t+(S.flow?400:2000); }
   for(const e of ENTITIES) if(e.lag!=null) e.born=ny-e.lag/SPY;
+  if(S.face==='coming'){ if(t>=comingClock){ layComing(); comingClock=t+(S.flow?500:30000); } for(const e of FUTURE) if(e.duelag) e.due=ny+e.duelag; }
+  foldAmt += ((S.fold&&S.rel==='shared'&&S.selected?1:0)-foldAmt)*(REDUCED?1:Math.min(1,dt*3));
+  if(S.rel==='shared' && t>=measClock){ measure(ny); measClock=t+(S.flow?400:5000); }
+  sweepOn(t,ny);
 
   draw(ny, dt);
   requestAnimationFrame(frame);
@@ -631,10 +660,10 @@ function draw(ny, dt){
   ctx.restore();
 
   // ---- positions ----
-  const all = ENTITIES.concat(ephemera).filter(visible);
+  const all = field().filter(visible);
   const pos = {};
   for(const e of all){
-    const age = (ny - e.born)*SPY;
+    const age = ageOf(e,ny);
     if(age <= 0) continue;
     const f = radiusFor(age);
     if(f > 1.06) continue;
@@ -645,7 +674,7 @@ function draw(ny, dt){
     const dead = e.died != null && e.died < ny;
     // trail: displayed-time travelled in the last 0.8 s
     const back = Math.max(S.flow*0.8, 0.8/SPY);
-    const fPrev = radiusFor(Math.max((ny - back - e.born)*SPY, 1));
+    const fPrev = radiusFor(Math.max(ageOf(e, ny-back), 1));
     pos[e.id] = {
       e, a, r, f:fc, ch, dead,
       rPrev: screenR(Math.max(fPrev, 0.004)),
@@ -654,15 +683,27 @@ function draw(ny, dt){
     };
   }
 
+  // ---- fold: d' = d (1 - A), toward whatever is selected ----
+  if(foldAmt>.002 && pos[S.selected]){
+    const c=pos[S.selected], cx=isRing(c.e)?0:Math.cos(c.a)*c.r, cy=isRing(c.e)?0:Math.sin(c.a)*c.r;
+    for(const id in pos){ const q=pos[id]; if(q===c||isRing(q.e)||!lasting(q.e,ny)) continue;
+      const k=shared(c.e,q.e,ny)*foldAmt; if(!k) continue;
+      const x=Math.cos(q.a)*q.r, y=Math.sin(q.a)*q.r, nx=x+(cx-x)*k, ny2=y+(cy-y)*k;
+      const from=[x,y]; q.a=Math.atan2(ny2,nx); q.r=q.rPrev=Math.hypot(nx,ny2); q.from=from; }
+  }
+
   // ---- edges ----
-  if(S.edges){
+  if(S.edges && S.face==='past'){
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
-    for(const [a,b,kind] of EDGES){
-      const pa = pos[a], pb = pos[b];
+    for(const [a,b,kind] of (S.rel==='shared' ? MEAS : EDGES)){
+      let pa = pos[a], pb = pos[b];
       if(!pa || !pb) continue;
+      const ra=isRing(pa.e), rb=isRing(pb.e);
+      if(ra && rb) continue;                       // two things that both surround you have no line between them
+      if(ra) pa={...pa,a:pb.a}; if(rb) pb={...pb,a:pa.a};
       if(kind==='illuminates' && a==='sun' && sunAlt<-0.8) continue;
-      const st = EDGE_STYLE[kind] || EDGE_STYLE.witnessed;
+      const st = S.rel==='shared' ? {alpha:.12+.75*kind} : EDGE_STYLE[kind] || EDGE_STYLE.witnessed;
       const hot = S.selected && (a===S.selected || b===S.selected);
       const lit = pa.inRay || pb.inRay;
       let alpha = st.alpha * 0.30;
@@ -698,6 +739,18 @@ function draw(ny, dt){
     const dim = S.selected ? (id===S.selected ? 1 : 0.30) : (p.inRay ? 1 : 0.44);
     const A = dim * p.fade;
     const x = CX+Math.cos(p.a)*p.r, y = CY+Math.sin(p.a)*p.r;
+
+    if(isRing(e)){                    // it surrounds you, so it is a ring and has no direction
+      const hw=(e.id==='you'?360:Math.min(e.spread,360))/2*RAD;
+      ctx.beginPath(); ctx.arc(CX,CY,p.r,p.a-hw,p.a+hw);
+      ctx.strokeStyle=`rgba(${cr},${cg},${cb},${(id===S.selected?.95:.5)*p.fade*(S.selected&&id!==S.selected?.5:1)})`;
+      ctx.lineWidth=id===S.selected?3.4:2; if(p.dead) ctx.setLineDash([2,4]); ctx.stroke(); ctx.setLineDash([]);
+      if(e.dueBand){                  // when is uncertain: shade the whole stretch
+        const r1=screenR(clamp01(radiusFor(Math.max(1,(e.dueBand[0]-ny)*SPY)))), r2=screenR(clamp01(radiusFor(Math.max(1,(e.dueBand[1]-ny)*SPY))));
+        ctx.beginPath(); ctx.arc(CX,CY,(r1+r2)/2,0,Math.PI*2); ctx.strokeStyle=`rgba(${cr},${cg},${cb},.10)`; ctx.lineWidth=Math.max(1,r2-r1); ctx.stroke(); }
+      p._x=x; p._y=y; p._rad=3; continue;
+    }
+    if(p.from){ ctx.beginPath(); ctx.moveTo(CX+p.from[0],CY+p.from[1]); ctx.lineTo(x,y); ctx.strokeStyle=`rgba(${cr},${cg},${cb},.28)`; ctx.lineWidth=1; ctx.setLineDash([1,4]); ctx.stroke(); ctx.setLineDash([]); }
 
     // drift trail
     if(Math.abs(p.r - p.rPrev) > 0.6){
@@ -756,19 +809,35 @@ function draw(ny, dt){
   }
   ctx.restore();
 
+  // ---- the sweep you hear ----
+  if(sweep!=null){ const a=angleFor(sweep); ctx.beginPath(); ctx.moveTo(CX,CY); ctx.lineTo(CX+Math.cos(a)*R1,CY+Math.sin(a)*R1); ctx.strokeStyle='rgba(232,228,218,.4)'; ctx.lineWidth=1.4; ctx.stroke(); }
+
   // ---- labels for what is in the ray ----
   ctx.save();
   ctx.font = '400 12px "IBM Plex Sans Condensed", sans-serif';
   ctx.textBaseline = 'middle';
   const labelled = Object.values(pos)
-    .filter(p => (S.selected ? p.e.id===S.selected : p.inRay) && (p.e.kind!=='ephemeral' || p.e.bird))
+    .filter(p => !isRing(p.e) && (S.selected ? p.e.id===S.selected || p.from : p.inRay) && (p.e.kind!=='ephemeral' || p.e.bird))
     .sort((a,b)=>rank(b)-rank(a) || b.f-a.f);
   const taken=[]; let birds=0;
+  // names on the rings, set along the lower half where the scale is not
+  ctx.textAlign='center';
+  Object.values(pos).filter(p=>isRing(p.e)&&p.e.kind!=='ephemeral'&&p.r>R0+14).sort((a,b)=>b.r-a.r).forEach((p,i)=>{
+    if(S.selected&&p.e.id!==S.selected) return;
+    const n=p.e.name, w=ctx.measureText(n).width; let y=0,ok=false,x=CX;
+    for(const deg of [90,68,112,50,130]){ x=CX+Math.cos(deg*RAD)*p.r; y=CY+Math.sin(deg*RAD)*p.r;
+      ok=x-w/2>6&&x+w/2<W-6&&!taken.some(q=>Math.abs(q.y-y)<14&&x-w/2<q.x+q.w+4&&q.x<x+w/2+4); if(ok) break; }
+    if(!ok) return; taken.push({x:x-w/2,y,w,ring:1});
+    const [cr,cg,cb]=colorOf(p.ch); ctx.fillStyle='rgba(6,5,11,.82)'; ctx.fillRect(x-w/2-4,y-8,w+8,16);
+    ctx.fillStyle=`rgba(${cr},${cg},${cb},.9)`; ctx.fillText(n,x,y);
+  });
   for(const p of labelled){
-    if(taken.length>=9) break;
+    if(taken.filter(q=>!q.ring).length>=9) break;
     if(p.e.bird && ++birds>2) continue;
     const [cr,cg,cb] = colorOf(p.ch);
-    const left = Math.cos(p.a) < 0;
+    const need = ctx.measureText(p.e.name).width+p._rad+10;
+    let left = Math.cos(p.a) < 0;
+    if(left ? p._x-need<0 : p._x+need>W) left=!left;
     ctx.textAlign = left ? 'right' : 'left';
     const lx = p._x + (left ? -p._rad-6 : p._rad+6);
     ctx.fillStyle = `rgba(${cr},${cg},${cb},0.9)`;
@@ -806,7 +875,7 @@ function draw(ny, dt){
   ctx.restore();
 }
 
-const RANK = {live:3, computed:3, measured:2, written:1, inferred:0};
+const RANK = {witnessed:4, live:3, computed:3, measured:2, written:1, inferred:0};
 function rank(p){ return RANK[srcOf(p.e)]; }
 function angDiff(d){ d = ((d%360)+540)%360 - 180; return d; }
 function midAngle(a,b){
@@ -830,21 +899,21 @@ function updateReadout(){
   const chainLab = document.getElementById('ro-chain-label');
   const ageEl = document.getElementById('ro-age');
 
-  const e = ENTITIES.concat(ephemera).find(x=>x.id===id);
+  const e = field().find(x=>x.id===id);
   if(!e){
     nameEl.textContent='The field'; kindEl.textContent='nothing selected'; ageEl.textContent='';
-    noteEl.textContent='Tap anything on the dial. Distance from the centre is age, on a logarithmic scale. Direction is a real compass bearing from where you stand.';
+    noteEl.textContent=S.face==='coming'?'Tap anything on the dial. Distance from the center is how long until it arrives. Direction is a real compass bearing from where you stand.':'Tap anything on the dial. Distance from the center is age: each ring is many times older than the one inside it. A dot has a direction. A ring surrounds you.';
     factsEl.innerHTML=''; barsEl.innerHTML=''; chainEl.innerHTML=''; chainLab.style.display='none';
     return;
   }
-  const age = (ny - e.born)*SPY;
+  const age = ageOf(e,ny);
   const ch = channels(e, ny);
   const [cr,cg,cb] = colorOf(ch);
 
-  ageEl.textContent = age>0 ? (e.band?'about ':'')+fmtAge(age)+' old' : 'not yet';
+  ageEl.textContent = e.due!=null ? (e.dueBand?'any time':age>0?'in '+fmtAge(age):'here') : age>0 ? (e.band?'about ':'')+fmtAge(age)+' old' : 'not yet';
   nameEl.textContent = e.name;
   nameEl.style.color = `rgb(${cr},${cg},${cb})`;
-  kindEl.textContent = e.kind+' \u00B7 '+SRC[srcOf(e)];
+  kindEl.textContent = e.kind+' \u00B7 '+(e.tag||SRC[srcOf(e)]);
   noteEl.textContent = e.note || '';
 
   factsEl.innerHTML = `
@@ -854,6 +923,11 @@ function updateReadout(){
     <dt>distance</dt><dd>${e.lag!=null?'beyond the sky':e.dist>=1000?(e.dist/1000).toFixed(1)+' km':Math.round(e.dist)+' m'}</dd>
     <dt>changes on</dt><dd>${fmtAge(e.tau)}</dd>`;
 
+  if(e.due!=null) factsEl.innerHTML=`<dt>arrives</dt><dd>${e.at?when(e.at)+(e.at-Date.now()>3e10?', '+new Date(e.at).getFullYear():''):e.dueBand?'any time from now to '+fmtAge((e.dueBand[1]-ny)*SPY)+' on':e.due-ny>2e4?'about '+fmtAge(age)+' from now':'about '+fmtYear(e.due)}</dd><dt>direction</dt><dd>${e.spread>=200?'everywhere':windName(e.bearing)+', '+Math.round(e.bearing)+'\u00B0'}</dd>`;
+  else if(isRing(e)&&e.spread<300) factsEl.querySelectorAll('dd')[2].textContent='all around you';
+  else if(e.kind!=='starlight'&&e.lag==null&&ny-e.born>=4.4&&ny-e.born<1e9) factsEl.insertAdjacentHTML('beforeend','<dt>its first light</dt><dd>now '+lightOut(ny-e.born)+'</dd>');
+  if(e.id==='you') factsEl.insertAdjacentHTML('beforeend','<dt>your first light</dt><dd>now '+lightOut(ny-e.born)+'</dd>');
+
   barsEl.innerHTML = [
     ['rate', ch.rate, 'var(--ch-r)'],
     ['endure', ch.endure, 'var(--ch-g)'],
@@ -862,7 +936,7 @@ function updateReadout(){
      <span class="track"><span class="fill" style="width:${(v*100).toFixed(0)}%;background:${c}"></span></span>
      <span>${v.toFixed(2)}</span></div>`).join('');
 
-  const links = EDGES.filter(([a,b])=>a===e.id||b===e.id).map(([a,b,k])=>{
+  const links = (S.face==='coming'?[]:EDGES).filter(([a,b])=>a===e.id||b===e.id).map(([a,b,k])=>{
     const otherId = a===e.id ? b : a;
     const other = ENTITIES.find(x=>x.id===otherId);
     if(!other) return null;
@@ -907,15 +981,17 @@ function pick(ev){
   const x = ev.clientX-rect.left, y = ev.clientY-rect.top;
   const ny = nowYear();
   let best=null, bd=1e9;
-  for(const e of ENTITIES.concat(ephemera).filter(visible)){
-    const age = (ny-e.born)*SPY; if(age<=0) continue;
+  let ringHit=null, rd=11;
+  for(const e of field().filter(visible)){
+    const age = ageOf(e,ny); if(age<=0) continue;
     const f = radiusFor(age); if(f>1.06) continue;
     const a = angleFor(e.bearing), r = screenR(Math.max(f,0.004));
+    if(isRing(e)){ const d=Math.abs(Math.hypot(x-CX,y-CY)-r); if(d<rd){ rd=d; ringHit=e; } continue; }
     const ex = CX+Math.cos(a)*r, ey = CY+Math.sin(a)*r;
     const d = Math.hypot(x-ex,y-ey);
     if(d<bd){ bd=d; best=e; }
   }
-  S.selected = (best && bd < 26) ? best.id : null;
+  S.selected = (best && bd < 18) ? best.id : ringHit ? ringHit.id : (best && bd < 26) ? best.id : null;
   updateReadout();
 }
 
@@ -969,13 +1045,8 @@ document.getElementById('chan').addEventListener('click', e=>{
   b.setAttribute('aria-pressed', String(S.chan[ch]));
   updateReadout();
 });
-document.getElementById('edges-btn').addEventListener('click', e=>{
-  S.edges = !S.edges;
-  e.target.setAttribute('aria-pressed', String(S.edges));
-  e.target.textContent = 'Relations: '+(S.edges?'shown':'hidden');
-});
 document.getElementById('reset-btn').addEventListener('click', ()=>{
-  S.crown = 0; S.drift = 0; S.selected = null; updateReadout();
+  S.crown = 0; S.drift = 0; S.selected = null; comingClock=0; skyClock=0; updateReadout();
 });
 
 const ROSITA_ROCKS = [   /* Macrostrat (CC BY 4.0), 38.0972 N 105.3361 W, read 26 December 2026 */
@@ -1108,7 +1179,7 @@ document.getElementById('apply-btn').addEventListener('click', ()=>{
     if(!Array.isArray(parsed.entities)) throw new Error('entities must be a list');
     ENTITIES = parsed.entities;
     EDGES = Array.isArray(parsed.edges) ? parsed.edges : [];
-    ephemera = []; S.selected = null;
+    ephemera = []; S.selected = null; measClock=0;
     layAuto(); updateReadout();
     st.textContent = 'Applied. '+ENTITIES.filter(e=>!e.auto).length+' entities, '+EDGES.length+' relations.';
   }catch(err){
@@ -1126,10 +1197,10 @@ document.getElementById('apply-btn').addEventListener('click', ()=>{
 
 const SRC = {
   live:'live reading', computed:'computed from the clock', measured:'measured record',
-  inferred:'inferred, not a sighting', written:'written in by hand'
+  inferred:'inferred, not a sighting', witnessed:'you saw it', written:'written in by hand'
 };
 const srcOf = e => e.id==='you' ? 'computed' : (e.src || 'written');
-const shown = {live:true, computed:true, measured:true, inferred:true, written:true};
+const shown = {live:true, computed:true, measured:true, inferred:true, witnessed:true, written:true};
 const visible = e => shown[srcOf(e)];
 
 const RAD = Math.PI/180;
@@ -1200,7 +1271,7 @@ function skyAt(ms){
   const moon=ecl(ml,mb); moon.km=385001-20905*Math.cos(M)-3699*Math.cos(2*D2-M)-2956*Math.cos(2*D2);
   moon.alt-=Math.asin(6378/moon.km)/RAD*Math.cos(moon.alt*RAD);
   moon.lit=(1-Math.cos(rev(ml-sl)*RAD))/2; moon.waxing=rev(ml-sl)<180;
-  return {sun,moon,altaz};
+  return {sun,moon,altaz,elong:rev(ml-sl),sunLon:rev(sl)};
 }
 const COMPASS=['north','north-northeast','northeast','east-northeast','east','east-southeast','southeast','south-southeast','south','south-southwest','southwest','west-southwest','west','west-northwest','northwest','north-northwest'];
 const windName = b => COMPASS[Math.round(rev(b)/22.5)%16];
@@ -1286,16 +1357,17 @@ async function readBirds(o){
   const f=await jget('https://api.gbif.org/v1/occurrence/search?classKey=212&month='+m+'&decimalLatitude='+(la-.2).toFixed(1)+','+(la+.2).toFixed(1)+'&decimalLongitude='+(lo-.25).toFixed(2)+','+(lo+.25).toFixed(2)+'&limit=0&facet=speciesKey&facetLimit=14');
   const c=((f.facets||[])[0]||{}).counts||[]; if(!c.length||f.count<50) throw new Error('few records');
   const list=await Promise.all(c.map(async x=>{ const s=await jget('https://api.gbif.org/v1/species/'+x.name); return [s.vernacularName||s.canonicalName,x.count]; }));
-  BIRDS={key,month:m,total:f.count,list}; store('at-birds',BIRDS);
+  BIRDS={key,month:m,total:f.count,list}; store('at-birds',BIRDS); laySeen();
 }
 function spawnEphemeron(ny){
   const r=Math.random(), base={id:'eph'+Math.random().toString(36).slice(2,8),kind:'ephemeral',src:'inferred',born:ny,died:null,tau:1};
   let e=null;
   if(sunAlt>-4 && r<.6){
-    let n=Math.random()*BIRDS.list.reduce((a,b)=>a+b[1],0), b=BIRDS.list[0];
-    for(b of BIRDS.list){ n-=b[1]; if(n<=0) break; }
+    const od=odds(); let n=Math.random()*od.reduce((a,b)=>a+b[1],0), pick=od[0];
+    for(pick of od){ n-=pick[1]; if(n<=0) break; }
+    const b=BIRDS.list.find(x=>x[0]===pick[0])||[pick[0],0], mine=SEEN.filter(s=>s.n===pick[0]).length;
     e={...base,name:b[0],bird:true,bearing:Math.random()*360,dist:20+Math.random()*380,spread:6,_life:70,
-      note:'A likelihood, not a sighting. '+b[1]+' of the '+BIRDS.total.toLocaleString()+' '+MONTHS[BIRDS.month-1]+' bird records around here are this one ('+(100*b[1]/BIRDS.total).toFixed(0)+'%). The moment and direction are made up. Records count what people report, so bold birds run high. GBIF.'};
+      note:'A likelihood, not a sighting. '+b[1]+' of the '+BIRDS.total.toLocaleString()+' '+MONTHS[BIRDS.month-1]+' bird records around here are this one ('+(100*b[1]/BIRDS.total).toFixed(0)+'%). The moment and direction are made up. Records count what people report, so bold birds run high. GBIF.'+(mine?' You have recorded it '+mine+(mine===1?' time':' times')+', which raises its odds here.':'')};
   } else if(wind && r<.8){
     e={...base,name:'A gust',bearing:rev(wind.from+(Math.random()-.5)*40),dist:60,spread:30,_life:40,
       note:'The direction is real: '+Math.round(wind.wind)+' mph from the '+windName(wind.from)+' at the last station reading. The moment is made up.'};
@@ -1346,15 +1418,15 @@ document.getElementById('tree-btn').addEventListener('click',()=>{
 
 /* ---------- right now ---------- */
 function look(id){
-  const e=ENTITIES.find(x=>x.id===id); if(!e) return; S.selected=id;
-  if(!S.liveHeading&&e.spread<300){ S.heading=e.bearing; document.getElementById('head').value=Math.round(e.bearing); document.getElementById('head-val').textContent=String(Math.round(e.bearing)).padStart(3,'0')+'\u00B0'; }
+  const e=field().find(x=>x.id===id); if(!e) return; S.selected=id;
+  if(!S.liveHeading&&e.spread<200){ S.heading=e.bearing; document.getElementById('head').value=Math.round(e.bearing); document.getElementById('head-val').textContent=String(Math.round(e.bearing)).padStart(3,'0')+'\u00B0'; }
   updateReadout();
 }
 let nowSig='';
 function layNow(){
   const ny=nowYear(), ul=document.getElementById('now-list');
-  const l=ENTITIES.filter(e=>e.auto&&(srcOf(e)==='live'||srcOf(e)==='computed')&&visible(e)&&(ny-e.born)>0).sort((a,b)=>b.born-a.born);
-  const rows=l.map(e=>[e.id,e.name,fmtAge((ny-e.born)*SPY)+' old \u00B7 '+(e.spread>=300?'all around':windName(e.bearing))+(e.dist>=1000?', '+Math.round(e.dist/1609.34)+' mi':'')]);
+  const co=S.face==='coming', l=co?FUTURE.filter(e=>visible(e)&&e.due>ny).sort((a,b)=>a.due-b.due):ENTITIES.filter(e=>e.auto&&(srcOf(e)==='live'||srcOf(e)==='computed')&&visible(e)&&(ny-e.born)>0).sort((a,b)=>b.born-a.born);
+  const rows=l.map(e=>[e.id,e.name,(co?(e.dueBand?'any time from now on':'in '+fmtAge((e.due-ny)*SPY)):fmtAge((ny-e.born)*SPY)+' old')+(co&&e.spread>=200?'':' \u00B7 '+(e.spread>=300?'all around':windName(e.bearing)))+(e.dist>=1000?', '+Math.round(e.dist/1609.34)+' mi':'')]);
   const sig=JSON.stringify(rows); if(sig===nowSig) return; nowSig=sig;
   ul.innerHTML=''; rows.forEach(r=>{ const li=document.createElement('li'), b=document.createElement('b'), s=document.createElement('span'); li.dataset.id=r[0]; b.textContent=r[1]; s.textContent=r[2]; li.append(b,s); li.onclick=()=>look(r[0]); ul.append(li); });
 }
@@ -1362,16 +1434,16 @@ let reading=false, readAt=null;
 async function readAll(){
   if(reading) return; reading=true;
   const st=document.getElementById('now-status'), o=here(); st.textContent='Reading the instruments\u2026';
-  const jobs=[['weather',readAir(o)],['earthquakes',readQuakes(o)],['solar wind',readWind()],['birds',readBirds(o)]];
+  const jobs=[['weather',readAir(o)],['earthquakes',readQuakes(o)],['solar wind',readWind()],['birds',readBirds(o)],['earthquake rate',readRate(o)]];
   const res=await Promise.allSettled(jobs.map(j=>j[1])), bad=jobs.filter((j,i)=>res[i].status==='rejected').map(j=>j[0]);
   readAt={lat:o.lat,lon:o.lon,t:Date.now()}; reading=false; recountDegrees(); syncBox(); layNow();
-  st.textContent=bad.length===4?'No connection. Showing the last saved readings at their true age.':'Read at '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+(bad.length?'. Could not reach: '+bad.join(', ')+'.':'.');
+  st.textContent=bad.length===5?'No connection. Showing the last saved readings at their true age.':'Read at '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+(bad.length?'. Could not reach: '+bad.join(', ')+'.':'.');
 }
 document.getElementById('now-btn').addEventListener('click',readAll);
 document.getElementById('src-row').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
   const k=b.dataset.src; shown[k]=!shown[k]; b.setAttribute('aria-pressed',String(shown[k])); layNow(); });
 function moved(){                                    // after a GPS fix: true bearings again, new readings if far away
-  ENTITIES.forEach(place); skyClock=0;
+  ENTITIES.forEach(place); skyClock=0; comingClock=0;
   const o=here(); if(readAt && Math.hypot(o.lat-readAt.lat,(o.lon-readAt.lon)*Math.cos(o.lat*RAD))>.05) readAll();
 }
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&readAt&&Date.now()-readAt.t>10*60e3) readAll(); });
@@ -1379,12 +1451,168 @@ setInterval(()=>{ if(!document.hidden) readAll(); }, 15*60e3);
 setInterval(()=>{ layNow(); if(S.selected) updateReadout(); }, 1000);
 
 function layAuto(){
-  layRecords(); laySky(); layTrees();
+  layRecords(); laySky(); layTrees(); laySeen();
   const a=recall('at-air'), q=recall('at-quakes'), w=recall('at-wind'), b=recall('at-birds');
   if(a&&a.geo&&Date.now()-a.at<864e5) layAir(a); if(Array.isArray(q)) layQuakes(q); if(w) layWind(w);
   if(b&&b.list&&b.month===new Date().getMonth()+1) BIRDS=b;
   recountDegrees();
 }
+
+const ECL=[16,38,115.5,'12 August 2045, mid-morning, high in the east-southeast. Rosita is inside the path of totality: by my calculation about four and three-quarter minutes of darkness. Elsewhere it may be only partial.'];
+/* ============================ WHAT IS COMING ============================ */
+
+let FUTURE=[], comingClock=0;
+const ageOf = (e,ny) => (e.due!=null ? e.due-ny : ny-e.born)*SPY;
+const field = () => S.face==='coming' ? FUTURE : ENTITIES.concat(ephemera);
+const isRing = e => e.id==='you' || (e.spread>=200 && e.lag==null);
+const MILE = ['Alpha Centauri',4.37];
+function lightOut(years){                      // how far light from that year has travelled, and what it has gone past
+  if(!(years>=1)||years>1e9) return '';
+  const past=[MILE].concat(STARS.map(s=>[s[0],s[3]])).filter(s=>s[1]<=years).sort((a,b)=>b[1]-a[1])[0];
+  return (years<1e6?Math.floor(years).toLocaleString():(years/1e6).toFixed(1)+' million')+' light-years out'+(past?', farther than '+past[0]:'');
+}
+function crossing(from,hours,step,f){          // first moment f turns from below to above zero
+  let a=from, fa=f(a);
+  for(let b=a+step;b<=from+hours*3600e3;b+=step){ const fb=f(b);
+    if(fa<0&&fb>=0){ let lo=b-step,hi=b; for(let i=0;i<24;i++){ const m=(lo+hi)/2; if(f(m)<0) lo=m; else hi=m; } return hi; } fa=fb; }
+  return null;
+}
+const wrap = d => { d=rev(d); return d>180?d-360:d; };
+function layComing(){
+  const ny=nowYear(), ms=msOf(ny), F=[], close=Math.abs(ms-Date.now())<100*SPY*1000;
+  const add=(id,name,at,az,note,o={})=>{ if(at) F.push({id:'to-'+id,name,kind:o.kind||'arrival',src:o.src||'computed',tag:o.tag,due:o.due||yearOf(at),at:o.due?null:at,bearing:az==null?0:az,spread:o.spread??(az==null?360:0),dist:0,tau:o.tau||60,died:null,note,...(o.band?{dueBand:o.band}:{})}); };
+  if(close && S.flow===0){
+    const H=(b,s)=>t=>s*(skyAt(t)[b].alt+0.833), S5=6*60e3;
+    const sr=crossing(ms,30,S5,H('sun',1)), ss=crossing(ms,30,S5,H('sun',-1)), mr=crossing(ms,50,S5,H('moon',1)), mt=crossing(ms,50,S5,H('moon',-1));
+    const level=' That is for a flat horizon; your hills change it by some minutes.';
+    if(sr) add('dawn','Sunrise',sr,skyAt(sr).sun.az,'It will come up in the '+windName(skyAt(sr).sun.az)+'.'+level);
+    if(ss) add('dusk','Sunset',ss,skyAt(ss).sun.az,'It will go down in the '+windName(skyAt(ss).sun.az)+'.'+level);
+    if(mr) add('mrise','Moonrise',mr,skyAt(mr).moon.az,'It will come up in the '+windName(skyAt(mr).moon.az)+'.'+level);
+    if(mt) add('mset','Moonset',mt,skyAt(mt).moon.az,'It will go down in the '+windName(skyAt(mt).moon.az)+'.'+level);
+    const D=864e5, full=crossing(ms,31*24,D/2,t=>wrap(skyAt(t).elong-180)>90||wrap(skyAt(t).elong-180)<-90?-1:wrap(skyAt(t).elong-180)), dark=crossing(ms,31*24,D/2,t=>Math.abs(wrap(skyAt(t).elong))>90?-1:wrap(skyAt(t).elong));
+    if(full) add('full','Full moon',full,null,'The whole face lit, all night long.',{tau:86400});
+    if(dark) add('dark','New moon',dark,null,'No moon in the sky. The darkest night for stars.',{tau:86400});
+    for(const [id,n,l,w] of [['spring','Spring equinox',0,'Day and night even out.'],['summer','Summer solstice',90,'The longest day. After it, the light starts back.'],['autumn','Autumn equinox',180,'Day and night even out, going the other way.'],['winter','Winter solstice',270,'The longest night. After it, the light starts back.']]){
+      const t=crossing(ms,372*24,5*D,x=>Math.abs(wrap(skyAt(x).sunLon-l))>90?-1:wrap(skyAt(x).sunLon-l)); add(id,n,t,null,w,{tau:3.15e7}); }
+  }
+  const y=Math.floor(ny), grass=ny<y+.33?y+.33:y+1.33;
+  add('grass','Green grass again',1,null,'Around the start of May. A guess from the calendar, not a forecast.',{due:grass,src:'written',tau:86400*20,kind:'season'});
+  if(QUAKERATE>0) add('quake','The next earthquake, on average',1,null,QUAKERATE+' were recorded within 155 miles in the last year, so they average one every '+(365/QUAKERATE).toFixed(1)+' days. They come in clusters and keep no schedule. This is an average wait, not a prediction.',{due:ny+365/QUAKERATE/365.2425,src:'inferred',tag:'average, not a prediction',tau:1,kind:'earthquake'});
+  if(ny<2045.62) add('eclipse','Total eclipse of the sun',Date.UTC(2045,7,12,ECL[0],ECL[1]),ECL[2],ECL[3],{tau:60,kind:'eclipse'});
+  if(ny<2061.57) add('halley','Halley\u2019s Comet',1,null,'Closest to the sun on 28 July 2061. Last here in 1986.',{due:2061.57,tau:86400*30,kind:'comet'});
+  add('vega','Vega becomes the North Star',1,null,'The Earth wobbles like a slow top. Around the year 14,000 its axis will lean toward Vega instead of Polaris.',{due:14000,tag:'published estimate',tau:3.15e9,kind:'sky'});
+  add('betel','Betelgeuse explodes',1,null,'Some time in the next hundred thousand years or so. It may already have happened: the news takes about 550 years to arrive.',{due:EPOCH+3e4,band:[EPOCH+100,EPOCH+1e5],tag:'published estimate',tau:3.15e7,kind:'sky'});
+  add('sea','The oceans boil away',1,null,'The sun brightens slowly. In roughly a billion years it will be too hot here for seas.',{due:EPOCH+1e9,tag:'published estimate',tau:3.15e15,kind:'earth'});
+  if(close && S.flow===0 && sunAlt<-6){ const {altaz}=skyAt(ms);
+    for(const [n,ra,de,yr] of STARS){ const p=altaz(ra*15,de); if(p.alt<8) continue;
+      F.push({id:'to-star-'+n.split(' ')[0],name:'Tonight reaches '+n,kind:'light leaving',src:'computed',due:ny+yr,duelag:yr,bearing:p.az,spread:0,dist:0,tau:3600,died:null,
+        note:'Light rising off this hill now will get to '+n+' in about '+(yr>=1e6?yr/1e6+' million':yr.toLocaleString())+' years'+(yr<1e4?', around '+Math.round(ny+yr):'')+'. Too faint for any eye to find, but it goes.'}); } }
+  FUTURE=F;
+}
+let QUAKERATE=recall('at-rate')||0;
+async function readRate(o){ const j=await jget('https://earthquake.usgs.gov/fdsnws/event/1/count?format=geojson&eventtype=earthquake&latitude='+near2(o.lat)+'&longitude='+near2(o.lon)+'&maxradiuskm=250&starttime='+new Date(Date.now()-365*864e5).toISOString().slice(0,10));
+  if(j.count>=0){ QUAKERATE=j.count; store('at-rate',j.count); comingClock=0; } }
+
+document.getElementById('face-seg').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
+  S.face=b.dataset.face; S.selected=null; if(S.face==='coming') layComing();
+  [...e.currentTarget.children].forEach(c=>c.setAttribute('aria-pressed',String(c===b)));
+  document.getElementById('face-note').textContent=S.face==='coming'?'Now the center is this moment and distance is how long until it arrives.':'The center is this moment and distance is how long it has been here.';
+  document.getElementById('now-title').textContent=S.face==='coming'?'On its way':'Right now';
+  nowSig=''; layNow(); updateReadout(); });
+
+/* ============================ I SAW IT ============================ */
+
+let SEEN=recall('at-seen'); if(!Array.isArray(SEEN)) SEEN=[];
+function odds(){                               // your sightings against the public record, counted as if it were 20 sightings
+  const sum=BIRDS.list.reduce((a,b)=>a+b[1],0), w=new Map(BIRDS.list.map(([n,c])=>[n,20*c/sum])), m=new Date().getMonth();
+  SEEN.filter(s=>new Date(s.at).getMonth()===m).forEach(s=>w.set(s.n,(w.get(s.n)||0)+1));
+  return [...w].sort((a,b)=>b[1]-a[1]);
+}
+function laySeen(){
+  drop(e=>/^seen/.test(e.id));
+  SEEN.slice(-40).forEach(s=>put({id:'seen'+s.id,name:s.n,kind:'sighting',src:'witnessed',at:s.at,born:yearOf(s.at),died:yearOf(s.at)+60/SPY,geo:s.geo||null,bearing:s.b,dist:s.geo?0:50,spread:0,tau:1,
+    note:'You saw this one, '+when(s.at)+', looking '+windName(s.b)+'.'}));
+  const chips=document.getElementById('seen-chips'); chips.innerHTML='';
+  odds().slice(0,18).forEach(([n])=>{ const b=document.createElement('button'); b.className='plain'; b.textContent=n; b.onclick=()=>saw(n); chips.append(b); });
+  const ul=document.getElementById('seen-list'); ul.innerHTML='';
+  SEEN.slice(-8).reverse().forEach(s=>{ const li=document.createElement('li'), b=document.createElement('b'), sp=document.createElement('span'), x=document.createElement('button');
+    b.textContent=s.n; sp.textContent=when(s.at)+', '+windName(s.b); x.className='plain'; x.textContent='Undo'; x.onclick=()=>{ SEEN=SEEN.filter(q=>q!==s); store('at-seen',SEEN); if(S.selected==='seen'+s.id) S.selected=null; laySeen(); updateReadout(); };
+    const d=document.createElement('div'); d.append(b,sp); li.append(d,x); ul.append(li); });
+}
+function saw(n){ n=n.trim().slice(0,40); if(!n) return;
+  const s={id:Date.now().toString(36),n,at:Date.now(),b:Math.round(S.heading)}; if(fix) s.geo=[+fix.lat.toFixed(5),+fix.lon.toFixed(5)];
+  SEEN.push(s); store('at-seen',SEEN); laySeen(); syncBox();
+  document.getElementById('seen-status').textContent=n+' recorded, looking '+windName(s.b)+'. '+SEEN.length+(SEEN.length===1?' sighting':' sightings')+' so far.'; }
+document.getElementById('seen-btn').addEventListener('click',()=>{ const i=document.getElementById('seen-other'); saw(i.value); i.value=''; });
+document.getElementById('seen-copy').addEventListener('click',async()=>{ const st=document.getElementById('seen-status');
+  try{ await navigator.clipboard.writeText(JSON.stringify({sightings:SEEN,trees:TREES},null,1)); st.textContent='Copied. Paste it into a note to keep it safe, or to me.'; }catch(e){ st.textContent='This browser would not copy.'; } });
+
+/* ============================ MEASURED AFFINITY ============================
+   A = years both existed / years either existed. One meaning of affinity, to be tested, not the meaning. */
+
+function shared(a,b,ny){
+  const ea=a.died==null?ny:Math.min(a.died,ny), eb=b.died==null?ny:Math.min(b.died,ny);
+  const both=Math.min(ea,eb)-Math.max(a.born,b.born), either=Math.max(ea,eb)-Math.min(a.born,b.born);
+  return both>0&&either>0 ? both/either : 0;
+}
+const lasting = (e,ny) => e.lag==null && e.kind!=='ephemeral' && e.src!=='live' && e.src!=='witnessed' && e.born<ny && ((e.died==null?ny:Math.min(e.died,ny))-e.born)>=0.5;
+let MEAS=[], measClock=0;
+function measure(ny){
+  const L=ENTITIES.filter(e=>visible(e)&&lasting(e,ny)), pairs=[], top={};
+  for(let i=0;i<L.length;i++) for(let j=i+1;j<L.length;j++){ const A=shared(L[i],L[j],ny); if(A>.02) pairs.push([L[i].id,L[j].id,A]); }
+  pairs.sort((a,b)=>b[2]-a[2]);
+  MEAS=pairs.filter(([a,b])=>{ if((top[a]||0)>=3&&(top[b]||0)>=3) return false; top[a]=(top[a]||0)+1; top[b]=(top[b]||0)+1; return true; });
+}
+function compare(){                            // do our hand-drawn lines follow shared time? chance is 50%
+  const ny=yearOf(Date.now()), L=ENTITIES.filter(e=>!e.auto&&lasting(e,ny)), hand=new Set(EDGES.map(([a,b])=>[a,b].sort().join('|'))), h=[], o=[]; let none=0;
+  for(let i=0;i<L.length;i++) for(let j=i+1;j<L.length;j++){ const A=shared(L[i],L[j],ny), k=hand.has([L[i].id,L[j].id].sort().join('|')); (k?h:o).push(A); if(k&&!A) none++; }
+  let win=0; for(const x of h) for(const y of o) win+=x>y?1:x===y?.5:0;
+  return {n:h.length,none,p:h.length&&o.length?win/(h.length*o.length):.5};
+}
+let foldAmt=0;
+const RELS=['hand','shared','off'];
+document.getElementById('edges-btn').addEventListener('click',e=>{
+  S.rel=RELS[(RELS.indexOf(S.rel)+1)%3]; S.edges=S.rel!=='off'; measClock=0;
+  e.target.setAttribute('aria-pressed',String(S.edges)); e.target.textContent='Lines: '+{hand:'drawn by hand',shared:'measured shared time',off:'hidden'}[S.rel];
+  document.getElementById('fold-btn').hidden=S.rel!=='shared'; const st=document.getElementById('rel-status');
+  if(S.rel==='shared'){ const c=compare(); st.textContent='A = years both existed, divided by years either existed. Pick a hand-drawn pair and an undrawn pair at random: the hand-drawn one shares more time '+Math.round(c.p*100)+'% of the time (chance is 50%). '+c.none+' of our '+c.n+' hand-drawn lines join things that never existed together. Those are causes, not company.'; }
+  else st.textContent='';
+});
+document.getElementById('fold-btn').addEventListener('click',e=>{ S.fold=!S.fold; e.target.setAttribute('aria-pressed',String(S.fold)); e.target.textContent='Fold: '+(S.fold?'on. Tap a thing.':'off'); });
+
+/* ============================ LISTEN ============================ */
+
+let AC=null, bus=null, sweep=null, sweepLast=0, drones=[];
+const pitch = f => 1050*Math.pow(2,-4.4*clamp01(f));       // new things high, old things low
+function voice(e,f,when0){
+  const a=(e.bearing-S.heading)*RAD, hz=pitch(f), long=.35+1.9*clamp01(Math.log10(Math.max(e.tau,1))/15), g=AC.createGain(), p=AC.createPanner();
+  p.panningModel='HRTF'; p.distanceModel='linear'; p.rolloffFactor=0;
+  p.positionX.value=Math.sin(a)*2; p.positionZ.value=-Math.cos(a)*2; p.positionY.value=0;
+  const loud=.20*(srcOf(e)==='inferred'?.5:1)*(1.3-.7*clamp01(f))*(isFinite(e.dist)?1.2-.5*clamp01(Math.log10(Math.max(e.dist,1))/5):1);
+  g.gain.setValueAtTime(0,when0); g.gain.linearRampToValueAtTime(loud,when0+.012); g.gain.exponentialRampToValueAtTime(.0004,when0+long);
+  [[1,1],[2.004,.32],[3.01,.12]].forEach(([m,v])=>{ const o=AC.createOscillator(), q=AC.createGain(); o.frequency.value=hz*m; q.gain.value=v; o.connect(q).connect(g); o.start(when0); o.stop(when0+long+.05); });
+  g.connect(p).connect(bus);
+}
+function setDrones(ny){                        // what surrounds you is a held note, not a dot
+  drones.forEach(d=>{ d.g.gain.setTargetAtTime(0,AC.currentTime,.4); d.o.stop(AC.currentTime+2); }); drones=[];
+  if(sweep==null) return;
+  field().filter(e=>visible(e)&&isRing(e)&&e.kind!=='ephemeral').forEach(e=>{ const f=radiusFor(ageOf(e,ny)); if(!(f>0&&f<=1.02)) return;
+    const o=AC.createOscillator(), g=AC.createGain(); o.frequency.value=pitch(f); g.gain.value=0; g.gain.setTargetAtTime(.022,AC.currentTime,1.2); o.connect(g).connect(bus); o.start(); drones.push({o,g}); });
+}
+function sweepOn(t,ny){
+  if(sweep==null) return; const dt=Math.min((t-sweepLast)/1000,.2), was=sweep; sweepLast=t; sweep+=dt*360/14;
+  for(const e of field()){ if(!visible(e)||isRing(e)||e.kind==='ephemeral'&&!e.bird) continue; const f=radiusFor(ageOf(e,ny)); if(!(f>0&&f<=1.03)) continue;
+    const d=rev(e.bearing-was); if(d>0&&d<=sweep-was) voice(e,f,AC.currentTime+.01); }
+  if(sweep>=360){ sweep-=360; setDrones(ny); }
+}
+document.getElementById('hear-btn').addEventListener('click',async e=>{
+  const b=e.target;
+  if(sweep!=null){ sweep=null; setDrones(nowYear()); b.textContent='Listen'; b.setAttribute('aria-pressed','false'); return; }
+  try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(x){}
+  if(!AC){ AC=new (window.AudioContext||window.webkitAudioContext)(); const c=AC.createDynamicsCompressor(); bus=AC.createGain(); bus.gain.value=.8; bus.connect(c).connect(AC.destination); }
+  await AC.resume(); sweep=rev(S.heading); sweepLast=performance.now(); setDrones(nowYear()); b.textContent='Stop listening'; b.setAttribute('aria-pressed','true');
+});
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&AC&&sweep!=null) AC.resume(); });
 
 /* ============================ GO ============================ */
 layAuto(); syncBox(); readAll();
