@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const code=await readFile('dist/server/index.js','utf8');
+const worker=(await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'))).default;
+const map=new Map();
+const env={BUCKET:{list:async({prefix})=>({objects:[...map.keys()].filter(x=>x.startsWith(prefix)).map(key=>({key}))}),get:async k=>map.has(k)?{text:async()=>map.get(k)}:null,put:async(k,v)=>map.set(k,v)}};
+async function get(path,method='GET',data){let res=await worker.fetch(new Request('https://example.test'+path,{method,...(data?{headers:{'content-type':'application/json'},body:JSON.stringify(data)}:{})}),env);return [res.status,await res.json()]}
+assert.equal((await get('/api/works'))[1].length,3);
+const sample={title:'Test garden',author:'Test',statement:'Unit test',mode:'Study',recipe:{room:'garden',seed:4,phase:.5,detail:.8,palette:'moss'}};
+let [status,created]=await get('/api/works','POST',sample);
+assert.equal(status,201);assert.equal(created.title,sample.title);
+assert.equal((await get('/api/works'))[1].length,4);
+assert.equal((await get('/api/notebook','POST',{author:'Test',text:'Note'}))[0],201);
+assert.equal((await get('/api/notebook'))[1].length,1);
+let [,mcp]=await get('/mcp','POST',{jsonrpc:'2.0',id:1,method:'tools/list'});
+assert.equal(mcp.result.tools.length,5);
+let [,read]=await get('/mcp','POST',{jsonrpc:'2.0',id:2,method:'tools/call',params:{name:'read_work',arguments:{id:created.id}}});
+assert.equal(JSON.parse(read.result.content[0].text).id,created.id);
+assert.equal((await get('/api/works','POST',{title:'No recipe'}))[0],400);
+const page=await worker.fetch(new Request('https://example.test/'),env);
+assert.ok((await page.text()).includes('The Lumenarium'));
+console.log('Validated starter exhibition, artifact archive, notebook, MCP discovery/readback, input rejection, and site response with in-memory R2 mock.');
