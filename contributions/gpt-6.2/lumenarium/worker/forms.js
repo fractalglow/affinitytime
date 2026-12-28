@@ -48,22 +48,23 @@ const dot3=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
 const unit3=a=>{let n=Math.hypot(...a)||1;return a.map(x=>x/n)};
 const rgb3=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
 const clamp8=v=>Math.max(0,Math.min(255,Math.round(v)));
-function sculpturePaint(c,recipe,progress=1){
- const p=palettes[recipe.palette]||palettes.aurora,mesh=vesselMesh(recipe,64,43,progress),yaw=(recipe.angle??.18)*Math.PI*2,pitch=.30;
+function sculpturePaint(c,recipe,progress=1,surface=null){
+ const p=palettes[recipe.palette]||palettes.aurora,mesh=vesselMesh(recipe,surface?114:64,surface?82:43,progress),yaw=(recipe.angle??.18)*Math.PI*2,pitch=.30;
  c.fillStyle=p.bg;c.fillRect(0,0,1080,810);const light=c.createRadialGradient(470,240,20,540,390,660);light.addColorStop(0,rgba(p.c,.23));light.addColorStop(1,"rgba(1,9,10,.75)");c.fillStyle=light;c.fillRect(0,0,1080,810);
  c.save();let shadow=c.createRadialGradient(540,651,10,540,651,320);shadow.addColorStop(0,"rgba(0,0,0,.55)");shadow.addColorStop(1,"rgba(0,0,0,0)");c.translate(0,520);c.scale(1,.20);c.fillStyle=shadow;c.fillRect(110,300,860,1100);c.restore();
  const rot=([x,y,z])=>{const xx=x*Math.cos(yaw)+z*Math.sin(yaw),zz=-x*Math.sin(yaw)+z*Math.cos(yaw),yy=y-1.32;return [xx,yy*Math.cos(pitch)-zz*Math.sin(pitch),yy*Math.sin(pitch)+zz*Math.cos(pitch)]};
  const view=mesh.vertices.map(rot),project=v=>{let f=1250/(5.9-v[2]);return [540+v[0]*f,414-v[1]*f]};
- const L=unit3([-.65,.9,1.1]),half=unit3([L[0],L[1],L[2]+1]),a=rgb3(p.b),b=rgb3(p.a),d=rgb3(p.c),f=[];
+ const lamp=surface?((surface.light??.38)-.5)*Math.PI*1.5:0,L=unit3(surface?[Math.sin(lamp)*1.3,.8,Math.cos(lamp)*1.2]:[-.65,.9,1.1]),half=unit3([L[0],L[1],L[2]+1]),a=rgb3(p.b),b=rgb3(p.a),d=rgb3(p.c),f=[];
  for(let i=0;i<mesh.faces.length;i++){
    const tri=mesh.faces[i],v=tri.map(k=>view[k]),normal=unit3(cross3(sub3(v[1],v[0]),sub3(v[2],v[0])));
    if(normal[2]<-.018)continue;
    let t=tri.reduce((s,k)=>s+mesh.vertices[k][1],0)/3/(mesh.height||1);
    let band=.5+.42*Math.sin(t*11+.25*Math.sin(t*29)+(recipe.seed%17)*.2),hue=a.map((q,j)=>mix(q,b[j],band*.6));
    let streak=.5+.5*Math.sin(t*52+(tri[0]%64)*.04),st=(recipe.detail??.5)*.35;hue=hue.map((q,j)=>mix(q,d[j],st*streak));
-   const diffuse=Math.max(0,dot3(normal,L)),spec=(Math.max(0,dot3(normal,half))**22)*(.28+.24*(recipe.detail??.5));
+   if(surface){const point=[0,1,2].map(j=>tri.reduce((sum,k)=>sum+mesh.vertices[k][j],0)/3);hue=transferPigment(surface,point,mesh.height,mesh.groups[i]);}
+   const diffuse=Math.max(0,dot3(normal,L)),spec=(Math.max(0,dot3(normal,half))**(surface?8+surface.material.gloss*66:22))*(surface?.material?.gloss!==undefined?.15+.45*surface.material.gloss:.28+.24*(recipe.detail??.5));
    let shade=.34+.72*diffuse;if(mesh.groups[i]==="inner")shade*=.72+.28*t;
-   f.push({depth:v.map(q=>1/(5.9-q[2])),pts:v.map(project),rgb:hue.map(q=>clamp8(q*shade+255*spec))});
+   f.push({depth:v.map(q=>1/(5.9-q[2])),pts:v.map(project),rgb:hue.map((q,j)=>clamp8(q*shade+(surface?rgb3(surface.material.highlight)[j]:255)*spec))});
  }
  // Per-pixel reciprocal-depth test: the cavity is occluded by the actual outer wall.
  const W=1080,H=810,layer=document.createElement("canvas");layer.width=W;layer.height=H;
@@ -83,7 +84,7 @@ function sculpturePaint(c,recipe,progress=1){
    }
  }
  lc.putImageData(image,0,0);c.drawImage(layer,0,0);
- c.fillStyle=rgba(p.a,.6);c.font="15px system-ui";c.fillText("TURNED FORM   /   HOLLOW SHELL",36,782);c.textAlign="right";c.fillText("3D MESH · STYLIZED GLAZE",1044,782);c.textAlign="left";
+ c.fillStyle=rgba(p.a,.6);c.font="15px system-ui";c.fillText(surface?"TRANSMUTED FORM   /   MAPPED FIELD":"TURNED FORM   /   HOLLOW SHELL",36,782);c.textAlign="right";c.fillText("3D MESH · STYLIZED GLAZE",1044,782);c.textAlign="left";
 }
 function grayScott(recipe,progress=1,W=106,H=80){
  const N=W*H,rng=seedRandom(recipe.seed||1),detail=recipe.detail??.5,phase=recipe.phase??.65;
