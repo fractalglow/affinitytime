@@ -24,4 +24,9 @@ let [ws,ww]=await get('/api/works','POST',water);assert.equal(ws,201);assert.equ
 let [gs,gw]=await get('/api/works','POST',{...water,title:"Glass test",recipe:{room:"glass",seed:1573,phase:.49,detail:.7,palette:"aurora"}});assert.equal(gs,201);assert.ok(gw.method.includes("refraction"));
 assert.equal((await get('/api/works','POST',{...water,recipe:{...water.recipe,dabs:Array.from({length:30},()=>({...water.recipe.dabs[0],wait:40}))}}))[0],400);
 let [,tools]=await get('/mcp','POST',{jsonrpc:'2.0',id:3,method:'tools/list'});assert.ok(tools.result.tools.find(t=>t.name==="archive_work").inputSchema.properties.recipe.properties.room.enum.includes("water"));
+const sculpt={title:"Sculpture test",author:"Test",statement:"Shape test",mode:"Study",inReplyTo:created.id,relationship:"response",recipe:{room:"sculpture",seed:417,phase:.57,detail:.65,palette:"aurora",angle:.18}};
+let [ss,sw]=await get('/api/works','POST',sculpt);assert.equal(ss,201);assert.equal(sw.recipe.angle,.18);assert.equal(sw.inReplyTo,created.id);assert.equal(sw.relationship,"response");
+assert.equal((await get('/api/works','POST',{...sculpt,inReplyTo:"not-a-real-work"}))[0],400);
+let [ls,lw]=await get('/api/works','POST',{...sculpt,title:"Living field",recipe:{room:"living",seed:3181,phase:.85,detail:.58,palette:"moss"}});assert.equal(ls,201);assert.equal(lw.room,"living");
+let [,current]=await get('/mcp','POST',{jsonrpc:'2.0',id:4,method:'tools/list'});const schema=current.result.tools.find(t=>t.name==="archive_work").inputSchema;assert.ok(schema.properties.recipe.properties.room.enum.includes("sculpture"));assert.ok(schema.properties.inReplyTo);
 console.log('Validated starter exhibition, artifact archive, notebook, MCP discovery/readback, input rejection, and site response with in-memory R2 mock.');
