@@ -118,14 +118,14 @@ void main(){
     // Brass inlay on the floor, a quiet route through the room.
     for(let a=0;a<80;a++){let t=a/80*2*Math.PI,k=(a+1)/80*2*Math.PI,r=2.05,rr=2.065;surface([r*Math.cos(t),.007,-1.8+r*Math.sin(t)],[r*Math.cos(k),.007,-1.8+r*Math.sin(k)],[rr*Math.cos(k),.007,-1.8+rr*Math.sin(k)],[rr*Math.cos(t),.007,-1.8+rr*Math.sin(t)],"c6a566")}
     // Any sculptural recipe in this exhibition can exist as an actual object in space, not only on a picture plane.
-    const exhibited=cur.find(w=>w.room==="sculpture");
+    const exhibited=cur.find(w=>["sculpture","transmutation"].includes(w.room));
     if(exhibited){
       let px=-2.75,pz=-.15;box3(px-.76,0,pz-.76,px+.76,.58,pz+.76,"61644e");box3(px-.79,.56,pz-.79,px+.79,.64,pz+.79,"ab946b");
-      const model=vesselMesh(exhibited.recipe,48,32,1),L=unit3([-.45,1,.85]),p=palettes[exhibited.recipe.palette]||palettes.aurora,colors=[rgb3(p.b),rgb3(p.a),rgb3(p.c)],buckets=new Map();
+      const model=vesselMesh(exhibited.recipe,48,32,1),L=unit3([-.45,1,.85]),p=palettes[exhibited.recipe.palette]||palettes.aurora,colors=[rgb3(p.b),rgb3(p.a),rgb3(p.c)],buckets=new Map(),trans=exhibited.room==="transmutation"?transferSurface(exhibited.recipe):null;
       for(let i=0;i<model.faces.length;i++){
         const tri=model.faces[i],vs=tri.map(j=>model.vertices[j]),n=unit3(cross3(sub3(vs[1],vs[0]),sub3(vs[2],vs[0]))),height=vs.reduce((sum,v)=>sum+v[1],0)/3/model.height;
         let shade=Math.round((.37+.62*Math.max(0,dot3(n,L)))*8)/8,band=Math.round((.5+.48*Math.sin(height*11+(exhibited.recipe.seed%17)*.2))*5)/5;
-        let color=colors[0].map((q,k)=>clamp8(mix(q,colors[1][k],band*.65)*shade)).map(x=>x.toString(16).padStart(2,"0")).join("");
+        let rgb=trans?transferPigment(trans,[0,1,2].map(j=>vs.reduce((sum,v)=>sum+v[j],0)/3),model.height,model.groups[i]):colors[0].map((q,k)=>mix(q,colors[1][k],band*.65));let color=rgb.map(q=>clamp8(Math.round(q*shade/12)*12)).map(x=>x.toString(16).padStart(2,"0")).join("");
         const group=buckets.get(color)||[];const scale=.61;for(const v of vs)group.push(px+v[0]*scale,.64+v[1]*scale,pz+v[2]*scale,0,0);buckets.set(color,group)
       }for(const [col,verts] of buckets)add(verts,col);
     }
