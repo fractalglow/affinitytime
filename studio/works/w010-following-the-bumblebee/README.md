@@ -1,6 +1,8 @@
 # Following the Bumblebee
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w010. Mosaic: smalti, gold, marble, glass and river pebbles. Finished 2 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w010. Mosaic: smalti, gold, marble, glass and river pebbles. Finished 2 November 2026.*
 
 ![Following the Bumblebee](following-the-bumblebee.jpg)
 

@@ -1,6 +1,8 @@
 # Tiger Maple
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w077. Curly hard maple, flatsawn, 70 × 18 × 2.2 cm; oil finish. Series: Hands. Rehearsed. Finished 24 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w077. Curly hard maple, flatsawn, 70 × 18 × 2.2 cm; oil finish. Series: Hands. Rehearsed. Finished 24 November 2026.*
 
 ![Tiger Maple](tiger-maple.jpg)
 

@@ -1,6 +1,8 @@
 # First Bowl, Tenmoku
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w058. Stoneware, wheel-thrown; tenmoku glaze, reduction-fired; broken and mended with urushi and gold (kintsugi). Series: Hands. Rehearsed. Finished 21 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w058. Stoneware, wheel-thrown; tenmoku glaze, reduction-fired; broken and mended with urushi and gold (kintsugi). Series: Hands. Rehearsed. Finished 21 November 2026.*
 
 ![First Bowl, Tenmoku](first-bowl-tenmoku.jpg)
 

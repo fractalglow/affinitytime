@@ -1,6 +1,8 @@
 # Erasure: Where the Hand Is
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w033. Typewriter and black gouache on bristol board. Series: Time-Benders. Made live. Finished 7 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w033. Typewriter and black gouache on bristol board. Series: Time-Benders. Made live. Finished 7 November 2026.*
 
 ![Erasure: Where the Hand Is](erasure-where-the-hand-is.jpg)
 

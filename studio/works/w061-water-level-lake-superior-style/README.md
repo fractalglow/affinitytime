@@ -1,6 +1,8 @@
 # Water-Level, Lake Superior Style
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w061. Agate, sawn and polished (a slab 5 mm thick). Series: Hands. Rehearsed. Finished 21 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w061. Agate, sawn and polished (a slab 5 mm thick). Series: Hands. Rehearsed. Finished 21 November 2026.*
 
 ![Water-Level, Lake Superior Style](water-level-lake-superior-style.jpg)
 

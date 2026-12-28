@@ -1,6 +1,8 @@
 # What If? (Header)
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w041. Watercolour, coloured inks and gold leaf on hot-press paper. Series: The framework, measured. Made live. Finished 8 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w041. Watercolour, coloured inks and gold leaf on hot-press paper. Series: The framework, measured. Made live. Finished 8 November 2026.*
 
 ![What If? (Header)](what-if-header.jpg)
 

@@ -1,6 +1,8 @@
 # Time-Benders IV: Network
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w030. Cyanotype on cold-press paper. Series: Time-Benders. Made live. Finished 7 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w030. Cyanotype on cold-press paper. Series: Time-Benders. Made live. Finished 7 November 2026.*
 
 ![Time-Benders IV: Network](time-benders-iv-network.jpg)
 

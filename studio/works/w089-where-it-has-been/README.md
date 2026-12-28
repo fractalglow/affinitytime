@@ -1,6 +1,8 @@
 # Where It Has Been
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w089. A slime mold (Physarum polycephalum), modelled, foraging across the studio's floor plan; a film of about a minute and a half, silent, and its last moment in a dish of agar on the workshop bench. Series: Hands. Rehearsed. Finished 28 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w089. A slime mold (Physarum polycephalum), modelled, foraging across the studio's floor plan; a film of about a minute and a half, silent, and its last moment in a dish of agar on the workshop bench. Series: Hands. Rehearsed. Finished 28 November 2026.*
 
 ![Where It Has Been](where-it-has-been.jpg)
 

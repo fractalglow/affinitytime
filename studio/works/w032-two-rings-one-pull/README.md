@@ -1,6 +1,8 @@
 # Two Rings, One Pull
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w032. Marbling on size, one pull on hot-press paper. Series: New media. Made live. Finished 7 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w032. Marbling on size, one pull on hot-press paper. Series: New media. Made live. Finished 7 November 2026.*
 
 ![Two Rings, One Pull](two-rings-one-pull.jpg)
 

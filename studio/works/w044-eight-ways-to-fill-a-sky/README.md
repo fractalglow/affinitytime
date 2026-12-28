@@ -1,6 +1,8 @@
 # Eight Ways to Fill a Sky
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w044. Oil and graphite on primed linen. Series: Studies. Made live. Finished 18 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w044. Oil and graphite on primed linen. Series: Studies. Made live. Finished 18 November 2026.*
 
 ![Eight Ways to Fill a Sky](eight-ways-to-fill-a-sky.jpg)
 

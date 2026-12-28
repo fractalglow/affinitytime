@@ -1,6 +1,8 @@
 # The Dyadic Field, Two Ways
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w027. Sumi, pen, watercolour and typewriter on Japanese paper. Series: The framework, measured. Made live. Finished 5 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w027. Sumi, pen, watercolour and typewriter on Japanese paper. Series: The framework, measured. Made live. Finished 5 November 2026.*
 
 ![The Dyadic Field, Two Ways](the-dyadic-field-two-ways.jpg)
 

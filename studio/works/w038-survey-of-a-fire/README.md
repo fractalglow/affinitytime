@@ -1,6 +1,8 @@
 # Survey of a Fire
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w038. Watercolour, ink, gouache and typewriter on cold-press paper. Series: Cartography. Made live. Finished 8 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w038. Watercolour, ink, gouache and typewriter on cold-press paper. Series: Cartography. Made live. Finished 8 November 2026.*
 
 ![Survey of a Fire](survey-of-a-fire.jpg)
 

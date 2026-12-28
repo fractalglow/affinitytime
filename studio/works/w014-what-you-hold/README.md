@@ -1,6 +1,8 @@
 # What You Hold
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w014. Oil on linen. Made live. Finished 2 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w014. Oil on linen. Made live. Finished 2 November 2026.*
 
 ![What You Hold](what-you-hold.jpg)
 

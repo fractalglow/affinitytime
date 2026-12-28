@@ -1,6 +1,8 @@
 # Blue Lace Cabochon
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w067. Agate cabochon, 18 by 13 mm, cut from the Blue Lace slab. Series: Hands. Rehearsed. Finished 21 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w067. Agate cabochon, 18 by 13 mm, cut from the Blue Lace slab. Series: Hands. Rehearsed. Finished 21 November 2026.*
 
 ![Blue Lace Cabochon](blue-lace-cabochon.jpg)
 

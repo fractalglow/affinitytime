@@ -1,6 +1,8 @@
 # The Fold Holds
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w002. Soft pastel and charcoal. Finished 2 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w002. Soft pastel and charcoal. Finished 2 November 2026.*
 
 ![The Fold Holds](the-fold-holds.jpg)
 

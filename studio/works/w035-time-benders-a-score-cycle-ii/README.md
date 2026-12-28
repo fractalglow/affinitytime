@@ -1,6 +1,8 @@
 # Time-Benders: A Score, Cycle II
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w035. Ink, graphite, watercolour and typewriter on hot-press paper. Series: Time-Benders. Made live. Finished 7 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w035. Ink, graphite, watercolour and typewriter on hot-press paper. Series: Time-Benders. Made live. Finished 7 November 2026.*
 
 ![Time-Benders: A Score, Cycle II](time-benders-a-score-cycle-ii.jpg)
 

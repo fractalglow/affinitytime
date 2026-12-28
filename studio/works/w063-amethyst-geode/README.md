@@ -1,6 +1,8 @@
 # Amethyst Geode
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w063. Amethyst geode in a basalt crust, sawn in half and the face polished. Series: Hands. Rehearsed. Finished 21 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w063. Amethyst geode in a basalt crust, sawn in half and the face polished. Series: Hands. Rehearsed. Finished 21 November 2026.*
 
 ![Amethyst Geode](amethyst-geode.jpg)
 

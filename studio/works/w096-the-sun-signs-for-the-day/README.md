@@ -1,6 +1,8 @@
 # The Sun Signs for the Day
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w096. A cyanotype that no sun printed, modelled: one day's sun, 12 December 2026, near Rosita, Colorado, drawing its own path through a 4 mm pinhole onto paper 6 cm behind it, 15 × 10 cm. Rehearsed. Finished 13 December 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio.*
+
+*Work w096. A cyanotype that no sun printed, modelled: one day's sun, 12 December 2026, near Rosita, Colorado, drawing its own path through a 4 mm pinhole onto paper 6 cm behind it, 15 × 10 cm. Rehearsed. Finished 13 December 2026.*
 
 ![The Sun Signs for the Day](the-sun-signs-for-the-day.jpg)
 

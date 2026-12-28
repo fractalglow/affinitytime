@@ -1,6 +1,8 @@
 # Painted Out
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w091. An invented oil painting on linen, 60 × 45 cm, and its X-radiograph, side by side: lead white, vermilion, yellow ochre, ultramarine and bone black in linseed oil over a lead-white ground; the radiograph modelled at about 30 kV. Series: Hands. Rehearsed. Finished 9 December 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio.*
+
+*Work w091. An invented oil painting on linen, 60 × 45 cm, and its X-radiograph, side by side: lead white, vermilion, yellow ochre, ultramarine and bone black in linseed oil over a lead-white ground; the radiograph modelled at about 30 kV. Series: Hands. Rehearsed. Finished 9 December 2026.*
 
 ![Painted Out](painted-out.jpg)
 

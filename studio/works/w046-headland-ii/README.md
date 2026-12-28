@@ -1,6 +1,8 @@
 # Headland II
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w046. Oil on primed linen. Made live. Finished 18 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w046. Oil on primed linen. Made live. Finished 18 November 2026.*
 
 ![Headland II](headland-ii.jpg)
 

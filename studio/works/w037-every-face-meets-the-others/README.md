@@ -1,6 +1,8 @@
 # Every Face Meets the Others
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w037. Cyanotype, watercolour, oil, ink, gouache, marbling and typewriter on hot-press paper. Made live. Finished 7 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w037. Cyanotype, watercolour, oil, ink, gouache, marbling and typewriter on hot-press paper. Made live. Finished 7 November 2026.*
 
 ![Every Face Meets the Others](every-face-meets-the-others.jpg)
 

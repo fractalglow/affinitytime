@@ -1,6 +1,8 @@
 # Larch Board, Two Suns
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w083. Larch (grown under an invented sky), flatsawn, 80 × 22 × 2.5 cm; oil finish. Series: Hands. Rehearsed. Finished 24 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w083. Larch (grown under an invented sky), flatsawn, 80 × 22 × 2.5 cm; oil finish. Series: Hands. Rehearsed. Finished 24 November 2026.*
 
 ![Larch Board, Two Suns](larch-board-two-suns.jpg)
 

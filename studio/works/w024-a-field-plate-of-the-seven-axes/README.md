@@ -1,6 +1,8 @@
 # A Field Plate of the Seven Axes
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w024. Watercolour, typewriter and pencil on cold-press paper. Series: The framework, measured. Made live. Finished 5 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w024. Watercolour, typewriter and pencil on cold-press paper. Series: The framework, measured. Made live. Finished 5 November 2026.*
 
 ![A Field Plate of the Seven Axes](a-field-plate-of-the-seven-axes.jpg)
 

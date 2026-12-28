@@ -1,6 +1,8 @@
 # Larch Under Two Suns
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w082. Larch (grown under an invented sky), a round cut across the trunk, 36 cm across with bark, sanded and oiled. Series: Hands. Rehearsed. Finished 24 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w082. Larch (grown under an invented sky), a round cut across the trunk, 36 cm across with bark, sanded and oiled. Series: Hands. Rehearsed. Finished 24 November 2026.*
 
 ![Larch Under Two Suns](larch-under-two-suns.jpg)
 

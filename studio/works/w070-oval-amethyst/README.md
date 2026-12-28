@@ -1,6 +1,8 @@
 # Oval Amethyst
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w070. Amethyst, oval brilliant cut, 10.8 by 8 mm, about 2 carats. Series: Hands. Rehearsed. Finished 21 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w070. Amethyst, oval brilliant cut, 10.8 by 8 mm, about 2 carats. Series: Hands. Rehearsed. Finished 21 November 2026.*
 
 ![Oval Amethyst](oval-amethyst.jpg)
 

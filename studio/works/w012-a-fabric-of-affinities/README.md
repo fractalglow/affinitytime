@@ -1,6 +1,8 @@
 # A Fabric of Affinities
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w012. Watercolour and typewriter, coloured ribbons. Finished 2 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w012. Watercolour and typewriter, coloured ribbons. Finished 2 November 2026.*
 
 ![A Fabric of Affinities](a-fabric-of-affinities.jpg)
 

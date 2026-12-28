@@ -1,6 +1,8 @@
 # Heartwood
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w085. A time piece, about three and a half minutes, with sound: the larch of The Last Ring rotting from its newest year inward, and a life read backwards. Series: Hands. Rehearsed. Finished 25 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w085. A time piece, about three and a half minutes, with sound: the larch of The Last Ring rotting from its newest year inward, and a life read backwards. Series: Hands. Rehearsed. Finished 25 November 2026.*
 
 ![Heartwood](heartwood.jpg)
 

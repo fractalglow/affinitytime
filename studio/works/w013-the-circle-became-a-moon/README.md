@@ -1,6 +1,8 @@
 # The Circle Became a Moon
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w013. Sumi ink, watercolour and coloured ink on Japanese paper, two hands. Made live. Finished 2 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w013. Sumi ink, watercolour and coloured ink on Japanese paper, two hands. Made live. Finished 2 November 2026.*
 
 ![The Circle Became a Moon](the-circle-became-a-moon.jpg)
 

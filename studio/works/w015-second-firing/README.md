@@ -1,6 +1,8 @@
 # Second Firing
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w015. Watercolour and acrylic on cold-press paper. Made live. Finished 3 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w015. Watercolour and acrylic on cold-press paper. Made live. Finished 3 November 2026.*
 
 ![Second Firing](second-firing.jpg)
 

@@ -1,6 +1,8 @@
 # Turkish Twist
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w074. Pattern-welded steel (15N20 and 1084): 7 layers folded to 28, three bars twisted and welded, forged flat, flat ground, etched; walnut scales, brass bolster and pins. Series: Hands. Rehearsed. Finished 23 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w074. Pattern-welded steel (15N20 and 1084): 7 layers folded to 28, three bars twisted and welded, forged flat, flat ground, etched; walnut scales, brass bolster and pins. Series: Hands. Rehearsed. Finished 23 November 2026.*
 
 ![Turkish Twist](turkish-twist.jpg)
 

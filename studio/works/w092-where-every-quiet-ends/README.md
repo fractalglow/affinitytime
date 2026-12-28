@@ -1,6 +1,8 @@
 # Where Every Quiet Ends
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w092. A harmonograph drawing, modelled: blue-black ink on cream cartridge paper, 30 × 30 cm, drawn by two pendulums tuned 21 cents apart over about fourteen minutes. Series: Hands. Rehearsed. Finished 10 December 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio.*
+
+*Work w092. A harmonograph drawing, modelled: blue-black ink on cream cartridge paper, 30 × 30 cm, drawn by two pendulums tuned 21 cents apart over about fourteen minutes. Series: Hands. Rehearsed. Finished 10 December 2026.*
 
 ![Where Every Quiet Ends](where-every-quiet-ends.jpg)
 

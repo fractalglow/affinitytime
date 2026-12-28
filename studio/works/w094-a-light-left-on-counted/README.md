@@ -1,6 +1,8 @@
 # A Light Left On, Counted
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w094. A night photograph that no camera took, modelled: one lit window across a snowy field in fog, 48 m off; 30 s at f/5.6 through a 50 mm lens, counted photon by photon (about 100 billion). Series: Hands. Rehearsed. Finished 11 December 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio.*
+
+*Work w094. A night photograph that no camera took, modelled: one lit window across a snowy field in fog, 48 m off; 30 s at f/5.6 through a 50 mm lens, counted photon by photon (about 100 billion). Series: Hands. Rehearsed. Finished 11 December 2026.*
 
 ![A Light Left On, Counted](a-light-left-on-counted.jpg)
 

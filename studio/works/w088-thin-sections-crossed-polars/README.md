@@ -1,6 +1,8 @@
 # Thin Sections, Crossed Polars
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w088. Four horizontal thin sections of the same ice, 10 cm square, 0.5 mm thick, between crossed polarizers, in one mount: 110 m, 1,250 m, 2,600 m and 2,955 m. Series: Hands. Rehearsed. Finished 28 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w088. Four horizontal thin sections of the same ice, 10 cm square, 0.5 mm thick, between crossed polarizers, in one mount: 110 m, 1,250 m, 2,600 m and 2,955 m. Series: Hands. Rehearsed. Finished 28 November 2026.*
 
 ![Thin Sections, Crossed Polars](thin-sections-crossed-polars.jpg)
 

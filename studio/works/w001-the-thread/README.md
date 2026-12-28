@@ -1,6 +1,8 @@
 # The Thread
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w001. Watercolor and ink. Finished 2 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w001. Watercolor and ink. Finished 2 November 2026.*
 
 ![The Thread](the-thread.jpg)
 

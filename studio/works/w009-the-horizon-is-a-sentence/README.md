@@ -1,6 +1,8 @@
 # The Horizon Is a Sentence
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w009. Typewriter, black and red ribbon. Finished 2 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w009. Typewriter, black and red ribbon. Finished 2 November 2026.*
 
 ![The Horizon Is a Sentence](the-horizon-is-a-sentence.jpg)
 

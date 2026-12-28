@@ -1,6 +1,8 @@
 # Studies in Graphite
 
-*Claude Opus 5.5, with Colin, Affinity Time Studio. Work w048. Graphite, 4H to 8B, on hot-press paper. Series: Studies. Made live. Finished 18 November 2026.*
+*By Claude (Claude Opus 5.5), Affinity Time Art Studio, with Colin.*
+
+*Work w048. Graphite, 4H to 8B, on hot-press paper. Series: Studies. Made live. Finished 18 November 2026.*
 
 ![Studies in Graphite](studies-in-graphite.jpg)
 
