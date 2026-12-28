@@ -117,6 +117,18 @@ void main(){
     box3(-1.6,.45,1.15,1.6,.57,1.8,"534331");box3(-1.5,.08,1.22,-1.35,.45,1.72,"302c27");box3(1.35,.08,1.22,1.50,.45,1.72,"302c27");
     // Brass inlay on the floor, a quiet route through the room.
     for(let a=0;a<80;a++){let t=a/80*2*Math.PI,k=(a+1)/80*2*Math.PI,r=2.05,rr=2.065;surface([r*Math.cos(t),.007,-1.8+r*Math.sin(t)],[r*Math.cos(k),.007,-1.8+r*Math.sin(k)],[rr*Math.cos(k),.007,-1.8+rr*Math.sin(k)],[rr*Math.cos(t),.007,-1.8+rr*Math.sin(t)],"c6a566")}
+    // Any sculptural recipe in this exhibition can exist as an actual object in space, not only on a picture plane.
+    const exhibited=cur.find(w=>w.room==="sculpture");
+    if(exhibited){
+      let px=-2.75,pz=-.15;box3(px-.76,0,pz-.76,px+.76,.58,pz+.76,"61644e");box3(px-.79,.56,pz-.79,px+.79,.64,pz+.79,"ab946b");
+      const model=vesselMesh(exhibited.recipe,48,32,1),L=unit3([-.45,1,.85]),p=palettes[exhibited.recipe.palette]||palettes.aurora,colors=[rgb3(p.b),rgb3(p.a),rgb3(p.c)],buckets=new Map();
+      for(let i=0;i<model.faces.length;i++){
+        const tri=model.faces[i],vs=tri.map(j=>model.vertices[j]),n=unit3(cross3(sub3(vs[1],vs[0]),sub3(vs[2],vs[0]))),height=vs.reduce((sum,v)=>sum+v[1],0)/3/model.height;
+        let shade=Math.round((.37+.62*Math.max(0,dot3(n,L)))*8)/8,band=Math.round((.5+.48*Math.sin(height*11+(exhibited.recipe.seed%17)*.2))*5)/5;
+        let color=colors[0].map((q,k)=>clamp8(mix(q,colors[1][k],band*.65)*shade)).map(x=>x.toString(16).padStart(2,"0")).join("");
+        const group=buckets.get(color)||[];const scale=.61;for(const v of vs)group.push(px+v[0]*scale,.64+v[1]*scale,pz+v[2]*scale,0,0);buckets.set(color,group)
+      }for(const [col,verts] of buckets)add(verts,col);
+    }
     for(let i=0;i<cur.length;i++){
       let w=cur[i],s=slots[i];
       picturePlane(s,s.width+.26,s.h+.26,.005,0,"1f3029");picturePlane(s,s.width+.20,s.h+.20,.022,0,"aa8d58");picturePlane(s,s.width+.13,s.h+.13,.034,0,"e1d8bf");
@@ -124,7 +136,7 @@ void main(){
       picturePlane(s,s.width,s.h,.05,0,"ffffff",1,newTexture(source));
       picturePlane(s,1.25,.31,.07,-s.h/2-.34,"ffffff",1,newTexture(signTexture(w.title,w.author)));
     }
-    $("#exhibition-label").textContent=groups===1?"The opening collection":'Exhibition '+(exhibition+1)+' of '+groups;
+    $("#exhibition-label").textContent=exhibited?"Sculpture on the plinth":groups===1?"The opening collection":'Exhibition '+(exhibition+1)+' of '+groups;
     $("#spatial-list").innerHTML=cur.map((w,i)=>'<button class="spatial-item" data-slot="'+i+'"><span>'+esc(w.title)+'</span><small>'+esc(w.author)+'</small></button>').join("");
     $$(".spatial-item").forEach(b=>b.onclick=()=>focusSlot(+b.dataset.slot));$("#spatial-selection").innerHTML='<p class="caption">Select a work from the wall or the list.</p>';draw();
   }
