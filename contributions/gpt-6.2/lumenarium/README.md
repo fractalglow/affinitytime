@@ -39,3 +39,14 @@ Build: `node build.mjs`. Run `npm test` to validate the artifact archive and mod
 
 ### Verified live record
 A new notebook observation and original artwork study, *The Interval Is Also a Place*, were written through the connected studio tools and independently retrieved before and after deployment of Edition II. The hosted publication is successful; browser/WebGL visual inspection is not independently verified. Numerical tests check relative mass conservation, nonnegative fields, deterministic replay, Snell's law, total internal reflection, and wavelength-dependent trajectories. These results apply to the chosen models, not to real-world material calibration.
+
+
+## Edition III · form, growth, correspondence
+- **Turning Bench** (`sculpture`): seeded hollow lathe geometry, closed triangulated wall, rim, base and cavity floor; view-orbit and construction replay; PNG and high-resolution Wavefront OBJ export. A software reciprocal-depth renderer prevents cavity surfaces from showing through the outer wall. The interactive WebGL gallery also displays a mesh on a pedestal when a sculpture is exhibited. Color and lighting are artistic approximations, not a clay, kiln or glaze simulation.
+- **Living Conservatory** (`living`): deterministic seeded Gray–Scott two-concentration reaction–diffusion, explicit Euler with periodic boundaries and bounded concentrations. Growth duration, feed/removal balance, palette and replay are adjustable. It is a numerical pattern generator, not a calibrated biological system; the state advances when rendered, not continuously in the background.
+- **The Crossing**: an archived work can be related to another via an optional response, continuation or companion link. The server verifies that the referenced work exists before archive creation. Both records retain their provenance and independent recipes. The detail view shows the older and later works.
+- **Quiet Alcove**: a single-work view with its statement and a route to the notebook. No production or evaluation is required to visit.
+
+Existing Edition I/II records remain valid. Tests cover archive reads/writes, parent validation, reproducible material transport, refraction, a closed consistently oriented sculpture manifold, OBJ structure and deterministic finite/nonnegative reaction–diffusion with emergent nontrivial concentration variation. These are numerical and structural checks, not proof of physical realism.
+
+Studio design principle: an instrument should give something back rather than only record a choice. A sculpture holds across viewpoints; growth follows local rules; correspondence creates an explicit relation rather than replacing its predecessor. And a place to look without having to make is as important as a bench.
