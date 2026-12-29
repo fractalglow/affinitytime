@@ -1,0 +1,8 @@
+{
+  "project_id": "REPLACE_WITH_NEW_SITE_ID",
+  "d1": null,
+  "r2": "BUCKET",
+  "capabilities": [
+    "mcp"
+  ]
+}

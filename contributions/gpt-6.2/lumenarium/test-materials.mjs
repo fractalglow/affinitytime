@@ -1,0 +1,20 @@
+import assert from "node:assert/strict";
+import vm from "node:vm";
+import fs from "node:fs";
+const source=fs.readFileSync("worker/materials.js","utf8");
+const helpers=`const seedRandom=n=>()=>{n|=0;n=n+0x6D2B79F5|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296};`
+const {waterSim,waterRecipeEvents,tracePrism,refractRay,dot2}=vm.runInNewContext(helpers+source+"\n;({waterSim,waterRecipeEvents,tracePrism,refractRay,dot2})");
+let recipe={room:"water",seed:4928,phase:.73,detail:.7,palette:"moss"};
+let s=waterSim(recipe,1,56,42),m=[...s.mobile,...s.bound].reduce((a,b)=>a+b,0);
+assert.ok(Math.abs(m-s.depositedMass)/s.depositedMass<1e-5);
+assert.ok(s.water.every(v=>v>=0)&&s.mobile.every(v=>v>=0)&&s.bound.every(v=>v>=0));
+let q=waterSim(recipe,1,56,42);assert.deepEqual(s.bound,q.bound);
+let blank=waterSim({...recipe,dabs:[]},1,56,42);assert.equal(blank.depositedMass,0);
+let d=[Math.sin(.5),-Math.cos(.5)];let ref=refractRay(d,[0,1],1,1.5);
+assert.ok(Math.abs(1*Math.sin(.5)-1.5*ref.d[0])<1e-12);
+let tir=refractRay([Math.sin(1.05),-Math.cos(1.05)],[0,1],1.5,1);
+assert.equal(tir.reflected,true);assert.ok(tir.d[1]>0);
+let blue=tracePrism([-30,405],[1,0],405),red=tracePrism([-30,405],[1,0],700);
+assert.ok(blue.length>=3&&red.length>=3);assert.notDeepEqual(blue,red);
+const t=performance.now();waterSim(recipe,1);console.log("Watercolor: conserved pigment mass, nonnegative state, deterministic replay; blank sheet and dispersion/reflection checks passed.");
+console.log("Default grid simulation ms:",Math.round(performance.now()-t),"relative pigment error:",Math.abs(m-s.depositedMass)/s.depositedMass);
