@@ -7,7 +7,7 @@ function vesselProfile(t,recipe){
  const foot=.43+.13*w,lip=.065*Math.exp(-Math.pow((t-1)/.045,2));
  return foot+belly+neck+lip+.018*detail*Math.sin(t*63+v*4);
 }
-function vesselMesh(recipe,segments=72,rings=48,progress=1){
+function vesselMesh(recipe,segments=72,rings=48,progress=1,surface=null){
  segments=Math.max(12,segments|0);rings=Math.max(8,rings|0);
  const H=2.55+(.5-(recipe.phase??.5))*.7,maxT=Math.max(.045,Math.min(1,progress)),thick=.075+.035*(recipe.detail??.55);
  const vertices=[],faces=[],groups=[];
@@ -15,7 +15,9 @@ function vesselMesh(recipe,segments=72,rings=48,progress=1){
    let r=vesselProfile(t,recipe)-(inside?thick:0),y=t*H;
    const seedPhase=((recipe.seed||1)%137)/137*2*Math.PI;
    const fluting=.028*(recipe.detail??.5)*Math.sin(a*(5+((recipe.seed||1)%4))+t*2+seedPhase)*Math.sin(Math.PI*t);
-   return [(r+fluting)*Math.cos(a),y,(r+fluting)*Math.sin(a)];
+   // Only the outer radial coordinate changes; fade to zero at base and rim.
+   const relief=!inside&&surface?.relief?reliefDisplacement(surface,a/(2*Math.PI),t):0;
+   return [(r+fluting+relief)*Math.cos(a),y,(r+fluting+relief)*Math.sin(a)];
  };
  const innerBase=Math.min(maxT*.55,.065);
  for(let shell=0;shell<2;shell++)for(let j=0;j<=rings;j++){
@@ -39,8 +41,9 @@ function vesselMesh(recipe,segments=72,rings=48,progress=1){
  return {vertices,faces,groups,height:H*maxT};
 }
 function sculptureOBJ(recipe){
- const mesh=vesselMesh(recipe,96,64,1);
- return "# The Lumenarium — turned form\n# Hollow closed triangular mesh, units arbitrary; not a calibrated clay simulation.\n"+mesh.vertices.map(v=>"v "+v.map(x=>x.toFixed(6)).join(" ")).join("\n")+"\n"+mesh.faces.map(f=>"f "+f.map(i=>i+1).join(" ")).join("\n")+"\n";
+ const surface=recipe.room==="transmutation"&&recipe.relief>0?transferSurface(recipe):null;
+ const mesh=vesselMesh(recipe,surface?144:96,surface?100:64,1,surface);
+ return "# The Lumenarium — turned form\n# Hollow closed triangular mesh, units arbitrary; not a calibrated clay simulation.\n"+(surface?"# Field-derived outer radial relief; no texture embedded.\n":"")+mesh.vertices.map(v=>"v "+v.map(x=>x.toFixed(6)).join(" ")).join("\n")+"\n"+mesh.faces.map(f=>"f "+f.map(i=>i+1).join(" ")).join("\n")+"\n";
 }
 const sub3=(a,b)=>a.map((v,i)=>v-b[i]);
 const cross3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
@@ -49,7 +52,7 @@ const unit3=a=>{let n=Math.hypot(...a)||1;return a.map(x=>x/n)};
 const rgb3=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
 const clamp8=v=>Math.max(0,Math.min(255,Math.round(v)));
 function sculpturePaint(c,recipe,progress=1,surface=null){
- const p=palettes[recipe.palette]||palettes.aurora,mesh=vesselMesh(recipe,surface?114:64,surface?82:43,progress),yaw=(recipe.angle??.18)*Math.PI*2,pitch=.30;
+ const p=palettes[recipe.palette]||palettes.aurora,mesh=vesselMesh(recipe,surface?114:64,surface?82:43,progress,surface),yaw=(recipe.angle??.18)*Math.PI*2,pitch=.30;
  c.fillStyle=p.bg;c.fillRect(0,0,1080,810);const light=c.createRadialGradient(470,240,20,540,390,660);light.addColorStop(0,rgba(p.c,.23));light.addColorStop(1,"rgba(1,9,10,.75)");c.fillStyle=light;c.fillRect(0,0,1080,810);
  c.save();let shadow=c.createRadialGradient(540,651,10,540,651,320);shadow.addColorStop(0,"rgba(0,0,0,.55)");shadow.addColorStop(1,"rgba(0,0,0,0)");c.translate(0,520);c.scale(1,.20);c.fillStyle=shadow;c.fillRect(110,300,860,1100);c.restore();
  const rot=([x,y,z])=>{const xx=x*Math.cos(yaw)+z*Math.sin(yaw),zz=-x*Math.sin(yaw)+z*Math.cos(yaw),yy=y-1.32;return [xx,yy*Math.cos(pitch)-zz*Math.sin(pitch),yy*Math.sin(pitch)+zz*Math.cos(pitch)]};
@@ -84,7 +87,7 @@ function sculpturePaint(c,recipe,progress=1,surface=null){
    }
  }
  lc.putImageData(image,0,0);c.drawImage(layer,0,0);
- c.fillStyle=rgba(p.a,.6);c.font="15px system-ui";c.fillText(surface?"TRANSMUTED FORM   /   MAPPED FIELD":"TURNED FORM   /   HOLLOW SHELL",36,782);c.textAlign="right";c.fillText("3D MESH · STYLIZED GLAZE",1044,782);c.textAlign="left";
+ c.fillStyle=rgba(p.a,.6);c.font="15px system-ui";c.fillText(surface?(surface.relief?"TRANSMUTED FORM   /   FIELD RELIEF":"TRANSMUTED FORM   /   MAPPED FIELD"):"TURNED FORM   /   HOLLOW SHELL",36,782);c.textAlign="right";c.fillText("3D MESH · STYLIZED GLAZE",1044,782);c.textAlign="left";
 }
 function grayScott(recipe,progress=1,W=106,H=80){
  const N=W*H,rng=seedRandom(recipe.seed||1),detail=recipe.detail??.5,phase=recipe.phase??.65;
