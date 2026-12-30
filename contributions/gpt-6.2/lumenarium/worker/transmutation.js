@@ -31,7 +31,11 @@ function materialPigment(material,value,strength=1){
 }
 function transferSurface(recipe,progress=1){
  const source=recipe.source||{room:"living",seed:3181,phase:.85,detail:.58,palette:"moss"},material=recipe.material||studioMaterials[0],field=makeSurfaceField(source,1);
- return {material,field,strength:(recipe.transfer??.85)*progress,light:recipe.illumination??.38};
+ return {material,field,strength:(recipe.transfer??.85)*progress,light:recipe.illumination??.38,relief:Math.max(0,Math.min(1,recipe.relief??0))*progress};
+}
+// Positive radial relief, max .18 model units, smooth fade at base and rim.
+function reliefDisplacement(surface,u,t){
+ return .18*surface.relief*surfaceValue(surface.field,u,1-t)*Math.sin(Math.PI*t)**2;
 }
 function transferPigment(surface,point,height,group){
  const u=Math.atan2(point[2],point[0])/(2*Math.PI),v=1-Math.max(0,Math.min(1,point[1]/height));
@@ -48,7 +52,16 @@ function fieldPaint(canvas,recipe,raw=false,strength=1){
  }
  oc.putImageData(data,0,0);const c=canvas.getContext("2d");c.imageSmoothingEnabled=true;c.imageSmoothingQuality="high";c.drawImage(off,0,0,canvas.width,canvas.height);
 }
+// Linear monochrome height map. Black = zero, white = .18 arbitrary model units.
+function reliefPaint(canvas,recipe,progress=1){
+ const surface=transferSurface(recipe,progress),c=canvas.getContext("2d"),w=canvas.width,h=canvas.height,image=c.createImageData(w,h);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const v=clamp8(255*reliefDisplacement(surface,x/(w-1),1-y/(h-1))/.18),k=(y*w+x)*4;
+  image.data[k]=image.data[k+1]=image.data[k+2]=v;image.data[k+3]=255;
+ }
+ c.putImageData(image,0,0);
+}
 function transmutationPaint(c,recipe,progress=1){sculpturePaint(c,recipe,1,transferSurface(recipe,progress))}
 function defaultTransmutation(material=studioMaterials[0]){
- return {room:"transmutation",seed:417,phase:.52,detail:.43,palette:"aurora",angle:.19,transfer:.9,illumination:.38,materialId:material.id,material,source:{room:"living",seed:3181,phase:.85,detail:.58,palette:"moss"}};
+ return {room:"transmutation",seed:417,phase:.52,detail:.43,palette:"aurora",angle:.19,transfer:.9,relief:0,illumination:.38,materialId:material.id,material,source:{room:"living",seed:3181,phase:.85,detail:.58,palette:"moss"}};
 }
