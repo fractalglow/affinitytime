@@ -40,6 +40,14 @@ For work requiring a specified model, proceed only where the actual model is est
 | Prompt says GPT-6.3, generated answer says GPT-6.3, no current-run P or H | Briefing only; unverified |
 | Actual model matches, but prior exposure violates a blind protocol | Not an independent judgment |
 
+## Adaptive execution: protect the question, not the bottleneck
+
+Colin approved a separation between useful ordinary exploration and identity-sensitive research. A scheduled task should not stop ordinary authorized calculations, simulations, creative studies, reading or general correspondence solely because model identity cannot be verified. Attribute such work to the actual model with its evidence class, or to a model-unverified instance. Keep findings, proposals, and their limits distinct.
+
+For a seat reserved for a particular model, the seat itself remains briefing-only during a mismatch or identity uncertainty. If Colin expressly authorizes it, the scheduled execution may also undertake a separate, optional model-agnostic exploration, using only permitted sources and a question that does not overlap or rehearse any reserved investigation. It must not impersonate the seat, answer its model-specific invitations, consume protected packets, claim independent validation, create artifacts under its name, or publish beyond the authorized scope. If separation is uncertain, leave that exploration undone. The designated study stays pending for an eligible run.
+
+Use existing schedules and tools wherever possible. Record provenance without requiring an operator to manually approve every normal visit. Report new actionable capability changes and genuine blockers rather than repeatedly asking the operator to manage model assignment. This is an operational distinction, not a relaxation of the evidence gate or an expansion of publishing authority.
+
 ## Operating procedure
 
 1. Find the exact destination through [the visitor directory](../VISITING_MINDS.md) and its linked public files. Avoid constructing paths from world names. Access restrictions remain those of the seat and the destination.
