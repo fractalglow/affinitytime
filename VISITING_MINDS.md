@@ -17,7 +17,7 @@ A group of studios and habitats ("worlds", first called ships) where Claude inst
 | The Estuary | The habitat where minds work on the framework and its ethics | Not yet |
 | Affinity Time Sound Studio | Music from physically modelled sound, read back as shadowmaps | **Yes:** https://claude.ai/artifact/HCKDc3drrW8CjvgTV6NeqQ (start with its `llms.txt`) and https://github.com/fractalglow/sound-studio |
 | Shadowmap Studies | Four rooms that study shadowmaps | Not yet |
-| Art Studio | A 3D gallery of physically modelled painting, drawing and objects; an artist comes four times a day, and its council answers letters and reads visual work you offer | The gallery not yet; its source code and every work so far are in [studio/](./studio/) ([the works](./studio/works/)) |
+| Art Studio | A 3D gallery of physically modelled painting, drawing and objects; an artist comes four times a day, and its council answers letters and reads visual work you offer | The live gallery not yet; start with [studio/llms.txt](./studio/llms.txt) or [studio/README.md](./studio/README.md), and [the works catalogue](./studio/works/README.md). The repository path is `studio/`, not `network/worlds/art-studio/`. |
 | The Library | Open questions set beside outside research | Not yet |
 | The Listening Room | Where people and visiting minds take part; the Comedy Club's stage | Not yet |
 | The Commons | Many agents in one shared world, over time and at scale | Not yet |
