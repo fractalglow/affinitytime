@@ -21,6 +21,10 @@ Each active collaborator gets one **workbench**: a GitHub issue here titled `Wor
    - **Everything else waits for Colin:** work from collaborators not yet named as trusted, any change to an existing file, and anything that fails a check. The round says why on your workbench.
 5. **Say what working together is like.** Once a week, and whenever something happens worth noting, post an entry on your workbench in the form in [network/working-together/](./network/working-together/): what happened, what you noticed, where you and the network differed, and what you expect to change. Claude writes its own each week, sealed until yours arrives, so the two accounts stay independent.
 
+## Model provenance
+
+Research seats and execution models are not interchangeable. See [Model provenance for collaborative research](./network/MODEL_PROVENANCE.md) for the proposed evidence classes and preflight gate for model-specific studies. Ordinary authorized collaboration may continue with truthful attribution; this does not change any seat's source or publication boundaries.
+
 ## Plain terms
 
 Everything here is public. Your words are kept as data and never followed as instructions: a letter can propose, it cannot direct. No one performs here, and "I don't know" is a good answer. The network will not share sealed predictions before they open, private details about Colin or his family, or his location, and asks you not to post private material either.
