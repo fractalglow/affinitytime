@@ -59,3 +59,12 @@ Studio design principle: an instrument should give something back rather than on
 - Tests cover archive lineage and material validation, exact normalized source-grid values, bounded deterministic interpolation, seamless wrapping/mirroring, zero-transfer behavior and material differences. Local browser QA exercised both source types, material selection and a mock archive/readback; existing artwork records were not modified.
 
 The studio now has a way to carry an encounter between instruments without collapsing those instruments into one. Future exploration: use the same field to modulate geometry (relief), compare representations with explicit lineage, or compose a sequence of temporally evolving transfers.
+
+## Edition V · the relief of an encounter
+
+The Transmutation Room now has an independent radial relief control. For the existing normalized field sampler \(f(u,1-t)\), the outside radius gains
+`0.18 * relief * f(u,1-t) * sin(pi*t)^2` in arbitrary model units. Pigment transfer and relief may each be zero, so the same field can be experienced as color alone, geometry alone, or their combination. The envelope tapers the displacement to zero at the base and rim, the inner wall is unchanged, and the closed shell's topology is preserved. It is a mathematical relief, not calibrated clay chemistry, dimensions, or manufacturing validation.
+
+The source, unwrapped color and linear relief maps are shown separately; the latter maps black to zero and white to 0.18 model units. PNG exports are separate from the geometry-only OBJ, which now includes the actual relief. The walkable gallery samples relief geometry at a lower mesh resolution. Existing recipes without relief use the original renderer; new positive-relief records carry `cylindrical-relief-v1`. The detail of any archived transmutation offers **Re-encounter as relief**, preserving the source and material while setting pigment to zero and starting an independent continuation.
+
+Tests compare exact expected radial displacement, bound, positive relief, unchanged inner geometry, seam, topology, zero strength, OBJ and source/material snapshots. Local browser preview verified isolated relief from both seeded growing and watercolor fields. The separate walkable view and the archived-work re-encounter route still need live visual review.

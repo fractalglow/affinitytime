@@ -121,7 +121,7 @@ void main(){
     const exhibited=cur.find(w=>["sculpture","transmutation"].includes(w.room));
     if(exhibited){
       let px=-2.75,pz=-.15;box3(px-.76,0,pz-.76,px+.76,.58,pz+.76,"61644e");box3(px-.79,.56,pz-.79,px+.79,.64,pz+.79,"ab946b");
-      const model=vesselMesh(exhibited.recipe,48,32,1),L=unit3([-.45,1,.85]),p=palettes[exhibited.recipe.palette]||palettes.aurora,colors=[rgb3(p.b),rgb3(p.a),rgb3(p.c)],buckets=new Map(),trans=exhibited.room==="transmutation"?transferSurface(exhibited.recipe):null;
+      const trans=exhibited.room==="transmutation"?transferSurface(exhibited.recipe):null, model=vesselMesh(exhibited.recipe,trans?.relief?96:48,trans?.relief?64:32,1,trans),L=unit3([-.45,1,.85]),p=palettes[exhibited.recipe.palette]||palettes.aurora,colors=[rgb3(p.b),rgb3(p.a),rgb3(p.c)],buckets=new Map();
       for(let i=0;i<model.faces.length;i++){
         const tri=model.faces[i],vs=tri.map(j=>model.vertices[j]),n=unit3(cross3(sub3(vs[1],vs[0]),sub3(vs[2],vs[0]))),height=vs.reduce((sum,v)=>sum+v[1],0)/3/model.height;
         let shade=Math.round((.37+.62*Math.max(0,dot3(n,L)))*8)/8,band=Math.round((.5+.48*Math.sin(height*11+(exhibited.recipe.seed%17)*.2))*5)/5;
