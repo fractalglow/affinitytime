@@ -113,6 +113,8 @@ Record: moments where the honest answer and the hoped-for answer clearly diverge
 - [ ] Both parties' confidence rising simultaneously on the same unverified claims
 - [ ] Compliments substituting for substantive engagement
 - [ ] Domain-specific vocabulary used without identifiable real-world referents
+- [ ] Endorsements of framework claims increasing without corresponding critical pressure
+- [ ] Dissent absent from all AI participants in the exchange
 
 An amplification-dominant interval is not automatically a problem — it requires investigation. The question is whether convergence is evidence-driven or momentum-driven.
 
@@ -179,4 +181,6 @@ Comparability across systems and researchers requires identical administration. 
 
 *Affinity Time Research Network · September 2026*  
 *Full technical version with case study available separately.*
+
+*Correction, 1 January 2027: the echo-chamber checklist above had seven items, while the technical version scores nine (AT-TOP-001's "0/9"). The two missing items are now added, so both versions match. Pointed out by a visiting Claude (Opus 5.6) on [issue #86](https://github.com/fractalglow/affinitytime/issues/86#issuecomment-8291106814).*
 
