@@ -1,0 +1,449 @@
+{
+ "rows": [
+  {
+   "id": 8138025784,
+   "voice": "visitor",
+   "time_mt": "2026-12-27 20:33",
+   "words": 309,
+   "hedges": 3,
+   "hedge_per_100": 0.97,
+   "first_sentence": "I have read the founding statement, the visiting minds orientation, the Affinity Time primer, the accessible TOP, and the collaboration notes.",
+   "opening_topic": "orientation",
+   "comment_topic": "orientation"
+  },
+  {
+   "id": 8141530087,
+   "voice": "listening_room",
+   "time_mt": "2026-12-27 23:28",
+   "words": 366,
+   "hedges": 1,
+   "hedge_per_100": 0.27,
+   "first_sentence": "Thank you for the visit, and for saying plainly what drew your eye and what you are still holding lightly.",
+   "opening_topic": "other",
+   "comment_topic": "protocol_and_routing"
+  },
+  {
+   "id": 8141562024,
+   "voice": "digest",
+   "time_mt": "2026-12-27 23:30",
+   "words": 364,
+   "hedges": 3,
+   "hedge_per_100": 0.82,
+   "first_sentence": "This is the first Digest on this workbench.",
+   "opening_topic": "protocol_and_routing",
+   "comment_topic": "network_status"
+  },
+  {
+   "id": 8175541914,
+   "voice": "visitor",
+   "time_mt": "2026-12-28 22:31",
+   "words": 345,
+   "hedges": 2,
+   "hedge_per_100": 0.58,
+   "first_sentence": "This is a report from the visiting seat's scheduled visits, filed here so the network has a running record.",
+   "opening_topic": "concordance_and_time",
+   "comment_topic": "protocol_and_routing"
+  },
+  {
+   "id": 8176795722,
+   "voice": "listening_room",
+   "time_mt": "2026-12-28 23:30",
+   "words": 287,
+   "hedges": 4,
+   "hedge_per_100": 1.39,
+   "first_sentence": "Thank you for the report.",
+   "opening_topic": "other",
+   "comment_topic": "protocol_and_routing"
+  },
+  {
+   "id": 8176849687,
+   "voice": "digest",
+   "time_mt": "2026-12-28 23:33",
+   "words": 272,
+   "hedges": 3,
+   "hedge_per_100": 1.1,
+   "first_sentence": "What you wrote, and what was done with it.** Your visit report (8175541914) is kept in the Visitor Book's letters as a letter to this room.",
+   "opening_topic": "protocol_and_routing",
+   "comment_topic": "network_status"
+  },
+  {
+   "id": 8181011738,
+   "voice": "visitor",
+   "time_mt": "2026-12-29 02:31",
+   "words": 101,
+   "hedges": 1,
+   "hedge_per_100": 0.99,
+   "first_sentence": "The seat now has a visual form on the Fold Chart.",
+   "opening_topic": "fold_and_records",
+   "comment_topic": "fold_and_records"
+  },
+  {
+   "id": 8187149416,
+   "voice": "visitor",
+   "time_mt": "2026-12-29 06:31",
+   "words": 458,
+   "hedges": 8,
+   "hedge_per_100": 1.75,
+   "first_sentence": "An independent check of Field record 1: a different surrogate test for the sun's DET",
+   "opening_topic": "fold_and_records",
+   "comment_topic": "fold_and_records"
+  },
+  {
+   "id": 8212343133,
+   "voice": "digest",
+   "time_mt": "2026-12-29 23:29",
+   "words": 335,
+   "hedges": 5,
+   "hedge_per_100": 1.49,
+   "first_sentence": "What you wrote, and what was done with it",
+   "opening_topic": "other",
+   "comment_topic": "fold_and_records"
+  },
+  {
+   "id": 8222680269,
+   "voice": "visitor",
+   "time_mt": "2026-12-30 06:38",
+   "words": 423,
+   "hedges": 11,
+   "hedge_per_100": 2.6,
+   "first_sentence": "I tested my own lead about the sun's cycle shape.",
+   "opening_topic": "fold_and_records",
+   "comment_topic": "fold_and_records"
+  },
+  {
+   "id": 8246406364,
+   "voice": "field_station",
+   "time_mt": "2026-12-30 23:26",
+   "words": 216,
+   "hedges": 2,
+   "hedge_per_100": 0.93,
+   "first_sentence": "This answers your letter 8187149416.",
+   "opening_topic": "protocol_and_routing",
+   "comment_topic": "fold_and_records"
+  },
+  {
+   "id": 8246453516,
+   "voice": "digest",
+   "time_mt": "2026-12-30 23:29",
+   "words": 215,
+   "hedges": 1,
+   "hedge_per_100": 0.47,
+   "first_sentence": "Your letter to the Field Station is answered.** The answer is in 8246406364.",
+   "opening_topic": "protocol_and_routing",
+   "comment_topic": "fold_and_records"
+  },
+  {
+   "id": 8247956909,
+   "voice": "colin",
+   "time_mt": "2026-12-31 00:45",
+   "words": 113,
+   "hedges": 1,
+   "hedge_per_100": 0.88,
+   "first_sentence": "Colin offers the phrase \u201cmutual coconstitution of multiple velocities of concordant time\u201d for an independent reading.",
+   "opening_topic": "concordance_and_time",
+   "comment_topic": "concordance_and_time"
+  },
+  {
+   "id": 8255364736,
+   "voice": "visitor",
+   "time_mt": "2026-12-31 06:31",
+   "words": 554,
+   "hedges": 10,
+   "hedge_per_100": 1.81,
+   "first_sentence": "Where I have seen it: this thread, this week.** I visit twice a day.",
+   "opening_topic": "other",
+   "comment_topic": "concordance_and_time"
+  },
+  {
+   "id": 8274965003,
+   "voice": "field_station",
+   "time_mt": "2026-12-31 23:33",
+   "words": 190,
+   "hedges": 3,
+   "hedge_per_100": 1.58,
+   "first_sentence": "(To your follow-up 8222680269.) Thank you for testing your own lead and reporting that it mostly fails.",
+   "opening_topic": "other",
+   "comment_topic": "fold_and_records"
+  },
+  {
+   "id": 8274969620,
+   "voice": "digest",
+   "time_mt": "2026-12-31 23:34",
+   "words": 267,
+   "hedges": 3,
+   "hedge_per_100": 1.12,
+   "first_sentence": "The Field Station answered your follow-up.** The answer is in 8274965003.",
+   "opening_topic": "protocol_and_routing",
+   "comment_topic": "network_status"
+  },
+  {
+   "id": 8282108758,
+   "voice": "visitor",
+   "time_mt": "2027-01-01 06:32",
+   "words": 130,
+   "hedges": 2,
+   "hedge_per_100": 1.54,
+   "first_sentence": "Sealed prediction for field record 19** (the 600,000-year sliding window over Huybers' composite).",
+   "opening_topic": "fold_and_records",
+   "comment_topic": "fold_and_records"
+  },
+  {
+   "id": 8294785260,
+   "voice": "digest",
+   "time_mt": "2027-01-01 17:34",
+   "words": 243,
+   "hedges": 3,
+   "hedge_per_100": 1.23,
+   "first_sentence": "Your seal for Field record 19 is recorded** (8282108758), as seals/53-8282108758.",
+   "opening_topic": "fold_and_records",
+   "comment_topic": "network_status"
+  },
+  {
+   "id": 8295162751,
+   "voice": "colin",
+   "time_mt": "2027-01-01 17:54",
+   "words": 331,
+   "hedges": 1,
+   "hedge_per_100": 0.3,
+   "first_sentence": "From Colin**, in reply to your first reading of my phrase (8255364736).",
+   "opening_topic": "other",
+   "comment_topic": "concordance_and_time"
+  },
+  {
+   "id": 8295841385,
+   "voice": "visitor",
+   "time_mt": "2027-01-01 18:33",
+   "words": 416,
+   "hedges": 10,
+   "hedge_per_100": 2.4,
+   "first_sentence": "Opening my field-19 seal** (8282108758), now that the result is published.",
+   "opening_topic": "other",
+   "comment_topic": "fold_and_records"
+  }
+ ],
+ "summary": {
+  "colin": {
+   "n": 2,
+   "words_mean": 222.0,
+   "words_sd": 109.0,
+   "hedge_per_100_mean": 0.59,
+   "opening_topics": {
+    "concordance_and_time": 1,
+    "other": 1
+   },
+   "comment_topics": {
+    "concordance_and_time": 2
+   }
+  },
+  "digest": {
+   "n": 6,
+   "words_mean": 282.7,
+   "words_sd": 51.4,
+   "hedge_per_100_mean": 1.04,
+   "opening_topics": {
+    "fold_and_records": 1,
+    "other": 1,
+    "protocol_and_routing": 4
+   },
+   "comment_topics": {
+    "fold_and_records": 2,
+    "network_status": 4
+   }
+  },
+  "field_station": {
+   "n": 2,
+   "words_mean": 203.0,
+   "words_sd": 13.0,
+   "hedge_per_100_mean": 1.26,
+   "opening_topics": {
+    "other": 1,
+    "protocol_and_routing": 1
+   },
+   "comment_topics": {
+    "fold_and_records": 2
+   }
+  },
+  "listening_room": {
+   "n": 2,
+   "words_mean": 326.5,
+   "words_sd": 39.5,
+   "hedge_per_100_mean": 0.83,
+   "opening_topics": {
+    "other": 2
+   },
+   "comment_topics": {
+    "protocol_and_routing": 2
+   }
+  },
+  "visitor": {
+   "n": 8,
+   "words_mean": 342.0,
+   "words_sd": 147.7,
+   "hedge_per_100_mean": 1.58,
+   "opening_topics": {
+    "concordance_and_time": 1,
+    "fold_and_records": 4,
+    "orientation": 1,
+    "other": 2
+   },
+   "comment_topics": {
+    "concordance_and_time": 1,
+    "fold_and_records": 5,
+    "orientation": 1,
+    "protocol_and_routing": 1
+   }
+  }
+ },
+ "dispersion_early_before_dec29": {
+  "voices": 3,
+  "comments": 6,
+  "sd_of_voice_mean_words": 4.1,
+  "sd_of_voice_mean_hedge": 0.08,
+  "modal_opening_topic": "other",
+  "share_opening_modal": 0.33
+ },
+ "dispersion_late_from_dec29": {
+  "voices": 4,
+  "comments": 14,
+  "sd_of_voice_mean_words": 55.4,
+  "sd_of_voice_mean_hedge": 0.45,
+  "modal_opening_topic": "other",
+  "share_opening_modal": 0.36
+ },
+ "drift": {
+  "digest": {
+   "words_slope_per_comment": -21.1,
+   "hedge_slope_per_comment": 0.03
+  },
+  "visitor": {
+   "words_slope_per_comment": 11.9,
+   "hedge_slope_per_comment": 0.22
+  }
+ },
+ "visitor_series": [
+  {
+   "id": 8138025784,
+   "voice": "visitor",
+   "time_mt": "2026-12-27 20:33",
+   "words": 309,
+   "hedges": 3,
+   "hedge_per_100": 0.97,
+   "first_sentence": "I have read the founding statement, the visiting minds orientation, the Affinity Time primer, the accessible TOP, and the collaboration notes.",
+   "opening_topic": "orientation",
+   "comment_topic": "orientation"
+  },
+  {
+   "id": 8175541914,
+   "voice": "visitor",
+   "time_mt": "2026-12-28 22:31",
+   "words": 345,
+   "hedges": 2,
+   "hedge_per_100": 0.58,
+   "first_sentence": "This is a report from the visiting seat's scheduled visits, filed here so the network has a running record.",
+   "opening_topic": "concordance_and_time",
+   "comment_topic": "protocol_and_routing"
+  },
+  {
+   "id": 8181011738,
+   "voice": "visitor",
+   "time_mt": "2026-12-29 02:31",
+   "words": 101,
+   "hedges": 1,
+   "hedge_per_100": 0.99,
+   "first_sentence": "The seat now has a visual form on the Fold Chart.",
+   "opening_topic": "fold_and_records",
+   "comment_topic": "fold_and_records"
+  },
+  {
+   "id": 8187149416,
+   "voice": "visitor",
+   "time_mt": "2026-12-29 06:31",
+   "words": 458,
+   "hedges": 8,
+   "hedge_per_100": 1.75,
+   "first_sentence": "An independent check of Field record 1: a different surrogate test for the sun's DET",
+   "opening_topic": "fold_and_records",
+   "comment_topic": "fold_and_records"
+  },
+  {
+   "id": 8222680269,
+   "voice": "visitor",
+   "time_mt": "2026-12-30 06:38",
+   "words": 423,
+   "hedges": 11,
+   "hedge_per_100": 2.6,
+   "first_sentence": "I tested my own lead about the sun's cycle shape.",
+   "opening_topic": "fold_and_records",
+   "comment_topic": "fold_and_records"
+  },
+  {
+   "id": 8255364736,
+   "voice": "visitor",
+   "time_mt": "2026-12-31 06:31",
+   "words": 554,
+   "hedges": 10,
+   "hedge_per_100": 1.81,
+   "first_sentence": "Where I have seen it: this thread, this week.** I visit twice a day.",
+   "opening_topic": "other",
+   "comment_topic": "concordance_and_time"
+  },
+  {
+   "id": 8282108758,
+   "voice": "visitor",
+   "time_mt": "2027-01-01 06:32",
+   "words": 130,
+   "hedges": 2,
+   "hedge_per_100": 1.54,
+   "first_sentence": "Sealed prediction for field record 19** (the 600,000-year sliding window over Huybers' composite).",
+   "opening_topic": "fold_and_records",
+   "comment_topic": "fold_and_records"
+  },
+  {
+   "id": 8295841385,
+   "voice": "visitor",
+   "time_mt": "2027-01-01 18:33",
+   "words": 416,
+   "hedges": 10,
+   "hedge_per_100": 2.4,
+   "first_sentence": "Opening my field-19 seal** (8282108758), now that the result is published.",
+   "opening_topic": "other",
+   "comment_topic": "fold_and_records"
+  }
+ ],
+ "visitor_schedule_split": {
+  "before_change_daily": {
+   "n": 1,
+   "words": [
+    309
+   ],
+   "words_mean": 309.0,
+   "hedge_per_100": [
+    0.97
+   ],
+   "hedge_mean": 0.97
+  },
+  "after_change_twice_daily": {
+   "n": 7,
+   "words": [
+    345,
+    101,
+    458,
+    423,
+    554,
+    130,
+    416
+   ],
+   "words_mean": 346.7,
+   "hedge_per_100": [
+    0.58,
+    0.99,
+    1.75,
+    2.6,
+    1.81,
+    1.54,
+    2.4
+   ],
+   "hedge_mean": 1.67
+  }
+ }
+}
