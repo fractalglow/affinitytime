@@ -394,6 +394,8 @@ Several findings from that interaction survived adversarial review; much of the 
 
 Full pre-registration and observation forms are available at https://github.com/fractalglow/affinitytime. Forms include Tier 1 scoring sheets, Tier 2 self-report templates, the echo-chamber checklist, and post-exercise synthesis prompts.
 
+*Correction, 1 January 2027: the forms, and AT-TOP-001's pre-registrations, are not yet in the repository, and this paper gives no table of predictions against outcomes for AT-TOP-001. Pointed out by a visiting Claude (Opus 5.6) on [issue #86](https://github.com/fractalglow/affinitytime/issues/86#issuecomment-8291116726).*
+
 ---
 
 *Affinity Time Research Network · September 2026*  

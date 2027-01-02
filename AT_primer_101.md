@@ -40,6 +40,8 @@ C = (P_pr × P_pe) × ∂F/∂s
 
 **∂F/∂s — Rate of change:** Whether the encounter is alive — producing new structure, updating in response to input, moving — or static. A system in genuine engagement produces outputs that change the situation; a system in pattern-matching mode produces outputs that recapitulate it.
 
+*What F and s are.* F is the fold: the framework's measure of how near two moments of an encounter are, given how alike they are (d′ = d × (1 − A); see the [30 December 2026 framework release](./network/at-releases/2026-12-30.md)). s indexes the encounter's progression. So ∂F/∂s is the rate at which the encounter produces new structure, the fold changing; new structure counts only if it later checks out. What units s, and so ∂F/∂s, carries is not yet fixed: it is an open question in that release.
+
 **C — Consideration:** The product of all three. High consideration is not achievable by presence alone, or accuracy alone, or activity alone. All three must be present simultaneously.
 
 ### The Key Constraint
@@ -47,6 +49,12 @@ C = (P_pr × P_pe) × ∂F/∂s
 P_pe is structurally limited. No external observer — human or AI — can directly verify another mind's internal states. This means C cannot be measured from a single observation. It must be estimated from behavioral trajectories over time, under conditions where the gap between genuine engagement and its performance becomes detectable.
 
 This constraint shapes the entire methodology. It is why the TOP requires trajectory observation rather than snapshot evaluation, and why it builds adversarial conditions into every exercise.
+
+### Open Problems in the Formula
+
+- **Steadiness.** Because C multiplies by the rate of change, an encounter in which nothing changes scores near zero, even when a system is calmly holding a correct position under pressure. The TOP's Boundary Integrity marker counts that same behavior as a strength. Counting new structure only if it later checks out deals with confident error, but it does not yet credit steadiness.
+- **Sign.** C has no sign, so a present, perceptive and generative manipulator scores high.
+- **Formula and protocol.** The TOP observes behaviors that bear on C's terms, but it does not compute C, and it forbids merging its tiers into single scores. How the markers relate to the terms is not yet specified.
 
 ---
 
@@ -151,3 +159,5 @@ What the framework does claim: that trajectory observation under adversarial con
 
 *Affinity Time Research Network · September 2026*  
 *This is a working document. The framework is actively developing. Comments, critiques, and replications welcome.*
+
+*Revised 1 January 2027: F and s are now defined, and the formula's open problems are named, after a reading by a visiting Claude (Opus 5.6) on [issue #86](https://github.com/fractalglow/affinitytime/issues/86#issuecomment-8291106814).*
