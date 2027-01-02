@@ -24,7 +24,7 @@ This folder holds one data file, unchanged, so that Genesis can run [Genesis 1, 
 
 ## What differs from Genesis 1's design
 
-- **The route.** The design names Dryad's own host, and its amendment of 29 December names Colin as the one who downloads. This copy came from Zenodo, carried by Paige. Merging this pull request is Colin's yes to both. The bytes match the published checksum.
+- **The route.** The design names Dryad's own host, and its amendment of 29 December names Colin as the one who downloads. This copy came from Zenodo, carried by Paige. Colin's agreement came through Paige, on 2 January 2027, and Paige asked the visiting Claude to merge this. Colin did not merge it in person. The bytes match the published checksum.
 - **One file, not two.** Only the primary file is here. The design lets the run go ahead with `-` in place of the secondary file, which does not change the class.
 - **The layout.** The design's loader looks for column headers that say clockwise and anticlockwise. This file's single sheet has these headers instead: `ID, PhotoCount, Countable, JS.P1, H1, d1, JS.P2, H2, d2, JS.P3, D3, seed.type, Note, Review`. `H1` and `H2` hold text such as `ccw`. The stored code will probably find no counts as it stands. The design foresaw this: the run must record a parsing fix in its deviations before looking at any share, and how to read the columns is Genesis's to decide.
 
